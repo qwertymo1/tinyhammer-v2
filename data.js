@@ -176,7 +176,112 @@ const UNITS = [
    "Praetor Weapons": [
     "Chainaxe, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This model may be upgraded to 1 of the following: Cataphractii Praetor, Indomitus Praetor, Tartaros Praetor",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Honored Chainsword with 1 option from the Praetor Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Praetor Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword for: 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from either the Melee Weapons or Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Praetor Pistols list",
+    "cost": null
+   },
+   {
+    "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "cost": [
+     20,
+     false
+    ]
+   },
+   {
+    "text": "If this model does not take any option from the Special Weapons or Heavy Weapons lists, it may choose to take a Jump Pack",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
+    "cost": [
+     1,
+     false
+    ]
+   },
+   {
+    "text": "If this model did not take an option from the Terminator Heavy Weapons list, then it may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": [
+     8,
+     false
+    ]
+   },
+   {
+    "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
+    "cost": null
+   },
+   {
+    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
+    "cost": [
+     20,
+     false
+    ]
+   },
+   {
+    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
+    "cost": [
+     10,
+     false
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Lord of War: Any friendly unit within 6” of this model may re-roll any Priority result",
+   "And They Shall Know No Fear, Relentless",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+   "Lord of War: Any friendly unit within 6” of this model may re-roll any Priority result"
+  ]
  },
  {
   "name": "Assault Astartes",
@@ -281,7 +386,49 @@ const UNITS = [
    "Sergeants Pistols": [
     "Grav-pistol, Hand Flamer, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "Any model in the unit may exchange their 1 Chainsword with 1 of the following: 1 Boltgun; 1 Chainaxe; 1 Chainmaul",
+    "cost": null
+   },
+   {
+    "text": "For every 5 models in the unit, 1 Assault Astartes may exchange their 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "For every 5 models in the unit, 1 Assault Astartes may be upgraded in any combination to one of the following:",
+    "cost": null
+   },
+   {
+    "text": "This model exchanges it's 1 Chainsword with 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model exchanges it's 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may choose to exchange their 1 Chainsword with 1 option from the Sergeant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may choose to take 1 additional option from the Sergeant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from either the Sergeant Pistols list",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear, Hammer of Wrath, Jump Pack",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+"
+  ]
  },
  {
   "name": "Veteran Astartes",
@@ -375,7 +522,66 @@ const UNITS = [
    "Heavy Weapons": [
     "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multimelta, Plasma Cannon, Volkite Caliver"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This unit may include up to 7 additional Veteran Astartes",
+    "cost": null
+   },
+   {
+    "text": "The entire unit mat take Specialist Ammunition",
+    "cost": [
+     2,
+     true
+    ]
+   },
+   {
+    "text": "Any model equipped with 1 Storm Bolter or 1 Boltgun may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "Any model may choose to exchange their 1 Bolt Pistol with 1 option from the Veteran Pistols list",
+    "cost": null
+   },
+   {
+    "text": "Any model may choose to exchange their 1 Honored Chainsword with 1 option from the Veteran Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model may choose to exchange either their 1 Bolt Pistol, 1 Honored Chainsword, or their 1 Boltgun for 1 of the following: 1 Siege Shield; 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "Any model may choose to exchange their 1 Boltgun with 1 option from the Veteran Weapons list",
+    "cost": null
+   },
+   {
+    "text": "For every 2 models in the unit, up to 1 model may exchange either their 1 Chainsword or their 1 Boltgun with 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "For every 2 models in the unit, up to 1 model may exchange their 1 Chainsword and 1 Boltgun with 1 option from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "For every 2 models in the unit, up to 1 model may exchange their 1 Chainsword and 1 Boltgun with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino",
+    "cost": null
+   },
+   {
+    "text": "If this unit does not take any option from the Special Weapons or Heavy Weapons lists, the entire unit may choose to take Jump Packs",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Combat Squad: Before deployment, this unit may choose to split into 2 separate squads; select up to half of the models in this unit to be deployed as it’s own unique squad",
+   "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
+   "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each"
+  ]
  },
  {
   "name": "Razorback APC",
@@ -447,7 +653,31 @@ const UNITS = [
     "Twin-Linked Assault Cannon, Twin-Linked Autocannon, Twin-Linked Heavy Flamer, Twin-Linked Lascannon, Twin-Linked Missile Launcher, Twin-Linked Multimelta, Twin-Linked Plasma Cannon, Twin-Linked Volkite Caliver"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This model may choose to take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Storm Bolter",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to take: 1 Hunter-Killer Missile",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange it’s 1 Twin-Linked Heavy Bolter with 1 option from the Razorback Turrets list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to take Extra Armor",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Transport: This model may transport Infantry models with a Transport Capacity of 6, and up to 1 attached Character or Independent Character",
+   "Additional Wargear",
+   "Extra Armor: This model gains Resilient"
+  ]
  },
  {
   "name": "Tartaros Terminators",
@@ -564,7 +794,89 @@ const UNITS = [
    "Heavy Weapons": [
     "Assault Cannon, Grav-Cannon w/ Grav-Amp, Heavy Bolter, Heavy Flamer, Lascannon, Multimelta, Plasma Cannon, Reaper Autocannon"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This unit may include up to 3 additional Terminators",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange 1 Lightning Claw with either: 1 option from the Melee Weapons list, or 1 option from the Shields list",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange 1 Lightning Claw with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The entire unit may exchange their 2 Lightning Claws with: 1 Power Fist, 1 Storm Bolter, to instead have the following options below:",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Power Fist with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Storm Bolter or 1 Combi-Bolter may choose to take: 1 Chainblades",
+    "cost": [
+     1,
+     false
+    ]
+   },
+   {
+    "text": "For every 3 models in the unit, 1 Terminator may exchange their 1 Storm Bolter with 1 option from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "For every 5 models in the unit, 1 Terminator that did not take an option from the Heavy Weapons list may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": null
+   },
+   {
+    "text": "If no models in the unit took an option from the Heavy Weapons list, then instead any model may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": null
+   },
+   {
+    "text": "Any model may choose to take: 1 Targeter",
+    "cost": [
+     6,
+     true
+    ]
+   },
+   {
+    "text": "Relic Shield: This model improves it's T and W each by 1",
+    "cost": [
+     8,
+     true
+    ]
+   },
+   {
+    "text": "Siege Shield: This model reduces it's Adv by 1, improves it's AV by 1, and may re-roll it's Armor Save",
+    "cost": [
+     7,
+     true
+    ]
+   },
+   {
+    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
+    "cost": [
+     7,
+     true
+    ]
+   },
+   {
+    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+"
+  ]
  },
  {
   "name": "Scout Neophytes",
@@ -699,7 +1011,35 @@ const UNITS = [
    "Neophyte Weapons": [
     "Flamer, Plasma Gun, Melta Gun, Volkite Charger"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "Every Scout Neophyte in the unit may exchange their 1 Astartes Shotgun with 1 of the following: 1 Boltgun; 1 Scout Sniper Rifle",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Boltgun may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may exchange it’s 1 Astartes Shotgun with 1 option from the Sergeant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may exchange it’s 1 Bolt Pistol with 1 option from the Sergeant Pistols list",
+    "cost": null
+   },
+   {
+    "text": "For every 5 models in the unit, 1 Scout Neophyte may exchange their 1 Astartes Shotgun, 1 Boltgun, or 1 Scout Sniper Rifle with 1 option from the Neophyte Weapons list",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Camocloaks: Any time this unit benefits from cover, that cover also grants dense soft cover",
+   "Scout Deployment: After deployment but before the first game turn begins, this unit may choose to redeploy anywhere within 8” of it’s original position",
+   "Stealth: All enemy attacks against this unit suffer a -1 to Hit results"
+  ]
  },
  {
   "name": "Indomitus Terminators",
@@ -817,7 +1157,90 @@ const UNITS = [
    "Heavy Weapons": [
     "Assault Cannon, Grav-Cannon w/ Grav-Amp, Heavy Bolter, Heavy Flamer, Lascannon, Multimelta, Plasma Cannon, Reaper Autocannon"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This unit may include up to 3 additional Terminators",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange 1 Lightning Claw with either: 1 option from the Melee Weapons list, or 1 option from the Shields list",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange 1 Lightning Claw with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The entire unit may exchange their 2 Lightning Claws with: 1 Power Fist, 1 Storm Bolter, to instead have the following options below:",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Power Fist with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Storm Bolter or 1 Combi-Bolter may choose to take: 1 Chainblades",
+    "cost": [
+     1,
+     false
+    ]
+   },
+   {
+    "text": "For every 3 models in the unit, 1 Terminator may exchange their 1 Storm Bolter with 1 option from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "For every 5 models in the unit, 1 Terminator that did not take an option from the Heavy Weapons list may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": null
+   },
+   {
+    "text": "If no models in the unit took an option from the Heavy Weapons list, then instead any model may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": null
+   },
+   {
+    "text": "Any model may choose to take: 1 Targeter",
+    "cost": [
+     5,
+     true
+    ]
+   },
+   {
+    "text": "Relic Shield: This model improves it's T and W each by 1",
+    "cost": [
+     7,
+     true
+    ]
+   },
+   {
+    "text": "Siege Shield: This model reduces it's Adv by 1, improves it's AV by 1, and may re-roll it's Armor Save",
+    "cost": [
+     6,
+     true
+    ]
+   },
+   {
+    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
+    "cost": [
+     6,
+     true
+    ]
+   },
+   {
+    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+   "Teleport Homer: During the Reinforcement Phase, if this unit is still in reserves then it may send down it's Teleport Homer anywhere on the battlefield more than 6” away from any enemy models; during any following Reinforcement Phase, if this unit arrives via Deep Strike, improve it’s Reinforce Value roll by 2, and it may choose to set up wholly within 6” of the Teleport Homer, as long as they are more than 1” away from any enemy units"
+  ]
  },
  {
   "name": "Land Speeder Typhoon",
@@ -887,7 +1310,30 @@ const UNITS = [
     "Assault Cannon, Heavy Bolter, Heavy Flamer, Multimelta, Plasma Cannon"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This unit may include up to 2 additional Land Speeder Typhoons",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange it’s 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Land Speeder Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model may take 1 of the following: 1 Missile Launcher; 1 option from the Land Speeder Weapons list; 1 Twin-Linked option from the Land Speeder Weapons list",
+    "cost": null
+   },
+   {
+    "text": "A single model in the unit may take: 1 Typhoon Missile Launcher",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear, Deep Strike, Jink",
+   "Hard To Hit: Enemy shooting attacks against this model suffer a -1 to Hit",
+   "Scout Deployment: After deployment but before the first game turn begins, this unit may choose to redeploy anywhere within 8” of it’s original position"
+  ]
  },
  {
   "name": "Cataphractii Terminators",
@@ -1004,7 +1450,89 @@ const UNITS = [
    "Heavy Weapons": [
     "Assault Cannon, Grav-Cannon w/ Grav-Amp, Heavy Bolter, Heavy Flamer, Lascannon, Multimelta, Plasma Cannon, Reaper Autocannon"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This unit may include up to 3 additional Terminators",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange 1 Lightning Claw with either: 1 option from the Melee Weapons list, or 1 option from the Shields list",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange 1 Lightning Claw with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The entire unit may exchange their 2 Lightning Claws with: 1 Power Fist, 1 Storm Bolter, to instead have the following options below:",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Power Fist with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Storm Bolter or 1 Combi-Bolter may choose to take: 1 Chainblades",
+    "cost": [
+     1,
+     false
+    ]
+   },
+   {
+    "text": "For every 3 models in the unit, 1 Terminator may exchange their 1 Storm Bolter with 1 option from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "For every 5 models in the unit, 1 Terminator that did not take an option from the Heavy Weapons list may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": null
+   },
+   {
+    "text": "If no models in the unit took an option from the Heavy Weapons list, then instead any model may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": null
+   },
+   {
+    "text": "Any model may choose to take: 1 Targeter",
+    "cost": [
+     6,
+     true
+    ]
+   },
+   {
+    "text": "Relic Shield: This model improves it's T and W each by 1",
+    "cost": [
+     8,
+     true
+    ]
+   },
+   {
+    "text": "Siege Shield: This model reduces it's Adv by 1, improves it's AV by 1, and may re-roll it's Armor Save",
+    "cost": [
+     7,
+     true
+    ]
+   },
+   {
+    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
+    "cost": [
+     7,
+     true
+    ]
+   },
+   {
+    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+"
+  ]
  },
  {
   "name": "Astartes Bikers",
@@ -1102,7 +1630,32 @@ const UNITS = [
    "Sergeants Pistols": [
     "Grav-pistol, Hand Flamer, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This unit may include up to 3 additional Bikers",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Bolt Pistol with one of the following: 1 Boltgun; 1 Chainaxe; 1 Chainmaul; 1 Chainsword",
+    "cost": null
+   },
+   {
+    "text": "For every 3 models in the unit, 1 Biker may exchange their 1 Bolt Pistol with 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear, Jink, Swift, Thunderous Charge"
+  ]
  },
  {
   "name": "Land Speeder Storm",
@@ -1172,7 +1725,24 @@ const UNITS = [
     "Assault Cannon, Heavy Bolter, Heavy Flamer, Multimelta, Plasma Cannon"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This model may exchange it’s 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Land Speeder Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may take 1 of the following: 1 Missile Launcher; 1 option from the Land Speeder Weapons list; 1 Twin-Linked option from the Land Speeder Weapons list",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear, Deep Strike, Jink",
+   "Hard To Hit: Enemy shooting attacks against this model suffer a -1 to Hit",
+   "Open-Topped: Embarked models inside may fire out from this model",
+   "Scout Deployment: After deployment but before the first game turn begins, this unit may choose to redeploy anywhere within 8” of it’s original position",
+   "Transport: This model may transport Infantry models with a Transport Capacity of 5, and up to 1 attached Character or Independent Character; if the unit being transported consists entirely of Neophyte models, this model instead has a Transport Capacity of 10"
+  ]
  },
  {
   "name": "Furibundus Dreadnought",
@@ -1236,7 +1806,20 @@ const UNITS = [
     "Astartes, Imperium"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This unit may include up to 3 additional Furibundus Dreadnoughts",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Heavy Bolter for one of the following: 1 Assault Cannon; 1 Dreadnought Power Fist and 1 Combi-Bolter; 1 Lascannon; 1 Missile Launcher",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear"
+  ]
  },
  {
   "name": "Drop Pod",
@@ -1320,7 +1903,24 @@ const UNITS = [
     "Astartes, Imperium"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This unit may include up to 2 additional Drop Pods",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to reduce it’s Transport Capacity to 0 and exchange it’s 1 Storm Bolter with: 1 Deathwind Launcher",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Drop Pod Assault: This unit does not roll a Reinforce Value; during turns 1-3, this model may choose to arrive automatically. This unit must arrive by turn 3",
+   "Immediate Deployment: When this unit arrives via Deep Strike, the unit embarked inside immediately disembarks; no units may embark in it during the battle",
+   "Steel Rain: This unit must arrive via Deep Strike and can be placed anywhere on the table more than 6” away from any enemy models instead of within 6” of a friendly unit; this unit may instead choose to be placed anywhere on the table more than 1” from any enemy models as long as it ends wholly within 12” of a friendly unit",
+   "Transport: This model may transport Infantry models with a Transport Capacity of 11, or 1 Dreadnought model"
+  ]
  },
  {
   "name": "Castraferrum Dreadnought",
@@ -1420,7 +2020,65 @@ const UNITS = [
    "Dreadnought Weapons": [
     "1 Dreadnought Assault Cannon; 1 Dreadnought Multimelta; 1 Dreadnought Plasma Cannon; 1 Flamestorm Cannon; 1 Grav-cannon w/ Grav-Amp; 1 Hurricane Bolter; 1 Snub-Nose Battle Cannon; 1 Twin-Linked Autocannon; 1 Twin-Linked Heavy Bolter; 1 Twin-Linked Lascannon; 1 Twin-Linked Missile Launcher"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This unit may include up to 2 additional Castraferrum Dreadnoughts",
+    "cost": null
+   },
+   {
+    "text": "If this unit contains only 1 Castraferrum Dreadnought, it may be upgraded to: 1 Venerable Dreadnought",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Dreadnought Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange any of their 1 Dreadnought Power Fist with: 1 Dreadnought Lightning Claw",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger",
+    "cost": null
+   },
+   {
+    "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
+    "cost": [
+     5,
+     true
+    ]
+   },
+   {
+    "text": "Any model may choose to take: 1 Targeter",
+    "cost": [
+     10,
+     true
+    ]
+   },
+   {
+    "text": "A Venerable Dreadnought may choose to take: 1 Standard of the Ancients",
+    "cost": [
+     24,
+     false
+    ]
+   },
+   {
+    "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod",
+    "cost": null
+   },
+   {
+    "text": "Standard of the Ancients: Any friendly unit within 1” of this model, including itself, has Advantage when rolling for it’s Priority",
+    "cost": null
+   },
+   {
+    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear"
+  ]
  },
  {
   "name": "Veteran Sergeant",
@@ -1607,7 +2265,118 @@ const UNITS = [
    "Veteran Sergeant Weapons": [
     "Chainaxe, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This model may be upgraded to 1 of the following: Cataphractii Veteran Sergeant, Indomitus Veteran Sergeant, Tartaros Veteran Sergeant",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Chainsword with 1 option from the Veteran Sergeant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Veteran Sergeant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword with: 1option from the Chapter Standards list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword for: 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from either the Melee Weapons or Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Veteran Sergeant Pistols list",
+    "cost": null
+   },
+   {
+    "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "cost": [
+     15,
+     false
+    ]
+   },
+   {
+    "text": "If this model does not take any option from the Special Weapons or Heavy Weapons lists, it may choose to take a Jump Pack",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 option from the Chapter Standards list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
+    "cost": [
+     1,
+     false
+    ]
+   },
+   {
+    "text": "If this model did not take an option from the Terminator Heavy Weapons list, then it may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": [
+     4,
+     false
+    ]
+   },
+   {
+    "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
+    "cost": null
+   },
+   {
+    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
+    "cost": [
+     6,
+     false
+    ]
+   },
+   {
+    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
+    "cost": [
+     5,
+     false
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "And They Shall Know No Fear, Relentless",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+"
+  ]
  },
  {
   "name": "Astartes Warsmith",
@@ -1812,7 +2581,69 @@ const UNITS = [
    "Heavy Weapons": [
     "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This model may be upgraded to 1 of the following: Cataphractii Warsmith, Indomitus Warsmith, Tartaros Warsmith",
+    "cost": null
+   },
+   {
+    "text": "This unit may include up to 5 additional Servitors",
+    "cost": null
+   },
+   {
+    "text": "This unit may include up to 3 Tarantula Sentry Turrets",
+    "cost": null
+   },
+   {
+    "text": "Up to 3 Servitors may exchange their 1 Servo Arm with 1 option each from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any Tarantula Sentry Turret may exchange their 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Astartes Warsmith may exchange it’s 1 Bolt Pistol with 1 option from the Warsmith Pistols list",
+    "cost": null
+   },
+   {
+    "text": "The Astartes Warsmith may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
+    "cost": [
+     2,
+     false
+    ]
+   },
+   {
+    "text": "The Astartes Warsmith may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "cost": [
+     18,
+     false
+    ]
+   },
+   {
+    "text": "This model may take up to 2 options from the Special Issue Equipment list",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Blessed Repairs: In the Command Phase, this model may attempt to repair a single Vehicle within 1” of itself; if done, this model may not activate during the Shooting Phase or Charge Phase this turn; The Vehicle rolls 1D10 for every Servo-Arm and 2D10 for every Servo Harness in this unit, and for every 4+, the vehicle regains 1 previously lost Wound",
+   "Bolster Defenses: While this unit is benefiting from any form of Hard Cover, improve the value of that Hard Cover for this unit and all other friendly units also in this cover by 1",
+   "Repair Canticles: During the Resolution phase, any friendly Vehicle within 4” of this model rolls 1D10 and on a 2+, that model regains 1 previously lost Wound",
+   "And They Shall Know No Fear, Relentless",
+   "Blessed Repairs: In the Command Phase, this model may attempt to repair a single Vehicle within 1” of itself; if done, this model may not activate during the Shooting Phase or Charge Phase this turn; The Vehicle rolls 1D10 for every Servo-Arm and 2D10 for every Servo Harness in this unit, and for every 4+, the vehicle regains 1 previously lost Wound",
+   "Bolster Defenses: While this unit is benefiting from any form of Hard Cover, improve the value of that Hard Cover for this unit and all other friendly units also in this cover by 1",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+   "Repair Canticles: During the Resolution phase, any friendly Vehicle within 4” of this model rolls 1D10 and on a 2+, that model regains 1 previously lost Wound",
+   "Insignificant: These models do not count as casualties for the purposes of generating Rattled tokens",
+   "Mindlock: All Servitors taken with this unit are deployed as their own seperate unit; if there is not a Warsmith attached to this unit, then this unit may not activate during a turn and have OS 0; these models may only have a Warsmith attach to them",
+   "Slaved Targeters: This model may only fire at the Primary target of the Warsmith",
+   "Drop Deployment: All Tarantula Sentry Turrets taken with this unit are deployed as their own separate unit and start the game in reserves; during any Reinforment Phase after Game Turn 1, they automatically arrive via Deep Strike within 6” of any friendly Techmarine on the board; if there is no friendly Techmarine on the board, then they instead arrive within 6” of the player’s Deployment Zone",
+   "Programmed: This unit automatically removes all Rattled and Suppressed tokens accumulated during a turn and never tests for these conditions; this unit has OS 0 and it cannot be improved by any means; no model may ever attach to this unit; this unit is Immobile",
+   "Suppressing Fire: The primary target of this unit’s Shooting action generates 1D3 Suppression tokens"
+  ]
  },
  {
   "name": "Astartes Lieutenant",
@@ -1996,7 +2827,121 @@ const UNITS = [
    "Lieutenant Weapons": [
     "Chainaxe, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This unit may include up to 2 additional Astartes Lieutenants",
+    "cost": null
+   },
+   {
+    "text": "This model may be upgraded to 1 of the following: Cataphractii Lieutenant, Indomitus Lieutenant, Tartaros Lieutenant",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Chainsword with 1 option from the Lieutenant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Lieutenant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun, 1 Bolt pistol, or their 1 Chainsword for 1 of the following: 1 Siege Shield; 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from either the Melee Weapons or Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Lieutenant Pistols list",
+    "cost": null
+   },
+   {
+    "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "cost": [
+     15,
+     false
+    ]
+   },
+   {
+    "text": "If this model does not take any option from the Special Weapons or Heavy Weapons lists, it may choose to take a Jump Pack",
+    "cost": null
+   },
+   {
+    "text": "This model may take up to 1 option from the Special Issue Equipment list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
+    "cost": [
+     1,
+     false
+    ]
+   },
+   {
+    "text": "If this model did not take an option from the Terminator Heavy Weapons list, then it may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": [
+     4,
+     false
+    ]
+   },
+   {
+    "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
+    "cost": null
+   },
+   {
+    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
+    "cost": [
+     6,
+     false
+    ]
+   },
+   {
+    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
+    "cost": [
+     5,
+     false
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "Company Leaders: Before deployment, each model in this unit must be seperately attached to an Infantry unit",
+   "And They Shall Know No Fear",
+   "Rites of Battle: This unit may re-roll any Priority result of 1-3",
+   "And They Shall Know No Fear, Relentless",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+   "Rites of Battle: This unit may re-roll any Priority result of 1-3"
+  ]
  },
  {
   "name": "Astartes Librarian",
@@ -2149,7 +3094,77 @@ const UNITS = [
     "Grav-pistol, Hand Flamer, Heavy Bolt Pistol, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This model may be upgraded to 1 of the following: Cataphractii Librarian, Indomitus Librarian, Tartaros Librarian",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Force Sword with 1 option from the Librarian Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from either the Librarian Pistols or Librarian Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may upgrade itself to Psyker Mastery Level 2",
+    "cost": [
+     17,
+     false
+    ]
+   },
+   {
+    "text": "This model may instead upgrade itself to Psyker Mastery Level 3",
+    "cost": [
+     40,
+     false
+    ]
+   },
+   {
+    "text": "This model may choose to take a Jump Pack",
+    "cost": null
+   },
+   {
+    "text": "This model may take up to 1 option from the Special Issue Equipment list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Force Sword with 1 option from the Librarian Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from Librarian Weapons list",
+    "cost": null
+   },
+   {
+    "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
+    "cost": [
+     1,
+     false
+    ]
+   },
+   {
+    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
+    "cost": [
+     8,
+     false
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Psyker Mastery Level 1: This model automatically knows Smite as well as 1 additional power from the Librarian Powers list for each Psyker Mastery Level",
+   "And They Shall Know No Fear, Relentless",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+   "Psyker Mastery Level 1: This model automatically knows Smite as well as 1 additional power from the Librarian Powers list for each Psyker Mastery Level"
+  ]
  },
  {
   "name": "Astartes Techmarine",
@@ -2350,7 +3365,64 @@ const UNITS = [
    "Heavy Weapons": [
     "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This model may be upgraded to 1 of the following: Cataphractii Techmarine, Indomitus Techmarine, Tartaros Techmarine",
+    "cost": null
+   },
+   {
+    "text": "This unit may include up to 5 additional Servitors",
+    "cost": null
+   },
+   {
+    "text": "This unit may include up to 3 Tarantula Sentry Turrets",
+    "cost": null
+   },
+   {
+    "text": "Up to 3 Servitors may exchange their 1 Servo Arm with 1 option each from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any Tarantula Sentry Turret may exchange their 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Astartes Techmarine may exchange it’s 1 Bolt Pistol with 1 option from the Techmarine Pistols list",
+    "cost": null
+   },
+   {
+    "text": "The Astartes Techmarine may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
+    "cost": null
+   },
+   {
+    "text": "The Astartes Techmarine may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "cost": [
+     15,
+     false
+    ]
+   },
+   {
+    "text": "This model may take up to 1 option from the Special Issue Equipment list",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Blessed Repairs: In the Command Phase, this model may attempt to repair a single Vehicle within 1” of itself; if done, this model may not activate during the Shooting Phase or Charge Phase this turn; The Vehicle rolls 1D10 for every Servo-Arm and 2D10 for every Servo Harness in this unit, and for every 4+, the vehicle regains 1 previously lost Wound",
+   "Bolster Defenses: While this unit is benefiting from any form of Hard Cover, improve the value of that Hard Cover for this unit and all other friendly units also in this cover by 1",
+   "And They Shall Know No Fear, Relentless",
+   "Blessed Repairs: In the Command Phase, this model may attempt to repair a single Vehicle within 1” of itself; if done, this model may not activate during the Shooting Phase or Charge Phase this turn; The Vehicle rolls 1D10 for every Servo-Arm and 2D10 for every Servo Harness in this unit, and for every 4+, the vehicle regains 1 previously lost Wound",
+   "Bolster Defenses: While this unit is benefiting from any form of Hard Cover, improve the value of that Hard Cover for this unit and all other friendly units also in this cover by 1",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+   "Insignificant: These models do not count as casualties for the purposes of generating Rattled tokens",
+   "Mindlock: All Servitors taken with this unit are deployed as their own seperate unit; if there is not a Techmarine attached to this unit, then this unit may not activate during a turn and have OS 0; these models may only have a Techmarine attach to them",
+   "Slaved Targeters: This model may only fire at the Primary target of the Techmarine",
+   "Drop Deployment: All Tarantula Sentry Turrets taken with this unit are deployed as their own separate unit and start the game in reserves; during any Reinforment Phase after Game Turn 1, they automatically arrive via Deep Strike within 6” of any friendly Techmarine on the board; if there is no friendly Techmarine on the board, then they instead arrive within 6” of the player’s Deployment Zone",
+   "Programmed: This unit automatically removes all Rattled and Suppressed tokens accumulated during a turn and never tests for these conditions; this unit has OS 0 and it cannot be improved by any means; no model may ever attach to this unit; this unit is Immobile",
+   "Suppression: The primary target of this unit’s Shooting action generates 1D3 Suppression tokens"
+  ]
  },
  {
   "name": "Astartes Chaplain",
@@ -2497,7 +3569,44 @@ const UNITS = [
    "Chaplain Weapons": [
     "Boltgun, Chainaxe, Chainmaul, Chainsword, Grav-pistol, Hand Flamer, Heavy Bolt Pistol, Inferno Pistol, Plasma Pistol, Power Axe, Power Fist, Power Maul, Power Sword, Thunder Hammer, Volkite Serpenta"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This model may be upgraded to 1 of the following: Cataphractii Chaplain, Indomitus Chaplain, Tartaros Chaplain",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Chaplain Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to take a Jump Pack",
+    "cost": null
+   },
+   {
+    "text": "This model may take up to 1 option from the Special Issue Equipment list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
+    "cost": [
+     8,
+     false
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Rosarius: All enemy attacks against this model reduce their Strength by 1",
+   "War Prayers: In the Leader phase, this model may choose to chant a new War Prayer; roll 1D6, and on a 3+, replace this model's Litany of Faith with 1 different War Prayer for the remainder of this turn; at the beginning of the next turn, this model reverts back to having Litany of Faith",
+   "Relentless",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+"
+  ]
  },
  {
   "name": "Astartes Champion",
@@ -2662,7 +3771,106 @@ const UNITS = [
    "Melee Weapons": [
     "Elmininator Warhammer, Eviscerator Chainsword, Executioner Chainaxe"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This model may be upgraded to 1 of the following: Cataphractii Champion, Indomitus Champion, Tartaros Champion",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Chainsword with 1 option from the Champion Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Champion Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword for: 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Champion Pistols list",
+    "cost": null
+   },
+   {
+    "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "cost": [
+     15,
+     false
+    ]
+   },
+   {
+    "text": "This model may choose to take a Jump Pack",
+    "cost": null
+   },
+   {
+    "text": "This model may take up to 1 option from the Special Issue Equipment list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
+    "cost": [
+     1,
+     false
+    ]
+   },
+   {
+    "text": "This model may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": [
+     5,
+     false
+    ]
+   },
+   {
+    "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
+    "cost": null
+   },
+   {
+    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
+    "cost": [
+     8,
+     false
+    ]
+   },
+   {
+    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
+    "cost": [
+     7,
+     false
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "And They Shall Know No Fear, Relentless",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+"
+  ]
  },
  {
   "name": "Astartes Apothecary",
@@ -2823,7 +4031,41 @@ const UNITS = [
    "Apothecary Weapons": [
     "Boltgun, Chainaxe, Chainmaul, Chainsword, Grav-pistol, Hand Flamer, Heavy Bolt Pistol, Inferno Pistol, Lightning Claw, Plasma Pistol, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer, Volkite Serpenta"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This model may be upgraded to 1 of the following: Cataphractii Apothecary, Indomitus Apothecary, Tartaros Apothecary",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Apothecary Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to take a Jump Pack",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
+    "cost": [
+     6,
+     false
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Narthecium: During the Leader phase, this model may choose to activate this ability; the attached unit regains 1D3 previously lost wounds, which may return up to a single model lost as a casualty to the unit; this model may not make attacks in the following Shooting phase or Combat phase this turn; additionally, this unit has Feel No Pain 10+",
+   "And They Shall Know No Fear , Relentless",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+   "Narthecium: During the Leader phase, this model may choose to activate this ability; the attached unit regains 1D3 previously lost wounds, which may return up to a single model lost as a casualty to the unit; this model may not make attacks in the following Shooting phase or Combat phase this turn; additionally, this unit has Feel No Pain 10+",
+   "Medical Assistant: This model must always be attatched to the Apothecary in this unit, and does not prevent the Apothecary from joining other units; this model may only be chosen to make saves against enemy attacks if the attack would target the Apothecary, in which case the attack must always be taken on this model; any time an Apothecary in this unit makes a roll for it's Narthecium ability, this model may choose to either improve the result of that roll by 1, or may add Advantage to that roll; if the unit includes 2 Medi-Thralls, then both effects are applied instead of any model choosing."
+  ]
  },
  {
   "name": "Astartes Captain",
@@ -3008,7 +4250,120 @@ const UNITS = [
    "Captain Weapons": [
     "Chainaxe, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This model may be upgraded to 1 of the following: Cataphractii Captain, Indomitus Captain, Tartaros Captain",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Chainsword with 1 option from the Captain Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Captain Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword for: 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from either the Melee Weapons or Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Captain Pistols list",
+    "cost": null
+   },
+   {
+    "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "cost": [
+     18,
+     false
+    ]
+   },
+   {
+    "text": "If this model does not take any option from the Special Weapons or Heavy Weapons lists, it may choose to take a Jump Pack",
+    "cost": null
+   },
+   {
+    "text": "This model may take up to 2 options from the Special Issue Equipment list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
+    "cost": null
+   },
+   {
+    "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
+    "cost": [
+     1,
+     false
+    ]
+   },
+   {
+    "text": "If this model did not take an option from the Terminator Heavy Weapons list, then it may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "cost": [
+     5,
+     false
+    ]
+   },
+   {
+    "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
+    "cost": null
+   },
+   {
+    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
+    "cost": [
+     10,
+     false
+    ]
+   },
+   {
+    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
+    "cost": [
+     8,
+     false
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Honors of Battle: Any friendly unit within 6” of this model may re-roll a Priority result of 1-3",
+   "Iron Halo: All enemy Hit rolls and Wounds rolls of 10+ against this model must be re-rolled",
+   "Rites of War: This unit may re-roll any Priority result",
+   "And They Shall Know No Fear, Relentless",
+   "Crux Terminatus: Any failed Armor Save roll of 1 may be re-rolled",
+   "Deep Strike: This unit may arrive via Deep Strike and have a Reinforce Value of 4+",
+   "Honors of Battle: Any friendly unit within 6” of this model may re-roll a Priority result of 1-3",
+   "Iron Halo: All enemy Hit rolls and Wounds rolls of 10+ against this model must be re-rolled",
+   "Rites of War: This unit may re-roll any Priority result"
+  ]
  },
  {
   "name": "Sicaran Battle Tank",
@@ -3085,7 +4440,36 @@ const UNITS = [
    "Heavy Weapons": [
     "Assault Cannon, Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Multi-Melta, Plasma Cannon, Volkite Caliver"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This model may exchange it’s 1 Herakles Twin Autocannon with 1 option from the Sicaran Turret list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange it's 1 Heavy Bolter with: 1 option from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
+    "cost": [
+     2,
+     false
+    ]
+   },
+   {
+    "text": "Any model may take 1 of the following: Extra Armor; 1 matched pair from the Light Vehicle Sponsons list",
+    "cost": [
+     15,
+     false
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Additional Wargear",
+   "Extra Armor: This model gains Resilient"
+  ]
  },
  {
   "name": "Contemptor Dreadnought",
@@ -3184,7 +4568,66 @@ const UNITS = [
     "1 Conversion Beamer; 1 Dreadnought Multimelta; 1 Dreadnought Plasma Cannon; 1 Flamestorm Cannon; 1 Grav-cannon w/ Grav-Amp; 1 Kheres Assault Cannon; 1 Snub-Nose Battle Cannon; 1 Twin-Linked Autocannon; 1 Twin-Linked Heavy Bolter; 1 Twin-Linked Lascannon; 1 Twin-Linked Missile Launcher; 1 Twin-Linked Volkite Culverin"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This unit may include up to 1 additional Contemptor Dreadnought",
+    "cost": null
+   },
+   {
+    "text": "If this unit contains only 1 Contemptor Dreadnought, it may be upgraded to: 1 Venerable Dreadnought",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Contemptor Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange any of their 1 Dreadnought Power Fist with: 1 Dreadnought Lightning Claw",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger",
+    "cost": null
+   },
+   {
+    "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
+    "cost": [
+     10,
+     true
+    ]
+   },
+   {
+    "text": "A Venerable Dreadnought may choose to take: 1 Standard of the Ancients",
+    "cost": [
+     30,
+     false
+    ]
+   },
+   {
+    "text": "Any model may choose to take: 1 Targeter",
+    "cost": [
+     20,
+     true
+    ]
+   },
+   {
+    "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod",
+    "cost": null
+   },
+   {
+    "text": "Standard of the Ancients: Any friendly unit within 1” of this model, including itself, has Advantage when rolling for their Priority",
+    "cost": null
+   },
+   {
+    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Atomantic Shielding: Reduce the AP of any enemy shooting attacks that target this model by 1"
+  ]
  },
  {
   "name": "Predator Annihilator",
@@ -3256,7 +4699,33 @@ const UNITS = [
     "Conversion Beamer, Magnamelta, Plasma Destructor"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This unit may include up to 1 additional Predator Annihilator",
+    "cost": null
+   },
+   {
+    "text": "Any model may take up to 2 of the following in any combination (including duplicates): 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Predator Twin Lascannon with 1 option from the Annihilator Turrets list",
+    "cost": null
+   },
+   {
+    "text": "Any model may take 1 of the following: Extra Armor; 1 matched pair from the Light Vehicle Sponsons list",
+    "cost": [
+     5,
+     true
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Additional Wargear",
+   "Extra Armor: This model gains Resilient"
+  ]
  },
  {
   "name": "Siege Vindicator",
@@ -3327,7 +4796,42 @@ const UNITS = [
     "Astartes, Imperium"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This unit may include up to 1 additional Siege Vindicator",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Demolisher Cannon with: 1 Thunderfire Cannon",
+    "cost": null
+   },
+   {
+    "text": "Any model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
+    "cost": null
+   },
+   {
+    "text": "Any model may take 1 of the following: Extra Armor; 1 Vindicator Shield; 1 matched pair from the Light Vehicle Sponsons list",
+    "cost": null
+   },
+   {
+    "text": "Extra Armor: This model gains Resilient",
+    "cost": [
+     25,
+     true
+    ]
+   },
+   {
+    "text": "Vindicator Shield: This model may re-roll failed Armor save rolls against shooting attacks; has the Vindicator Shield combat weapon",
+    "cost": [
+     28,
+     true
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear"
+  ]
  },
  {
   "name": "Predator Destructor",
@@ -3399,7 +4903,33 @@ const UNITS = [
     "Flamestorm Cannon, Twin Assault Cannon, Volkite Macro-Saker"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This unit may include up to 1 additional Predator Destructor",
+    "cost": null
+   },
+   {
+    "text": "Any model may take up to 2 of the following in any combination (including duplicates): 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange their 1 Predator Autocannon with 1 option from the Destructor Turrets list",
+    "cost": null
+   },
+   {
+    "text": "Any model may take 1 of the following: Extra Armor; 1 mayched pair from the Light Vehicle Sponsons list",
+    "cost": [
+     5,
+     true
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Additional Wargear",
+   "Extra Armor: This model gains Resilient"
+  ]
  },
  {
   "name": "Land Raider",
@@ -3475,7 +5005,34 @@ const UNITS = [
    "Heavy Weapons": [
     "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This model may choose to take any of the following: 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Multimelta; 1 Storm Bolter",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange it’s 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model may exchange it’s 2 Twin-Linked Lascannon with 1 option from the Heavy Vehicle Sponsons list",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to take Extra Armor",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear. Relentless",
+   "Blessing of the Omnissiah: This model regains 1 previously lost Wound during the Resolution Phase",
+   "Power of the Machine Spirit: Pick a single weapon this model is equipped with each Shooting phase; that weapon improves it's Hit results and Wound results each by 1 for the remainder of the turn",
+   "Sacred Armor: Reduce the AP and Strength of all shooting attacks against this model by 1",
+   "Transport: This model may transport Infantry models with a Transport Capacity of 10",
+   "Additional Wargear",
+   "Extra Armor: This model gains Resilient"
+  ]
  },
  {
   "name": "Whirlwind Artillery",
@@ -3544,7 +5101,27 @@ const UNITS = [
     "Astartes, imperium"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This unit may include up to 1 additional Whirlwind Artillery",
+    "cost": null
+   },
+   {
+    "text": "Any model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
+    "cost": null
+   },
+   {
+    "text": "Any model may take Extra Armor",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Supression Support: If this model has line of sight on it’s primary target during the Shooting phase, then for that phase it’s Whirlwind Missile Launchers gain Supression",
+   "Additional Wargear",
+   "Extra Armor: This model gains Resilient"
+  ]
  },
  {
   "name": "Hellfire Dreadnought",
@@ -3617,7 +5194,42 @@ const UNITS = [
     "1 Dreadnought Assault Cannon; 1 Dreadnought Multimelta; 1 Flamestorm Cannon; 1 Grav-cannon w/ Grav-Amp; 1 Hellfire Missile Launcher; 1 Hurricane Bolter; 1 Plasma Cannon; 1 Twin-Linked Autocannon; 1 Twin-Linked Heavy Bolter; 1 Twin-Linked Lascannon; 1 Twin-Linked Missile Launcher"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This unit may include up to 1 additional Hellfire Dreadnought",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange any of their 1 Dreadnought Assault Cannon and/or 1 Hellfire Missile Launcher with 1 option each from the Hellfire Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
+    "cost": [
+     15,
+     true
+    ]
+   },
+   {
+    "text": "Any model may choose to take: 1 Targeter",
+    "cost": [
+     10,
+     true
+    ]
+   },
+   {
+    "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod",
+    "cost": null
+   },
+   {
+    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear"
+  ]
  },
  {
   "name": "Ironclad Dreadnought",
@@ -3689,7 +5301,40 @@ const UNITS = [
     "1 Dreadnought Chainfist and 1 Storm Bolter; 1 Flamestorm Cannon; 1 Hurricane Bolter; 1 Seismic Hammer and 1 Storm Bolter"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This unit may include up to 1 additional Ironclad Dreadnought",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Ironclad Weapons list",
+    "cost": null
+   },
+   {
+    "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger",
+    "cost": null
+   },
+   {
+    "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
+    "cost": [
+     8,
+     true
+    ]
+   },
+   {
+    "text": "Any model that did not take either 1 Cyclone Missile Launcher or 1 Havoc Launcher may instead choose to take: up to 2 Hunter-Killer Missiles",
+    "cost": null
+   },
+   {
+    "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Ironclad Siege Armor: Reduce the Damage of any attack against this model by 1"
+  ]
  },
  {
   "name": "Infantry Neophytes",
@@ -3788,7 +5433,40 @@ const UNITS = [
    "Neophyte Weapons": [
     "Flamer, Grenade Launcher, Heavy Bolter, Plasma Gun, Melta Gun, Missile Launcher, Scout Sniper Rifle, Volkite Charger"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "This unit may include up to 5 additional Infantry Neophytes",
+    "cost": null
+   },
+   {
+    "text": "Every Infantry Neophyte in the unit may exchange their 1 Astartes Shotgun with 1 of the following: 1 Boltgun; 1 Bolter Carbine; 1 Chainaxe; 1 Chainmaul; 1 Chainsword",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Boltgun may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may exchange it’s 1 Astartes Shotgun with 1 option from the Sergeant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may exchange it’s 1 Bolt Pistol with 1 option from the Sergeant Pistols list",
+    "cost": null
+   },
+   {
+    "text": "For every 5 models in the unit, 1 Infantry Neophyte may exchange their 1 Astartes Shotgun, 1 Boltgun, or 1 Bolt Carbine with 1 option from the Neophyte Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This unit may take the following as a Dedicated Transport: 1 Land Speeder Storm",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear"
+  ]
  },
  {
   "name": "Tactical Astartes",
@@ -3903,7 +5581,69 @@ const UNITS = [
    "Sergeants Pistols": [
     "Grav-pistol, Hand Flamer, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "Any model in the unit may exchange their 1 Boltgun with 1 of the following: 1 Chainaxe; 1 Chainmaul; 1 Chainsword",
+    "cost": null
+   },
+   {
+    "text": "Any model in the unit may exchange their 1 Boltgun and 1 Bolt Pistol with: 1 Volkite Charger and 1 Volkite Serpenta",
+    "cost": null
+   },
+   {
+    "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
+    "cost": null
+   },
+   {
+    "text": "For every 5 models in the unit, up to 2 Tactical Astartes may be upgraded in any combination to one of the following:",
+    "cost": null
+   },
+   {
+    "text": "This model exchanges it's 1 Boltgun with 1 option from the Heavy Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model exchanges it's 1 Boltgun with 1 option from the Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "This model exchanges it's 1 Boltgun and 1 Bolt Pistol with 1 option from the Melee Weapons list",
+    "cost": null
+   },
+   {
+    "text": "If this unit does not take any Heavy Weapons, then every model in the unit may choose to take: 1 Siege Shield",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may choose to exchange their 1 Boltgun with 1 option from the Sergeant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may choose to take 1 additional option from the Sergeant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may choose to exchange their 1 Bolt Pistol or 1 Volkite Serpenta with 1 option from the Sergeant Pistols list",
+    "cost": null
+   },
+   {
+    "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino",
+    "cost": null
+   },
+   {
+    "text": "Siege Shield: This model reduces it's Adv by 1, and may re-roll it's Armor Save",
+    "cost": [
+     5,
+     true
+    ]
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Combat Squad: Before deployment, this unit may choose to split into 2 separate squads; select up to half of the models in this unit to be deployed as it’s own unique squad",
+   "Servo-Skull: (Single Use) After this unit ends their movement within 1” of an objective, the Sergeant may choose to drop their Servo-skull; this objective now counts as having a single OS 1 model overtop of the objective, until any enemy unit ends their movement within 1” of the objective which destroys the token; you may choose to denote an objective that has had this ability used on it by placing a Servo-skull token next to it"
+  ]
  },
  {
   "name": "Rhino APC",
@@ -3972,7 +5712,27 @@ const UNITS = [
     "Astartes, Imperium"
    ]
   },
-  "weaponLists": {}
+  "weaponLists": {},
+  "wargear": [
+   {
+    "text": "This model may exchange it's 1 Storm Bolter with 1 of the following: 1 Combi-Bolter, 1 Havoc Launcher",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to take: 1 Hunter-Killer Missile",
+    "cost": null
+   },
+   {
+    "text": "This model may choose to take Extra Armor",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Transport: This model may transport Infantry models with a Transport Capacity of 10, and up to 1 attached Character or Independent Character",
+   "Additional Wargear",
+   "Extra Armor: This model gains Resilient"
+  ]
  },
  {
   "name": "Mk VII Aquila Marines",
@@ -4072,7 +5832,29 @@ const UNITS = [
    "Sergeants Pistols": [
     "Grav-pistol, Hand Flamer, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
    ]
-  }
+  },
+  "wargear": [
+   {
+    "text": "For every 5 models in the unit, up to 1 Mk VII Aquila Marine may exchange their 1 Boltgun with 1 option from either the Heavy Weapons or Special Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may choose to exchange their 1 Boltgun with 1 option from the Sergeant Weapons list",
+    "cost": null
+   },
+   {
+    "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list",
+    "cost": null
+   },
+   {
+    "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino",
+    "cost": null
+   }
+  ],
+  "abilitiesClean": [
+   "And They Shall Know No Fear",
+   "Combat Squad: Before deployment, this unit may choose to split into 2 separate squads; select up to half of the models in this unit to be deployed as it’s own unique squad"
+  ]
  }
 ];
 

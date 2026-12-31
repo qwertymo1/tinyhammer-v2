@@ -1,7 +1,7 @@
 # Tinyhammer v2
 
 A fan-made companion app for the **Tinyhammer 40k** homebrew ruleset (Legiones Astartes),
-styled like a 16-bit era strategy game.
+with a dark gothic Warhammer aesthetic — skulls, cogs, and candlelight.
 
 **Live:** https://qwertymo1.github.io/tinyhammer-v2/
 
@@ -12,14 +12,17 @@ styled like a 16-bit era strategy game.
   mission, weapon special rules, universal special rules, stratagems, and psychic powers.
   Collapsible sections with a search box.
 - **ARMY FORGE** — an army builder: all 36 unit datasheets grouped by category
-  (HQ / Command / Battleline / Special / Advanced), model-count steppers, live points
-  total against a selectable budget, and Force Organization validation
-  (Special ≤ Battleline, Advanced < Battleline, HQ/Command ratios, 25% Command cap,
-  duplicate caps). Click any unit for its full datasheet.
+  (HQ / Command / Battleline / Special / Advanced). Each added unit becomes an
+  expandable card with **model-count steppers** and an interactive **wargear picker** —
+  paid upgrades get their own steppers (cost shown per model where the datasheet says
+  so), free swaps are listed for reference. Live points total against a selectable
+  budget, plus Force Organization validation (Special ≤ Battleline, Advanced < Battleline,
+  HQ/Command ratios, 25% Command cap, duplicate caps). Click any unit for its full datasheet.
 - **BATTLE** — a guided combat companion: a clickable nine-phase turn tracker with a
-  turn counter, the attack sequence at a glance, a dice roller (1D10, 2D6, 2D6
-  drop-lowest for charges), an interactive Strength-vs-Toughness wound chart, and a
-  Broken/Suppressed quick reference.
+  turn counter, an **attack resolver** (pick attacker, weapon, and target — it computes
+  the Hit / Wound / Armor Save target numbers and lets you roll each step), a dice roller
+  (1D10, 2D6, 2D6 drop-lowest for charges), an interactive Strength-vs-Toughness wound
+  chart, and a Broken/Suppressed quick reference.
 
 ## Data source
 
@@ -35,4 +38,4 @@ Just open `index.html` or visit the GitHub Pages URL.
 - `data.js` — generated unit/weapon/wound-chart data
 - `rules.js` — Codex rules content
 - `app.js` — tabs, army builder, battle guide
-- `style.css` — 16-bit Imperial theme
+- `style.css` — dark gothic Imperial theme

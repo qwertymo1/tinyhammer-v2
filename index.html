@@ -6,22 +6,78 @@
 <title>Tinyhammer v2 — Legiones Astartes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@400;600;800&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!-- reusable pixel-art icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="px-skull" viewBox="0 0 12 13">
+      <g fill="currentColor">
+        <rect x="4" y="0" width="4" height="1"/>
+        <rect x="2" y="1" width="8" height="1"/>
+        <rect x="1" y="2" width="10" height="1"/>
+        <rect x="1" y="3" width="10" height="1"/>
+        <rect x="1" y="4" width="2" height="1"/><rect x="5" y="4" width="2" height="1"/><rect x="9" y="4" width="2" height="1"/>
+        <rect x="1" y="5" width="2" height="1"/><rect x="5" y="5" width="2" height="1"/><rect x="9" y="5" width="2" height="1"/>
+        <rect x="1" y="6" width="10" height="1"/>
+        <rect x="1" y="7" width="4" height="1"/><rect x="7" y="7" width="4" height="1"/>
+        <rect x="2" y="8" width="8" height="1"/>
+        <rect x="2" y="9" width="8" height="1"/>
+        <rect x="3" y="10" width="1" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="8" y="10" width="1" height="1"/>
+      </g>
+    </symbol>
+    <symbol id="px-cog" viewBox="0 0 13 13">
+      <g fill="currentColor">
+        <rect x="5" y="0" width="3" height="2"/>
+        <rect x="5" y="11" width="3" height="2"/>
+        <rect x="0" y="5" width="2" height="3"/>
+        <rect x="11" y="5" width="2" height="3"/>
+        <rect x="2" y="2" width="9" height="9"/>
+        <rect x="1" y="1" width="2" height="2"/><rect x="10" y="1" width="2" height="2"/>
+        <rect x="1" y="10" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/>
+      </g>
+      <rect x="5" y="5" width="3" height="3" fill="var(--hole, #0d0a08)"/>
+    </symbol>
+    <symbol id="px-candle" viewBox="0 0 7 16">
+      <g class="flame">
+        <rect x="3" y="0" width="1" height="1" fill="#ffd27a"/>
+        <rect x="2" y="1" width="3" height="2" fill="#ff9d3c"/>
+        <rect x="3" y="1" width="1" height="1" fill="#ffe9b0"/>
+      </g>
+      <rect x="3" y="3" width="1" height="1" fill="#5a4632"/>
+      <g fill="#e8dcc0">
+        <rect x="1" y="4" width="5" height="11"/>
+      </g>
+      <g fill="#c9b98f">
+        <rect x="1" y="4" width="1" height="11"/>
+        <rect x="4" y="6" width="1" height="3"/>
+        <rect x="2" y="10" width="1" height="2"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
 <div class="scanlines" aria-hidden="true"></div>
+<div class="bg-cogs" aria-hidden="true"></div>
 
 <header class="topbar">
-  <div class="aquila" aria-hidden="true">
-    <span class="wing left"></span><span class="skull"></span><span class="wing right"></span>
+  <div class="header-deco" aria-hidden="true">
+    <svg class="candle left"><use href="#px-candle"/></svg>
+    <div class="emblem">
+      <svg class="cog big"><use href="#px-cog"/></svg>
+      <svg class="skull"><use href="#px-skull"/></svg>
+    </div>
+    <svg class="candle right"><use href="#px-candle"/></svg>
   </div>
-  <h1 class="title">TINYHAMMER <span class="v2">v2</span></h1>
+  <h1 class="title">Tinyhammer <span class="v2">II</span></h1>
   <p class="subtitle">LEGIONES ASTARTES &mdash; TABLETOP COMPANION</p>
   <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="codex" role="tab">&#9881; CODEX</button>
-    <button class="tab" data-tab="forge" role="tab">&#9876; ARMY FORGE</button>
-    <button class="tab" data-tab="battle" role="tab">&#9733; BATTLE</button>
+    <button class="tab active" data-tab="codex" role="tab"><svg class="tab-ico"><use href="#px-skull"/></svg> CODEX</button>
+    <button class="tab" data-tab="forge" role="tab"><svg class="tab-ico"><use href="#px-cog"/></svg> ARMY FORGE</button>
+    <button class="tab" data-tab="battle" role="tab"><svg class="tab-ico"><use href="#px-cog"/></svg> BATTLE</button>
   </nav>
 </header>
 
@@ -43,7 +99,7 @@
           <option value="500">500</option>
           <option value="1000">1000</option>
           <option value="1500">1500</option>
-          <option value="2000" selected>2000</option>
+      <option value="2000" selected>2000</option>
           <option value="0">FREE</option>
         </select>
       </div>
@@ -57,9 +113,9 @@
     <div class="forge-layout">
       <div class="forge-catalog" id="forge-catalog"></div>
       <div class="forge-roster" id="forge-roster">
-        <h2 class="pixel-h2">WAR HOST</h2>
+        <h2 class="gothic-h2"><svg class="h2-ico"><use href="#px-cog"/></svg> WAR HOST</h2>
         <div id="roster-list"></div>
-        <div id="roster-empty" class="roster-empty">No units yet. Pick from the catalog &larr;</div>
+        <div id="roster-empty" class="roster-empty">No units yet.<br>Add from the catalog &larr;</div>
       </div>
     </div>
   </section>
@@ -68,8 +124,8 @@
   <section id="tab-battle" class="tab-panel">
     <div class="battle-layout">
       <div class="battle-turn">
-        <h2 class="pixel-h2">GAME TURN SEQUENCE</h2>
-        <p class="hint">Click a phase to see what happens. Turn marker:</p>
+        <h2 class="gothic-h2"><svg class="h2-ico"><use href="#px-cog"/></svg> GAME TURN SEQUENCE</h2>
+        <p class="hint">Step through the nine phases of a Game Turn. Click a phase for details.</p>
         <div class="turn-controls">
           <button id="turn-prev" class="px-btn small">&laquo; PREV</button>
           <span id="turn-display" class="turn-display">TURN 1</span>
@@ -80,11 +136,11 @@
       </div>
       <div class="battle-tools">
         <div class="battle-card">
-          <h2 class="pixel-h2">ATTACK SEQUENCE</h2>
-          <div id="attack-sequence"></div>
+          <h2 class="gothic-h2"><svg class="h2-ico"><use href="#px-skull"/></svg> ATTACK RESOLVER</h2>
+          <div id="attack-resolver"></div>
         </div>
         <div class="battle-card">
-          <h2 class="pixel-h2">DICE ROLLER</h2>
+          <h2 class="gothic-h2"><svg class="h2-ico"><use href="#px-cog"/></svg> DICE ROLLER</h2>
           <div class="dice-row">
             <button class="px-btn dice-btn" data-dice="1d10">1D10</button>
             <button class="px-btn dice-btn" data-dice="2d6dl">2D6 drop-low</button>
@@ -93,7 +149,7 @@
           <div id="dice-result" class="dice-result">&nbsp;</div>
         </div>
         <div class="battle-card">
-          <h2 class="pixel-h2">WOUND CHART</h2>
+          <h2 class="gothic-h2"><svg class="h2-ico"><use href="#px-skull"/></svg> WOUND CHART</h2>
           <div class="wound-picker">
             <label>STR <select id="wound-s"></select></label>
             <label>TGH <select id="wound-t"></select></label>
@@ -102,7 +158,7 @@
           <div class="wound-scroll"><table id="wound-table"></table></div>
         </div>
         <div class="battle-card">
-          <h2 class="pixel-h2">BROKEN &amp; SUPPRESSED</h2>
+          <h2 class="gothic-h2"><svg class="h2-ico"><use href="#px-cog"/></svg> BROKEN &amp; SUPPRESSED</h2>
           <div id="morale-ref"></div>
         </div>
       </div>
@@ -111,7 +167,9 @@
 </main>
 
 <footer class="footer">
+  <svg class="footer-skull"><use href="#px-skull"/></svg>
   <span>FAN-MADE COMPANION &mdash; RULES DATA FROM THE TINYHAMMER DRIVE (DEC 2026 UPDATES)</span>
+  <svg class="footer-skull"><use href="#px-skull"/></svg>
 </footer>
 
 <!-- unit detail modal -->

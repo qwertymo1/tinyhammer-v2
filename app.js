@@ -2,6 +2,8 @@
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+const parseNum = s => { const m = String(s || '').match(/\d+/); return m ? parseInt(m[0]) : 0; };
+const parseSigned = s => { const m = String(s || '').match(/([+-]?\d+)/); return m ? parseInt(m[1]) : 0; };
 
 // ---------- tabs ----------
 const tabButtons = $$('.tab');
@@ -43,12 +45,10 @@ function buildCodex() {
     const q = search.value.trim().toLowerCase();
     CODEX_SECTIONS.forEach(sec => {
       const section = $('#sec-' + sec.id);
-      const text = (sec.title + ' ' + sec.body).toLowerCase();
-      const hit = !q || text.includes(q);
+      const hit = !q || (sec.title + ' ' + sec.body).toLowerCase().includes(q);
       section.style.display = hit ? '' : 'none';
       if (hit && q) section.classList.remove('collapsed');
     });
-    // also highlight nav links
     $$('#codex-nav a').forEach(a => {
       const sec = CODEX_SECTIONS.find(s => 'sec-' + s.id === a.getAttribute('href').slice(1));
       a.style.display = $('#sec-' + sec.id).style.display === 'none' ? 'none' : '';
@@ -60,24 +60,18 @@ function buildCodex() {
 const CAT_ORDER = ['HQ', 'CMD', 'BTL', 'SPC', 'ADV'];
 const CAT_LABELS = { HQ: 'HEADQUARTERS', CMD: 'COMMAND', BTL: 'BATTLELINE', SPC: 'SPECIAL', ADV: 'ADVANCED' };
 
-// roster: array of {unit (ref), counts: [n per model row]}
-let roster = [];
+let roster = []; // {unit, counts:[], wg:{idx:count}, open:bool}
 
-function unitDefaultCounts(u) {
-  return u.models.map(m => m.min);
+function unitDefaultCounts(u) { return u.models.map(m => m.min); }
+function unitDefaultPoints(u) { return unitDefaultCounts(u).reduce((s, c, i) => s + c * u.models[i].pts, 0); }
+function entryModelCount(e) { return e.counts.reduce((s, c) => s + c, 0); }
+function entryPoints(e) {
+  let pts = e.counts.reduce((s, c, i) => s + c * e.unit.models[i].pts, 0);
+  (e.unit.wargear || []).forEach((w, j) => { if (w.cost && e.wg[j]) pts += e.wg[j] * w.cost[0]; });
+  return pts;
 }
-function unitDefaultPoints(u) {
-  return unitDefaultCounts(u).reduce((sum, c, i) => sum + c * u.models[i].pts, 0);
-}
-function entryPoints(entry) {
-  return entry.counts.reduce((sum, c, i) => sum + c * entry.unit.models[i].pts, 0);
-}
-function armyPoints() {
-  return roster.reduce((sum, e) => sum + entryPoints(e), 0);
-}
-function catCount(cat) {
-  return roster.filter(e => e.unit.cat === cat).length;
-}
+function armyPoints() { return roster.reduce((s, e) => s + entryPoints(e), 0); }
+function catCount(cat) { return roster.filter(e => e.unit.cat === cat).length; }
 
 function buildCatalog() {
   const catalog = $('#forge-catalog');
@@ -98,7 +92,7 @@ function buildCatalog() {
         <div class="u-name">${u.name}</div>
         <div class="u-meta">${u.models.map(m => m.name).join(' · ')}</div>
         <div class="u-pts">${unitDefaultPoints(u)} PTS
-          <button class="px-btn small gold u-add" style="float:right;margin-top:-2px">ADD</button>
+          <button class="px-btn small gold u-add">ADD</button>
         </div>`;
       $('.u-add', card).addEventListener('click', e => { e.stopPropagation(); addUnit(u); });
       card.addEventListener('click', () => showUnit(u));
@@ -111,24 +105,14 @@ function buildCatalog() {
 
 function addUnit(u) {
   const cap = u.cat === 'BTL' ? 6 : 3;
-  const existing = roster.filter(e => e.unit === u).length;
-  if (existing >= cap) { flashValidation(`Duplicate cap: ${u.name} max ${cap}×`, true); return; }
-  roster.push({ unit: u, counts: unitDefaultCounts(u) });
+  if (roster.filter(e => e.unit === u).length >= cap) {
+    flashValidation(`Duplicate cap: ${u.name} max ${cap}×`, true); return;
+  }
+  roster.push({ unit: u, counts: unitDefaultCounts(u), wg: {}, open: true });
   renderRoster();
-}
-
-function removeEntry(idx) {
-  roster.splice(idx, 1);
-  renderRoster();
-}
-
-function bumpCount(idx, rowIdx, delta) {
-  const e = roster[idx];
-  const m = e.unit.models[rowIdx];
-  const next = e.counts[rowIdx] + delta;
-  if (next < m.min || next > m.max) return;
-  e.counts[rowIdx] = next;
-  renderRoster();
+  // scroll the new card into view
+  const cards = $$('#roster-list .roster-card');
+  if (cards.length) cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function renderRoster() {
@@ -138,48 +122,92 @@ function renderRoster() {
   empty.style.display = roster.length ? 'none' : '';
 
   roster.forEach((e, idx) => {
-    const div = document.createElement('div');
-    div.className = 'roster-entry';
-    const rowsHtml = e.unit.models.map((m, r) => {
-      if (m.min === 0 && m.max === 0) return '';
-      // only show stepper for rows that can vary or are present
-      if (e.counts[r] === 0 && m.min === 0) return '';
-      return `<span style="font-size:.95rem;color:var(--bone-dim)">${m.name} ×${e.counts[r]}</span>`;
-    }).join(' ');
-    div.innerHTML = `
-      <div style="flex:1;min-width:0">
-        <div class="r-name">${e.unit.name}</div>
-        <div>${rowsHtml}</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:.25rem;align-items:flex-end">
-        <span class="r-pts">${entryPoints(e)}</span>
-        <div class="r-controls">
-          ${e.unit.models.map((m, r) => {
-            const canDown = e.counts[r] > m.min;
-            const canUp = e.counts[r] < m.max;
-            if (!canDown && !canUp) return '';
-            return `<button class="px-btn" data-act="down" data-row="${r}" ${canDown ? '' : 'disabled'}>−</button>
-                    <button class="px-btn" data-act="up" data-row="${r}" ${canUp ? '' : 'disabled'}>+</button>`;
-          }).join('')}
-          <button class="px-btn danger" data-act="del">X</button>
-        </div>
-      </div>`;
-    $$('button[data-act]', div).forEach(btn => {
-      btn.addEventListener('click', () => {
-        const act = btn.dataset.act;
-        if (act === 'del') removeEntry(idx);
-        else bumpCount(idx, parseInt(btn.dataset.row), act === 'up' ? 1 : -1);
-      });
+    const u = e.unit;
+    const card = document.createElement('div');
+    card.className = 'roster-card';
+
+    // ---- head ----
+    const head = document.createElement('div');
+    head.className = 'roster-head';
+    head.innerHTML = `
+      <span class="r-toggle">${e.open ? '▼' : '▶'}</span>
+      <span class="r-name">${u.name}</span>
+      <span class="r-cat">${u.cat}</span>
+      <span class="r-pts">${entryPoints(e)}</span>
+      <button class="px-btn small danger r-del" title="Remove">X</button>`;
+    head.addEventListener('click', ev => {
+      if (ev.target.closest('.r-del')) return;
+      e.open = !e.open; renderRoster();
     });
-    list.appendChild(div);
+    $('.r-del', head).addEventListener('click', () => { roster.splice(idx, 1); renderRoster(); });
+    card.appendChild(head);
+
+    if (!e.open) { $('#roster-list').appendChild(card); return; }
+
+    // ---- body ----
+    const body = document.createElement('div');
+    body.className = 'roster-body';
+
+    // models
+    const modelsHtml = u.models.map((m, r) => {
+      const fixed = m.min === m.max;
+      const ctrl = fixed
+        ? `<span class="count">×${e.counts[r]}</span>`
+        : `<span class="stepper">
+             <button class="px-btn" data-act="m-down" data-row="${r}" ${e.counts[r] > m.min ? '' : 'disabled'}>−</button>
+             <span class="count">${e.counts[r]}</span>
+             <button class="px-btn" data-act="m-up" data-row="${r}" ${e.counts[r] < m.max ? '' : 'disabled'}>+</button>
+           </span>`;
+      const range = fixed ? '' : `<span class="m-info">${m.min === 0 ? 'optional · ' : ''}${m.pts} pts/ea · max ${m.max}</span>`;
+      return `<div class="model-row"><span class="m-name">${m.name}</span>${range}${ctrl}</div>`;
+    }).join('');
+    body.innerHTML += `<div class="section-label">Models</div>${modelsHtml}`;
+
+    // wargear
+    const paid = [], free = [];
+    (u.wargear || []).forEach((w, j) => { (w.cost ? paid : free).push({ w, j }); });
+    const totalModels = entryModelCount(e);
+
+    if (paid.length) {
+      const paidHtml = paid.map(({ w, j }) => {
+        const count = e.wg[j] || 0;
+        const cost = w.cost[0], perModel = w.cost[1];
+        return `<div class="wg-row paid">
+          <span class="wg-text">${w.text}</span>
+          <span class="wg-cost">${cost} pts${perModel ? '/ea' : ''}</span>
+          <span class="stepper">
+            <button class="px-btn" data-act="wg-down" data-wj="${j}" ${count > 0 ? '' : 'disabled'}>−</button>
+            <span class="count">${count}</span>
+            <button class="px-btn" data-act="wg-up" data-wj="${j}" ${count < totalModels ? '' : 'disabled'}>+</button>
+          </span>
+        </div>`;
+      }).join('');
+      body.innerHTML += `<div class="section-label">Upgrades</div>${paidHtml}`;
+    }
+    if (free.length) {
+      const freeHtml = free.map(({ w }) =>
+        `<div class="wg-row free"><span class="wg-text">${w.text}</span></div>`).join('');
+      body.innerHTML += `<div class="section-label">Options (free)</div>${freeHtml}`;
+    }
+
+    // wire controls
+    $$('button[data-act]', body).forEach(btn => btn.addEventListener('click', () => {
+      const act = btn.dataset.act;
+      if (act === 'm-down') { e.counts[+btn.dataset.row]--; }
+      else if (act === 'm-up') { e.counts[+btn.dataset.row]++; }
+      else if (act === 'wg-down') { e.wg[+btn.dataset.wj] = Math.max(0, (e.wg[+btn.dataset.wj] || 0) - 1); }
+      else if (act === 'wg-up') { e.wg[+btn.dataset.wj] = (e.wg[+btn.dataset.wj] || 0) + 1; }
+      renderRoster();
+    }));
+
+    card.appendChild(body);
+    $('#roster-list').appendChild(card);
   });
 
-  // catalog count badges
   $$('.u-count').forEach(el => {
     const n = roster.filter(e => e.unit.name === el.dataset.count).length;
     el.textContent = n ? '×' + n : '';
   });
-
   renderTotals();
 }
 
@@ -201,7 +229,7 @@ function renderValidation() {
   const cmdPts = roster.filter(e => e.unit.cat === 'CMD').reduce((s, e) => s + entryPoints(e), 0);
 
   if (spc > btl) msgs.push(`Special (${spc}) exceeds Battleline (${btl})`);
-  if (adv >= btl && adv > 0) msgs.push(`Advanced (${adv}) must be fewer than Battleline (${btl})`);
+  if (adv > 0 && adv >= btl) msgs.push(`Advanced (${adv}) must be fewer than Battleline (${btl})`);
   if (hq > 0 && total - hq < 2 * hq) msgs.push(`Need 2+ non-HQ units per HQ (have ${hq} HQ, ${total - hq} other)`);
   if (cmd > 0 && total - cmd < 2 * cmd) msgs.push(`Need 2+ non-Command units per Command unit`);
   if (pts > 0 && cmdPts > pts * 0.25) msgs.push(`Command points (${cmdPts}) exceed 25% of force (${Math.floor(pts * 0.25)})`);
@@ -232,7 +260,6 @@ function showUnit(u) {
   const cols = u.statCols;
   let html = `<h2>${u.name}</h2><div class="u-cat">${u.catName} · OS ${u.os}</div>`;
 
-  // stats table
   html += '<table class="stat-table"><tr><th>Model</th>' +
     cols.map(c => `<th>${STAT_LABELS[c.toLowerCase()] || c}</th>`).join('') +
     '<th>Pt/ea</th></tr>';
@@ -245,8 +272,15 @@ function showUnit(u) {
 
   if (u.composition.length) html += '<h4>Composition</h4><ul>' + u.composition.map(c => `<li>${c}</li>`).join('') + '</ul>';
   if (u.equipment.length) html += '<h4>Equipment</h4><ul>' + u.equipment.map(c => `<li>${c}</li>`).join('') + '</ul>';
-  if (u.options.length) html += '<h4>Wargear Options</h4><ul>' + u.options.map(c => `<li>${c}</li>`).join('') + '</ul>';
-  if (u.abilities.length) html += '<h4>Abilities</h4><ul>' + u.abilities.map(c => `<li>${c}</li>`).join('') + '</ul>';
+
+  const paid = (u.wargear || []).filter(w => w.cost);
+  const free = (u.wargear || []).filter(w => !w.cost);
+  if (paid.length) html += '<h4>Upgrades</h4><ul>' + paid.map(w =>
+    `<li>${w.text} <em>(${w.cost[0]} pts${w.cost[1] ? '/ea' : ''})</em></li>`).join('') + '</ul>';
+  if (free.length) html += '<h4>Options</h4><ul>' + free.map(w => `<li>${w.text}</li>`).join('') + '</ul>';
+
+  const abilities = (u.abilitiesClean && u.abilitiesClean.length) ? u.abilitiesClean : u.abilities;
+  if (abilities && abilities.length) html += '<h4>Abilities</h4><ul>' + abilities.map(c => `<li>${c}</li>`).join('') + '</ul>';
   Object.entries(u.weaponLists).forEach(([name, items]) => {
     html += `<h4>${name}</h4><p class="kw">${items.join(', ')}</p>`;
   });
@@ -257,7 +291,6 @@ function showUnit(u) {
   $('#modal-backdrop').classList.remove('hidden');
 }
 
-// unit cards open the detail modal directly (see buildCatalog); ADD button adds to roster.
 $('#modal-close').addEventListener('click', () => $('#modal-backdrop').classList.add('hidden'));
 $('#modal-backdrop').addEventListener('click', e => {
   if (e.target === $('#modal-backdrop')) $('#modal-backdrop').classList.add('hidden');
@@ -289,7 +322,7 @@ const PHASES = [
     'Declare a Primary target and optionally one Secondary; every chosen target must receive at least one attack.',
     'Check Line of Sight (1mm base-center to base-center; solid impassable terrain blocks).',
     'Resolve attacks by weapon: pick one weapon by name, distribute attacks, check Range, roll 1 Attack Die per A.',
-    'Firing into combat: missed attacks hit the friendly unit engaged instead.'] },
+    'Firing into combat: a miss hits the friendly unit engaged instead.'] },
   { name: 'COMBAT', order: 'Int + Priority — highest first', steps: [
     'Units that charged this turn may not activate again.',
     'Each Engaged unit targets an enemy unit it is Engaged with.',
@@ -320,33 +353,18 @@ function buildBattle() {
   $('#turn-prev').addEventListener('click', () => { if (currentTurn > 1) { currentTurn--; updateTurn(); } });
   $('#turn-next').addEventListener('click', () => { currentTurn++; updateTurn(); });
 
-  // attack sequence card
-  $('#attack-sequence').innerHTML = `
-    <ol style="margin-left:1.3rem">
-      <li><strong style="color:var(--gold)">HIT</strong> — 1D10 + weapon Hit modifier ≥ SR (shooting) / CR (melee)</li>
-      <li><strong style="color:var(--gold)">WOUND</strong> — 1D10 vs the Strength/Toughness chart below</li>
-      <li><strong style="color:var(--gold)">SAVE</strong> — defender 1D10 vs SV, modified by AP</li>
-      <li><strong style="color:var(--gold)">DAMAGE</strong> — unsaved wounds inflict D</li>
-    </ol>
-    <p style="color:var(--bone-dim);font-size:1.05rem;margin-top:.5rem">Out-of-range attacks automatically miss.
-    Firing into combat: a miss hits the friendly unit engaged instead.</p>`;
+  buildResolver();
 
-  // dice roller
   $$('.dice-btn').forEach(btn => btn.addEventListener('click', () => rollDice(btn.dataset.dice)));
 
-  // wound chart
   const sSel = $('#wound-s'), tSel = $('#wound-t');
-  for (let i = 1; i <= 20; i++) {
-    sSel.add(new Option(i, i));
-    tSel.add(new Option(i, i));
-  }
+  for (let i = 1; i <= 20; i++) { sSel.add(new Option(i, i)); tSel.add(new Option(i, i)); }
   sSel.value = 4; tSel.value = 4;
   sSel.addEventListener('change', updateWound);
   tSel.addEventListener('change', updateWound);
   buildWoundTable();
   updateWound();
 
-  // morale reference
   $('#morale-ref').innerHTML = `
     <p><strong>Rattled token:</strong> casualty removed · &gt;50% casualties · friendly within 3" destroyed · began turn Broken.</p>
     <p><strong>Rattled test:</strong> Ld test for at least half (round up) of tokens. Fail = 1 Broken marker.
@@ -356,9 +374,7 @@ function buildBattle() {
     <p><strong>Regroup:</strong> in Priority Phase; removes all Broken markers at Resolution.</p>`;
 }
 
-function updateTurn() {
-  $('#turn-display').textContent = 'TURN ' + currentTurn;
-}
+function updateTurn() { $('#turn-display').textContent = 'TURN ' + currentTurn; }
 
 function selectPhase(i) {
   currentPhase = i;
@@ -373,19 +389,124 @@ function selectPhase(i) {
     <ul>${p.steps.map(s => `<li>${s}</li>`).join('')}</ul>`;
 }
 
+// ---- attack resolver ----
+function weaponOptions() {
+  const opts = [];
+  WEAPONS.forEach(w => {
+    if (w.profiles && w.profiles.length) {
+      w.profiles.forEach(p => opts.push({ label: `${w.name} › ${p.name}`, w: { ...p, section: w.section } }));
+    } else if (w.type || w.s) {
+      opts.push({ label: w.name, w });
+    }
+  });
+  return opts;
+}
+
+function buildResolver() {
+  const el = $('#attack-resolver');
+  const wopts = weaponOptions();
+  el.innerHTML = `
+    <div class="resolver-row">
+      <label>ATTACKER</label>
+      <select id="res-att"></select>
+    </div>
+    <div class="resolver-row">
+      <label>WEAPON</label>
+      <select id="res-wep"></select>
+    </div>
+    <div class="resolver-row">
+      <label>TARGET</label>
+      <select id="res-tgt"></select>
+    </div>
+    <div class="resolver-steps" id="res-steps"></div>
+    <div class="resolver-result" id="res-result"></div>`;
+
+  const att = $('#res-att'), wep = $('#res-wep'), tgt = $('#res-tgt');
+  UNITS.forEach(u => att.add(new Option(u.name, u.name)));
+  wopts.forEach((o, i) => wep.add(new Option(o.label, i)));
+  UNITS.forEach(u => tgt.add(new Option(u.name, u.name)));
+  att.value = 'Tactical Astartes';
+  // sensible default weapon: Boltgun if present, else first
+  const boltgunIdx = wopts.findIndex(o => o.label === 'Boltgun');
+  wep.value = boltgunIdx >= 0 ? boltgunIdx : 0;
+  tgt.value = 'Infantry Neophytes';
+
+  [att, wep, tgt].forEach(s => s.addEventListener('change', updateResolver));
+  updateResolver();
+}
+
+function updateResolver() {
+  const att = UNITS.find(u => u.name === $('#res-att').value);
+  const tgt = UNITS.find(u => u.name === $('#res-tgt').value);
+  const wopts = weaponOptions();
+  const w = wopts[+$('#res-wep').value].w;
+  const am = att.models[0], tm = tgt.models[0];
+
+  const isMelee = (w.type || '').toLowerCase() === 'melee';
+  const baseHit = Math.max(2, isMelee ? parseNum(am.cr) : parseNum(am.sr));
+  const hitMod = parseSigned(w.hit);
+  const effHit = Math.max(2, baseHit - hitMod);
+
+  let effS;
+  const ws = (w.s || '').trim();
+  const aS = parseNum(am.s);
+  if (/^[+-]\d+$/.test(ws)) effS = aS + parseInt(ws);
+  else if (/^\d+$/.test(ws)) effS = parseInt(ws);
+  else effS = aS;
+  effS = Math.min(20, Math.max(1, effS));
+  const tT = Math.min(20, Math.max(1, parseNum(tm.t)));
+  const woundTarget = WOUND_CHART[effS - 1][tT - 1];
+
+  const sv = parseNum(tm.sv) || parseNum(tm.av) || 0;
+  const ap = parseSigned(w.ap);
+  const saveTarget = sv ? Math.max(2, sv - ap) : null;
+
+  const steps = $('#res-steps');
+  steps.innerHTML = `
+    <div class="resolver-step">
+      <span class="step-name">HIT</span>
+      <span class="step-target">${isMelee ? 'CR' : 'SR'} ${baseHit}+ ${hitMod ? `(weapon ${hitMod > 0 ? '+' : ''}${hitMod})` : ''} → need</span>
+      <span class="step-roll" data-base="${effHit}">${effHit}+</span>
+      <button class="px-btn small" data-roll="hit">ROLL</button>
+    </div>
+    <div class="resolver-step">
+      <span class="step-name">WOUND</span>
+      <span class="step-target">S${effS} vs T${tT} → need</span>
+      <span class="step-roll" data-base="${woundTarget}">${woundTarget}+</span>
+      <button class="px-btn small" data-roll="wound">ROLL</button>
+    </div>
+    ${saveTarget ? `
+    <div class="resolver-step">
+      <span class="step-name">SAVE</span>
+      <span class="step-target">SV ${sv}+ ${ap ? `(AP ${ap})` : ''} → need</span>
+      <span class="step-roll" data-base="${saveTarget}">${saveTarget}+</span>
+      <button class="px-btn small" data-roll="save">ROLL</button>
+    </div>` : ''}`;
+
+  $$('button[data-roll]', steps).forEach(btn => btn.addEventListener('click', () => {
+    const rollEl = btn.previousElementSibling;
+    const base = +rollEl.dataset.base;
+    const r = 1 + Math.floor(Math.random() * 10);
+    rollEl.textContent = r;
+    rollEl.classList.toggle('hit', r >= base);
+    rollEl.classList.toggle('miss', r < base);
+  }));
+
+  $('#res-result').innerHTML =
+    `<strong>${att.name}</strong> attacks <strong>${tgt.name}</strong> with <strong>${w.name}</strong>: ` +
+    `hit on ${effHit}+, wound on ${woundTarget}+${saveTarget ? `, target saves on ${saveTarget}+` : ''}.`;
+}
+
 function rollDice(kind) {
   const out = $('#dice-result');
   if (kind === '1d10') {
-    const r = 1 + Math.floor(Math.random() * 10);
-    out.innerHTML = `${r} <span class="rolls">(1D10)</span>`;
+    out.innerHTML = `${1 + Math.floor(Math.random() * 10)} <span class="rolls">(1D10)</span>`;
   } else if (kind === '2d6') {
     const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
     out.innerHTML = `${a + b} <span class="rolls">(${a} + ${b})</span>`;
-  } else { // 2d6 drop lowest, min 2
+  } else {
     const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
-    const kept = Math.max(a, b);
-    const dropped = Math.min(a, b);
-    out.innerHTML = `${kept} <span class="rolls">(kept ${kept}, dropped ${dropped})</span>`;
+    out.innerHTML = `${Math.max(a, b)} <span class="rolls">(kept ${Math.max(a, b)}, dropped ${Math.min(a, b)})</span>`;
   }
 }
 
