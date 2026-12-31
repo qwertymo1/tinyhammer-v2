@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tinyhammer v2 — Legiones Astartes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="aquila" aria-hidden="true">
+    <span class="wing left"></span><span class="skull"></span><span class="wing right"></span>
+  </div>
+  <h1 class="title">TINYHAMMER <span class="v2">v2</span></h1>
+  <p class="subtitle">LEGIONES ASTARTES &mdash; TABLETOP COMPANION</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="codex" role="tab">&#9881; CODEX</button>
+    <button class="tab" data-tab="forge" role="tab">&#9876; ARMY FORGE</button>
+    <button class="tab" data-tab="battle" role="tab">&#9733; BATTLE</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ CODEX (RULES) ============ -->
+  <section id="tab-codex" class="tab-panel active">
+    <div class="codex-layout">
+      <aside class="codex-nav" id="codex-nav"></aside>
+      <div class="codex-content" id="codex-content"></div>
+    </div>
+  </section>
+
+  <!-- ============ ARMY FORGE (BUILDER) ============ -->
+  <section id="tab-forge" class="tab-panel">
+    <div class="forge-bar">
+      <div class="forge-budget">
+        <label for="budget">POINTS BUDGET</label>
+        <select id="budget">
+          <option value="500">500</option>
+          <option value="1000">1000</option>
+          <option value="1500">1500</option>
+          <option value="2000" selected>2000</option>
+          <option value="0">FREE</option>
+        </select>
+      </div>
+      <div class="forge-total">
+        <span class="label">ARMY POINTS</span>
+        <span id="army-points" class="points">0</span>
+        <span class="label">/ <span id="budget-label">2000</span></span>
+      </div>
+      <div class="forge-validation" id="force-validation"></div>
+    </div>
+    <div class="forge-layout">
+      <div class="forge-catalog" id="forge-catalog"></div>
+      <div class="forge-roster" id="forge-roster">
+        <h2 class="pixel-h2">WAR HOST</h2>
+        <div id="roster-list"></div>
+        <div id="roster-empty" class="roster-empty">No units yet. Pick from the catalog &larr;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BATTLE ============ -->
+  <section id="tab-battle" class="tab-panel">
+    <div class="battle-layout">
+      <div class="battle-turn">
+        <h2 class="pixel-h2">GAME TURN SEQUENCE</h2>
+        <p class="hint">Click a phase to see what happens. Turn marker:</p>
+        <div class="turn-controls">
+          <button id="turn-prev" class="px-btn small">&laquo; PREV</button>
+          <span id="turn-display" class="turn-display">TURN 1</span>
+          <button id="turn-next" class="px-btn small">NEXT &raquo;</button>
+        </div>
+        <ol class="phase-track" id="phase-track"></ol>
+        <div class="phase-detail" id="phase-detail"></div>
+      </div>
+      <div class="battle-tools">
+        <div class="battle-card">
+          <h2 class="pixel-h2">ATTACK SEQUENCE</h2>
+          <div id="attack-sequence"></div>
+        </div>
+        <div class="battle-card">
+          <h2 class="pixel-h2">DICE ROLLER</h2>
+          <div class="dice-row">
+            <button class="px-btn dice-btn" data-dice="1d10">1D10</button>
+            <button class="px-btn dice-btn" data-dice="2d6dl">2D6 drop-low</button>
+            <button class="px-btn dice-btn" data-dice="2d6">2D6</button>
+          </div>
+          <div id="dice-result" class="dice-result">&nbsp;</div>
+        </div>
+        <div class="battle-card">
+          <h2 class="pixel-h2">WOUND CHART</h2>
+          <div class="wound-picker">
+            <label>STR <select id="wound-s"></select></label>
+            <label>TGH <select id="wound-t"></select></label>
+          </div>
+          <div id="wound-result" class="wound-result"></div>
+          <div class="wound-scroll"><table id="wound-table"></table></div>
+        </div>
+        <div class="battle-card">
+          <h2 class="pixel-h2">BROKEN &amp; SUPPRESSED</h2>
+          <div id="morale-ref"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>FAN-MADE COMPANION &mdash; RULES DATA FROM THE TINYHAMMER DRIVE (DEC 2026 UPDATES)</span>
+</footer>
+
+<!-- unit detail modal -->
+<div id="modal-backdrop" class="modal-backdrop hidden">
+  <div class="modal" id="modal">
+    <button class="modal-close px-btn small" id="modal-close">X</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
