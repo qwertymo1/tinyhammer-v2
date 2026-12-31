@@ -15,14 +15,17 @@ with a dark gothic Warhammer aesthetic — skulls, cogs, and candlelight.
   (HQ / Command / Battleline / Special / Advanced). Each added unit becomes an
   expandable card with **model-count steppers** and an interactive **wargear picker** —
   paid upgrades get their own steppers (cost shown per model where the datasheet says
-  so), free swaps are listed for reference. Live points total against a selectable
+  so), free swaps are listed for reference (a red **x2** badge marks gear that costs
+  double when taken through that option). Live points total against a selectable
   budget, plus Force Organization validation (Special ≤ Battleline, Advanced < Battleline,
   HQ/Command ratios, 25% Command cap, duplicate caps). Click any unit for its full datasheet.
-- **BATTLE** — a guided combat companion: a clickable nine-phase turn tracker with a
-  turn counter, an **attack resolver** (pick attacker, weapon, and target — it computes
-  the Hit / Wound / Armor Save target numbers and lets you roll each step), a dice roller
-  (1D10, 2D6, 2D6 drop-lowest for charges), an interactive Strength-vs-Toughness wound
-  chart, and a Broken/Suppressed quick reference.
+- **BATTLE** — a guided combat companion, headed by a **battle tracker**: load your War
+  Host with one tap, then use −/+ to track each unit's models, wounds, and Broken /
+  Suppressed / Rattled markers, with an **undo** that says what it will undo. Below it:
+  a clickable nine-phase turn sequence, an **attack resolver** (pick attacker, weapon, and
+  target — it computes the Hit / Wound / Armor Save target numbers and lets you roll each
+  step), a dice roller (1D10, 2D6, 2D6 drop-lowest for charges), an interactive
+  Strength-vs-Toughness wound chart, and a Broken/Suppressed quick reference.
 
 ## Data source
 

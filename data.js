@@ -196,7 +196,8 @@ const UNITS = [
    },
    {
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Praetor Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
@@ -231,11 +232,13 @@ const UNITS = [
    },
    {
     "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
@@ -2285,7 +2288,8 @@ const UNITS = [
    },
    {
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Veteran Sergeant Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
@@ -2324,11 +2328,13 @@ const UNITS = [
    },
    {
     "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 option from the Chapter Standards list",
@@ -2851,7 +2857,8 @@ const UNITS = [
    },
    {
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Lieutenant Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
@@ -2890,11 +2897,13 @@ const UNITS = [
    },
    {
     "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
@@ -3140,7 +3149,8 @@ const UNITS = [
    },
    {
     "text": "This model may exchange their 1 Storm Bolter with 1 option from Librarian Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
@@ -3787,7 +3797,8 @@ const UNITS = [
    },
    {
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Champion Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
@@ -3826,7 +3837,8 @@ const UNITS = [
    },
    {
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
@@ -4270,7 +4282,8 @@ const UNITS = [
    },
    {
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Captain Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
@@ -4309,11 +4322,13 @@ const UNITS = [
    },
    {
     "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
-    "cost": null
+    "cost": null,
+    "costNote": "x2"
    },
    {
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
@@ -5857,7 +5872,6 @@ const UNITS = [
   ]
  }
 ];
-
 const WEAPONS = [
  {
   "name": "Armored Hull",

@@ -417,6 +417,19 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.4rem; }
 .wg-row.free { color: var(--bone-dim); }
 .wg-row.free .wg-text { font-style: italic; }
 .wg-row.paid .wg-text { color: var(--bone); }
+.wg-x2 {
+  flex-shrink: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-style: normal;
+  font-size: .8rem;
+  letter-spacing: .5px;
+  color: var(--red-brt);
+  border: 1px solid var(--red);
+  border-radius: 2px;
+  padding: 0 .4rem;
+  white-space: nowrap;
+}
 
 /* ---------- BATTLE ---------- */
 .battle-layout { display: grid; grid-template-columns: 1fr 400px; gap: 1.4rem; }
@@ -437,6 +450,27 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.4rem; }
   text-shadow: 0 2px 0 #000;
   letter-spacing: 1px;
 }
+
+/* ---------- BATTLE TRACKER ---------- */
+.tracker-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem; margin-bottom: .7rem; }
+.tracker-controls { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; }
+.tracker-controls .turn-display { font-size: 1.15rem; }
+.tracker-select {
+  background: var(--bg2); color: var(--bone);
+  border: 2px solid var(--border); padding: .3rem .4rem;
+  font-family: var(--body); font-size: .9rem; max-width: 190px;
+}
+.tracker-unit {
+  border: 2px solid var(--border); border-left: 4px solid var(--gold-dim);
+  background: var(--panel2); padding: .55rem .75rem; margin-bottom: .55rem;
+}
+.tracker-unit-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .45rem; }
+.tracker-unit-name { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--bone); letter-spacing: .5px; }
+.tracker-stats { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
+.tracker-group { display: inline-flex; align-items: center; gap: .35rem; }
+.tracker-label { color: var(--bone-dim); font-size: .78rem; text-transform: uppercase; letter-spacing: .5px; min-width: 3.6rem; }
+.tracker-val { font-family: var(--display); font-weight: 600; font-size: 1.1rem; color: var(--gold-brt); min-width: 1.6rem; text-align: center; }
+.tracker-group .px-btn { min-width: 2.1rem; padding: .3rem .55rem; font-size: .95rem; }
 
 .phase-track { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1rem; }
 .phase-track li {

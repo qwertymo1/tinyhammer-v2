@@ -186,8 +186,8 @@ function renderRoster() {
     }
     if (free.length) {
       const freeHtml = free.map(({ w }) =>
-        `<div class="wg-row free"><span class="wg-text">${w.text}</span></div>`).join('');
-      body.innerHTML += `<div class="section-label">Options (free)</div>${freeHtml}`;
+        `<div class="wg-row free"><span class="wg-text">${w.text}</span>${w.costNote === 'x2' ? '<span class="wg-x2" title="The gear taken through this option costs double">x2</span>' : ''}</div>`).join('');
+      body.innerHTML += `<div class="section-label">Options</div>${freeHtml}`;
     }
 
     // wire controls
@@ -277,7 +277,7 @@ function showUnit(u) {
   const free = (u.wargear || []).filter(w => !w.cost);
   if (paid.length) html += '<h4>Upgrades</h4><ul>' + paid.map(w =>
     `<li>${w.text} <em>(${w.cost[0]} pts${w.cost[1] ? '/ea' : ''})</em></li>`).join('') + '</ul>';
-  if (free.length) html += '<h4>Options</h4><ul>' + free.map(w => `<li>${w.text}</li>`).join('') + '</ul>';
+  if (free.length) html += '<h4>Options</h4><ul>' + free.map(w => `<li>${w.text}${w.costNote === 'x2' ? ' <em>(gear taken through this option costs double)</em>' : ''}</li>`).join('') + '</ul>';
 
   const abilities = (u.abilitiesClean && u.abilitiesClean.length) ? u.abilitiesClean : u.abilities;
   if (abilities && abilities.length) html += '<h4>Abilities</h4><ul>' + abilities.map(c => `<li>${c}</li>`).join('') + '</ul>';
@@ -372,6 +372,99 @@ function buildBattle() {
     <p><strong>Suppression:</strong> Cmd test per token on a Suppression weapon&rsquo;s hits. Fail = 1 Suppressed marker.
     Each Suppressed: −1 M, SR, CR. Remove 1 in Resolution (all if Regrouped).</p>
     <p><strong>Regroup:</strong> in Priority Phase; removes all Broken markers at Resolution.</p>`;
+}
+
+// ---- battle tracker ----
+const FIELD_LABELS = { models: 'models', wounds: 'wounds', broken: 'Broken', suppressed: 'Suppressed', rattled: 'Rattled' };
+let battle = { units: [], undo: [] };
+
+function trackerGroup(label, value, i, field) {
+  return `<span class="tracker-group">
+    <span class="tracker-label">${label}</span>
+    <button class="px-btn" data-act="chg" data-i="${i}" data-field="${field}" data-delta="-1" ${value <= 0 ? 'disabled' : ''}>&minus;</button>
+    <span class="tracker-val">${value}</span>
+    <button class="px-btn" data-act="chg" data-i="${i}" data-field="${field}" data-delta="1">+</button>
+  </span>`;
+}
+
+function renderBattle() {
+  const list = $('#tracker-list');
+  const empty = $('#tracker-empty');
+  list.innerHTML = '';
+  empty.style.display = battle.units.length ? 'none' : '';
+  battle.units.forEach((u, i) => {
+    const row = document.createElement('div');
+    row.className = 'tracker-unit';
+    row.innerHTML = `
+      <div class="tracker-unit-head">
+        <span class="tracker-unit-name">${u.name}</span>
+        <button class="px-btn small danger" data-act="rm" data-i="${i}" title="Remove unit">&#10005;</button>
+      </div>
+      <div class="tracker-stats">
+        ${trackerGroup('Models', u.models, i, 'models')}
+        ${trackerGroup('Wounds', u.wounds, i, 'wounds')}
+        ${trackerGroup('Broken', u.broken, i, 'broken')}
+        ${trackerGroup('Suppressed', u.suppressed, i, 'suppressed')}
+        ${trackerGroup('Rattled', u.rattled, i, 'rattled')}
+      </div>`;
+    list.appendChild(row);
+  });
+  $$('button[data-act]', list).forEach(btn => btn.addEventListener('click', () => {
+    const i = +btn.dataset.i;
+    if (btn.dataset.act === 'rm') { battle.units.splice(i, 1); renderBattle(); return; }
+    changeUnit(i, btn.dataset.field, +btn.dataset.delta);
+  }));
+  const undoBtn = $('#tracker-undo');
+  if (battle.undo.length) {
+    undoBtn.disabled = false;
+    undoBtn.textContent = 'UNDO: ' + battle.undo[battle.undo.length - 1].label;
+  } else {
+    undoBtn.disabled = true;
+    undoBtn.textContent = 'UNDO';
+  }
+}
+
+function changeUnit(i, field, delta) {
+  const u = battle.units[i];
+  const old = u[field];
+  const nv = Math.max(0, old + delta);
+  if (nv === old) return;
+  u[field] = nv;
+  battle.undo.push({ unit: u, field, delta, label: u.name + ' ' + FIELD_LABELS[field] + ' ' + (delta > 0 ? '+' : '\u2212') + Math.abs(delta) });
+  if (battle.undo.length > 50) battle.undo.shift();
+  renderBattle();
+}
+
+function undoBattle() {
+  const a = battle.undo.pop();
+  if (!a) return;
+  a.unit[a.field] = Math.max(0, a.unit[a.field] - a.delta);
+  renderBattle();
+}
+
+function battleUnitDefaults(name) {
+  const u = UNITS.find(x => x.name === name);
+  const w = u && u.models[0] && u.models[0].w ? parseNum(u.models[0].w) : 1;
+  return { name, models: 1, wounds: w || 1, broken: 0, suppressed: 0, rattled: 0 };
+}
+
+function startFromArmy() {
+  if (!roster.length) { flashValidation('Your War Host is empty — add units in the Army Forge first.', true); return; }
+  battle.units = roster.map(e => {
+    const w = e.unit.models[0] && e.unit.models[0].w ? parseNum(e.unit.models[0].w) : 1;
+    return { name: e.unit.name, models: entryModelCount(e), wounds: w || 1, broken: 0, suppressed: 0, rattled: 0 };
+  });
+  battle.undo = [];
+  renderBattle();
+}
+
+function buildTracker() {
+  const sel = $('#tracker-add-unit');
+  UNITS.forEach(u => sel.add(new Option(u.name, u.name)));
+  $('#tracker-from-army').addEventListener('click', startFromArmy);
+  $('#tracker-add').addEventListener('click', () => { battle.units.push(battleUnitDefaults(sel.value)); renderBattle(); });
+  $('#tracker-undo').addEventListener('click', undoBattle);
+  renderBattle();
 }
 
 function updateTurn() { $('#turn-display').textContent = 'TURN ' + currentTurn; }
@@ -535,5 +628,6 @@ function updateWound() {
 buildCodex();
 buildCatalog();
 buildBattle();
+buildTracker();
 $('#budget').addEventListener('change', renderTotals);
 renderRoster();

@@ -122,15 +122,26 @@
 
   <!-- ============ BATTLE ============ -->
   <section id="tab-battle" class="tab-panel">
+    <div class="battle-card tracker-card">
+      <div class="tracker-head">
+        <h2 class="gothic-h2"><svg class="h2-ico"><use href="#px-skull"/></svg> BATTLE TRACKER</h2>
+        <div class="tracker-controls">
+          <button id="turn-prev" class="px-btn small" title="Previous turn">&laquo;</button>
+          <span id="turn-display" class="turn-display">TURN 1</span>
+          <button id="turn-next" class="px-btn small" title="Next turn">&raquo;</button>
+          <button id="tracker-undo" class="px-btn small" disabled>UNDO</button>
+          <button id="tracker-from-army" class="px-btn small" title="Load your War Host from the Army Forge">FROM ARMY</button>
+          <select id="tracker-add-unit" class="tracker-select" title="Add a unit manually"></select>
+          <button id="tracker-add" class="px-btn small">ADD</button>
+        </div>
+      </div>
+      <div id="tracker-list"></div>
+      <div id="tracker-empty" class="roster-empty">No units tracked yet. Build an army in the Forge, then tap FROM ARMY.</div>
+    </div>
     <div class="battle-layout">
       <div class="battle-turn">
         <h2 class="gothic-h2"><svg class="h2-ico"><use href="#px-cog"/></svg> GAME TURN SEQUENCE</h2>
         <p class="hint">Step through the nine phases of a Game Turn. Click a phase for details.</p>
-        <div class="turn-controls">
-          <button id="turn-prev" class="px-btn small">&laquo; PREV</button>
-          <span id="turn-display" class="turn-display">TURN 1</span>
-          <button id="turn-next" class="px-btn small">NEXT &raquo;</button>
-        </div>
         <ol class="phase-track" id="phase-track"></ol>
         <div class="phase-detail" id="phase-detail"></div>
       </div>
