@@ -137,6 +137,16 @@ svg { shape-rendering: crispEdges; }
   text-shadow: 0 3px 0 #000, 0 0 24px rgba(201,162,39,.35);
 }
 .title .v2 { color: var(--red-brt); }
+.tagline {
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 2.5px;
+  margin-top: .55rem;
+  text-shadow: 0 1px 0 #000, 0 0 12px rgba(201,162,39,.25);
+}
 .subtitle {
   font-family: var(--display);
   font-size: .95rem;
