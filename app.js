@@ -121,7 +121,7 @@ function wargearItems(u, w) {
   const text = w.text || '';
   const fol = text.match(/following:\s*(.+)$/i);
   if (fol) {
-    const items = fol[1].split(';').map(s => s.trim().replace(/^\d+\s+/, '').trim()).filter(Boolean);
+    const items = fol[1].split(/[;,]/).map(s => s.trim().replace(/^\d+\s+/, '').trim()).filter(Boolean);
     if (items.length) return items;
   }
   const wl = u.weaponLists || {};
@@ -437,6 +437,35 @@ function trackerGroup(label, value, i, field) {
   </span>`;
 }
 
+// Concise label for a wargear option (best-effort: "Name: …" -> Name, "… take: 1 X" -> X).
+function wargearShort(w) {
+  const t = (w.text || '').trim();
+  let m = t.match(/^([^:]{3,40}):\s/);
+  if (m) return m[1].trim();
+  m = t.match(/:\s*(.+)$/);
+  if (m) {
+    const items = m[1].split(/[;,]/).map(s => s.trim().replace(/^\d+\s+/, '').trim()).filter(Boolean);
+    if (items.length === 1) return items[0];
+    if (items.length <= 2 && items.every(x => x.length <= 30)) return items.join(' / ');
+  }
+  m = t.match(/upgrade to\s+(.+?)(?:\s+and\b|\s+to\b|[,.:]|\s*$)/);
+  if (m && m[1].trim().length <= 40) return m[1].trim();
+  return t.length > 45 ? t.slice(0, 45).trim() + '…' : t;
+}
+
+// The wargear a roster entry has equipped: paid upgrades (with counts) and free options
+// (with the chosen gear when the option offered a pick).
+function equippedWargear(e) {
+  const out = [];
+  (e.unit.wargear || []).forEach((w, j) => {
+    const count = e.wg[j] || 0;
+    if (!count) return;
+    if (w.cost) out.push({ label: wargearShort(w), count, full: w.text });
+    else out.push({ label: (e.wgItem && e.wgItem[j]) || wargearShort(w), count: 1, full: w.text });
+  });
+  return out;
+}
+
 function renderBattle() {
   const list = $('#tracker-list');
   const empty = $('#tracker-empty');
@@ -456,7 +485,8 @@ function renderBattle() {
         ${trackerGroup('Broken', u.broken, i, 'broken')}
         ${trackerGroup('Suppressed', u.suppressed, i, 'suppressed')}
         ${trackerGroup('Rattled', u.rattled, i, 'rattled')}
-      </div>`;
+      </div>
+      ${u.wargear && u.wargear.length ? `<div class="tracker-wargear"><span class="tracker-wg-label">Wargear</span>${u.wargear.map(w => `<span class="tracker-chip" title="${(w.full || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">${w.label}${w.count > 1 ? ' &times;' + w.count : ''}</span>`).join('')}</div>` : ''}`;
     list.appendChild(row);
   });
   $$('button[data-act]', list).forEach(btn => btn.addEventListener('click', () => {
@@ -495,14 +525,14 @@ function undoBattle() {
 function battleUnitDefaults(name) {
   const u = UNITS.find(x => x.name === name);
   const w = u && u.models[0] && u.models[0].w ? parseNum(u.models[0].w) : 1;
-  return { name, models: 1, wounds: w || 1, broken: 0, suppressed: 0, rattled: 0 };
+  return { name, models: 1, wounds: w || 1, broken: 0, suppressed: 0, rattled: 0, wargear: [] };
 }
 
 function startFromArmy() {
   if (!roster.length) { flashValidation('Your War Host is empty — add units in the Army Forge first.', true); return; }
   battle.units = roster.map(e => {
     const w = e.unit.models[0] && e.unit.models[0].w ? parseNum(e.unit.models[0].w) : 1;
-    return { name: e.unit.name, models: entryModelCount(e), wounds: w || 1, broken: 0, suppressed: 0, rattled: 0 };
+    return { name: e.unit.name, models: entryModelCount(e), wounds: w || 1, broken: 0, suppressed: 0, rattled: 0, wargear: equippedWargear(e) };
   });
   battle.undo = [];
   renderBattle();
