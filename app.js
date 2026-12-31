@@ -108,11 +108,40 @@ function addUnit(u) {
   if (roster.filter(e => e.unit === u).length >= cap) {
     flashValidation(`Duplicate cap: ${u.name} max ${cap}×`, true); return;
   }
-  roster.push({ unit: u, counts: unitDefaultCounts(u), wg: {}, open: true });
+  roster.push({ unit: u, counts: unitDefaultCounts(u), wg: {}, wgItem: {}, open: true });
   renderRoster();
   // scroll the new card into view
   const cards = $$('#roster-list .roster-card');
   if (cards.length) cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// Extract the concrete gear an option lets you choose: an inline "following: X; Y; Z"
+// list, or the weapon list the option references ("from the Heavy Weapons list").
+function wargearItems(u, w) {
+  const text = w.text || '';
+  const fol = text.match(/following:\s*(.+)$/i);
+  if (fol) {
+    const items = fol[1].split(';').map(s => s.trim().replace(/^\d+\s+/, '').trim()).filter(Boolean);
+    if (items.length) return items;
+  }
+  const wl = u.weaponLists || {};
+  const m = text.match(/from\s+(.+?)\s+list/i);
+  if (m) {
+    const names = m[1].split(/\s+or\s+/i).map(s => s.replace(/^(?:either\s+)?the\s+/i, '').trim());
+    const keys = Object.keys(wl);
+    // datasheets are inconsistent about plurals ("Sergeant Pistols" vs key "Sergeants Pistols")
+    const norm = s => s.toLowerCase().split(/\s+/).map(w => w.replace(/s+$/, '')).join(' ');
+    const items = [];
+    names.forEach(nm => {
+      let key = keys.find(k => k.toLowerCase() === nm.toLowerCase());
+      if (!key) key = keys.find(k => norm(k) === norm(nm));
+      if (key) (wl[key] || []).forEach(s => s.split(',').forEach(x => {
+        const t = x.trim(); if (t && !items.includes(t)) items.push(t);
+      }));
+    });
+    if (items.length) return items;
+  }
+  return [];
 }
 
 function renderRoster() {
@@ -185,8 +214,23 @@ function renderRoster() {
       body.innerHTML += `<div class="section-label">Upgrades</div>${paidHtml}`;
     }
     if (free.length) {
-      const freeHtml = free.map(({ w }) =>
-        `<div class="wg-row free"><span class="wg-text">${w.text}</span>${w.costNote === 'x2' ? '<span class="wg-x2" title="The gear taken through this option costs double">x2</span>' : ''}</div>`).join('');
+      const freeHtml = free.map(({ w, j }) => {
+        const on = !!e.wg[j];
+        const items = wargearItems(u, w);
+        const sel = (e.wgItem && e.wgItem[j]) || '';
+        const itemHtml = items.length ? `
+          <select class="wg-item" data-act="wg-item" data-wj="${j}">
+            <option value="">— choose —</option>
+            ${items.map(it => `<option value="${it}" ${it === sel ? 'selected' : ''}>${it}</option>`).join('')}
+          </select>` : '';
+        return `<div class="wg-row free ${on ? 'on' : ''}">
+          <button class="wg-toggle ${on ? 'on' : ''}" data-act="wg-free" data-wj="${j}" title="${on ? 'Equipped — click to remove' : 'Click to equip this option'}">${on ? '✓' : ''}</button>
+          <div class="wg-free-body">
+            <div class="wg-text-line"><span class="wg-text">${w.text}</span>${w.costNote === 'x2' ? '<span class="wg-x2" title="The gear taken through this option costs double">x2</span>' : ''}</div>
+            ${itemHtml}
+          </div>
+        </div>`;
+      }).join('');
       body.innerHTML += `<div class="section-label">Options</div>${freeHtml}`;
     }
 
@@ -197,6 +241,12 @@ function renderRoster() {
       else if (act === 'm-up') { e.counts[+btn.dataset.row]++; }
       else if (act === 'wg-down') { e.wg[+btn.dataset.wj] = Math.max(0, (e.wg[+btn.dataset.wj] || 0) - 1); }
       else if (act === 'wg-up') { e.wg[+btn.dataset.wj] = (e.wg[+btn.dataset.wj] || 0) + 1; }
+      else if (act === 'wg-free') { e.wg[+btn.dataset.wj] = e.wg[+btn.dataset.wj] ? 0 : 1; }
+      renderRoster();
+    }));
+    $$('select[data-act="wg-item"]', body).forEach(selEl => selEl.addEventListener('change', () => {
+      e.wgItem[+selEl.dataset.wj] = selEl.value;
+      if (selEl.value) e.wg[+selEl.dataset.wj] = 1; // choosing gear equips the option
       renderRoster();
     }));
 
