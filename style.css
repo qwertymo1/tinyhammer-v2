@@ -238,7 +238,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.4rem; }
 .rule-section > h2::after { content: '−'; font-size: 1.2rem; }
 .rule-section.collapsed > h2::after { content: '+'; }
 .rule-section.collapsed > .rule-body { display: none; }
-.rule-body { padding: 1rem 1.2rem; }
+.rule-body { padding: 1rem 1.2rem; overflow-x: auto; }
 .rule-body h3 {
   font-family: var(--display);
   font-size: 1.2rem;
@@ -437,6 +437,14 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.4rem; }
 .wg-toggle:hover { border-color: var(--gold-dim); }
 .wg-toggle.on { background: var(--panel2); border-color: var(--green); }
 .wg-free-body { flex: 1 1 auto; min-width: 0; }
+.wg-text-line { display: flex; align-items: baseline; gap: .5rem; }
+.wg-row.free .stepper { flex: 0 0 auto; }
+.wg-row.note { color: var(--gold); font-style: italic; font-size: .9rem; }
+.wg-picks { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.wg-picks .wg-item { margin-top: 0; }
+.wg-picks:empty { display: none; }
+.wg-toggle:disabled { opacity: .35; cursor: default; }
+.model-row .wg-item.armour { margin-top: 0; }
 .wg-item {
   display: block; margin-top: .4rem; max-width: 100%;
   background: var(--bg2); color: var(--bone);
@@ -460,6 +468,9 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.4rem; }
 /* ---------- BATTLE ---------- */
 .battle-layout { display: grid; grid-template-columns: 1fr 400px; gap: 1.4rem; }
 @media (max-width: 980px) { .battle-layout { grid-template-columns: 1fr; } }
+/* grid items must be allowed to shrink below their content's min-width, or wide
+   tables (wound chart) push the whole page wider than the phone screen */
+.battle-turn, .battle-tools { min-width: 0; }
 
 .battle-turn, .battle-card {
   background: var(--panel);
@@ -608,6 +619,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 1.4rem; }
 #wound-table th { color: var(--gold); font-weight: 600; }
 #wound-table td.hl { background: var(--gold-dim); color: #1a1208; font-weight: 700; }
 #wound-table td.rowhl { color: var(--gold); }
+#wound-table td.nw { color: var(--red-brt); opacity: .5; }
 
 #morale-ref p { margin-bottom: .55rem; }
 #morale-ref strong { color: var(--gold-brt); font-weight: 600; }

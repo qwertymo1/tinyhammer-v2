@@ -56,7 +56,8 @@ const UNITS = [
     "cmd": "8",
     "int": "8",
     "pts": 120,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Praetor"
    },
    {
     "min": 0,
@@ -75,7 +76,8 @@ const UNITS = [
     "cmd": "8",
     "int": "8",
     "pts": 110,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Praetor"
    },
    {
     "min": 0,
@@ -94,7 +96,8 @@ const UNITS = [
     "cmd": "8",
     "int": "8",
     "pts": 123,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Praetor"
    }
   ],
   "composition": [
@@ -165,115 +168,621 @@ const UNITS = [
   },
   "weaponLists": {
    "Melee Weapons": [
-    "Elmininator Warhammer, Eviscerator Chainsword, Executioner Chainaxe"
+    "Elmininator Warhammer",
+    "Eviscerator Chainsword",
+    "Executioner Chainaxe"
    ],
    "Special Weapons": [
-    "Bolter Carbine, Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Bolter Carbine",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Heavy Weapons": [
-    "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Missile Launcher",
+    "Multi-Melta",
+    "Plasma Cannon",
+    "Volkite Caliver"
    ],
    "Praetor Weapons": [
-    "Chainaxe, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer"
+    "Chainaxe",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Storm Bolter",
+    "Thunder Hammer"
+   ],
+   "Praetor Pistols": [
+    "Grav-pistol",
+    "Hand Flamer",
+    "Heavy Bolt Pistol",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
+   ],
+   "Terminator Melee Weapons": [
+    "Chainaxe",
+    "Chainfist",
+    "Chainsword",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
+   ],
+   "Terminator Heavy Weapons": [
+    "Assault Cannon",
+    "Grav-Cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Reaper Autocannon",
+    "Volkite Caliver"
+   ],
+   "Terminator Special Weapons": [
+    "Combi-Bolter",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ]
   },
   "wargear": [
    {
-    "text": "This model may be upgraded to 1 of the following: Cataphractii Praetor, Indomitus Praetor, Tartaros Praetor",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may choose to exchange their 1 Honored Chainsword with 1 option from the Praetor Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -2
+     },
+     {
+      "label": "Chainsword",
+      "pts": -2
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 1
+     },
+     {
+      "label": "Power Axe",
+      "pts": 3
+     },
+     {
+      "label": "Power Fist",
+      "pts": 3
+     },
+     {
+      "label": "Power Maul",
+      "pts": 3
+     },
+     {
+      "label": "Power Sword",
+      "pts": 3
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Bolter Carbine",
+      "pts": 0
+     },
+     {
+      "label": "Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 6
+     },
+     {
+      "label": "Meltagun",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 1
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Praetor Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Astartes Praetor"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 1
+     },
+     {
+      "label": "Chainsword",
+      "pts": 1
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 7
+     },
+     {
+      "label": "Power Axe",
+      "pts": 11
+     },
+     {
+      "label": "Power Fist",
+      "pts": 11
+     },
+     {
+      "label": "Power Maul",
+      "pts": 11
+     },
+     {
+      "label": "Power Sword",
+      "pts": 11
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 17
+     }
+    ]
    },
    {
+    "key": "o4",
     "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Praetor"
+    ],
+    "choices": [
+     {
+      "label": "2× Lightning Claw",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o5",
     "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword for: 1 Storm Shield",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Storm Shield",
+      "pts": 10
+     }
+    ]
    },
    {
+    "key": "o6",
     "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from either the Melee Weapons or Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Elmininator Warhammer",
+      "pts": 5
+     },
+     {
+      "label": "Eviscerator Chainsword",
+      "pts": 5
+     },
+     {
+      "label": "Executioner Chainaxe",
+      "pts": 5
+     },
+     {
+      "label": "Autocannon",
+      "pts": 5
+     },
+     {
+      "label": "Grav-cannon",
+      "pts": 7
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 5
+     },
+     {
+      "label": "Lascannon",
+      "pts": 7
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 8
+     },
+     {
+      "label": "Multi-Melta",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 2
+     }
+    ]
    },
    {
+    "key": "o7",
     "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Praetor Pistols list",
-    "cost": null
-   },
-   {
-    "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
-    "cost": [
-     20,
-     false
+    "kind": "pick",
+    "for": [
+     "Astartes Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Heavy Bolt Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
     ]
    },
    {
+    "key": "o8",
     "text": "If this model does not take any option from the Special Weapons or Heavy Weapons lists, it may choose to take a Jump Pack",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Jump Pack",
+      "pts": 20
+     }
+    ]
    },
    {
+    "key": "o9",
     "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Praetor",
+     "Indomitus Praetor",
+     "Tartaros Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -5
+     },
+     {
+      "label": "Chainfist",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": -5
+     },
+     {
+      "label": "Power Axe",
+      "pts": 0
+     },
+     {
+      "label": "Power Fist",
+      "pts": 0
+     },
+     {
+      "label": "Power Maul",
+      "pts": 0
+     },
+     {
+      "label": "Power Sword",
+      "pts": 0
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o10",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Cataphractii Praetor",
+     "Indomitus Praetor",
+     "Tartaros Praetor"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Assault Cannon",
+      "pts": 16
+     },
+     {
+      "label": "Grav-Cannon",
+      "pts": 20
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 16
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 16
+     },
+     {
+      "label": "Lascannon",
+      "pts": 20
+     },
+     {
+      "label": "Multimelta",
+      "pts": 20
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 16
+     },
+     {
+      "label": "Reaper Autocannon",
+      "pts": 20
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 10
+     },
+     {
+      "label": "Combi-Bolter",
+      "pts": 4
+     },
+     {
+      "label": "Flamer",
+      "pts": 8
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 14
+     },
+     {
+      "label": "Meltagun",
+      "pts": 16
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 12
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 12
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 12
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o11",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Cataphractii Praetor",
+     "Indomitus Praetor",
+     "Tartaros Praetor"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainfist",
+      "pts": 10
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 10
+     },
+     {
+      "label": "Power Fist",
+      "pts": 10
+     },
+     {
+      "label": "Power Maul",
+      "pts": 10
+     },
+     {
+      "label": "Power Sword",
+      "pts": 10
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 16
+     }
+    ]
    },
    {
+    "key": "o12",
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Praetor",
+     "Indomitus Praetor",
+     "Tartaros Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Storm Shield",
+      "pts": 12
+     }
+    ]
    },
    {
+    "key": "o13",
     "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
-    "cost": [
-     1,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Praetor",
+     "Indomitus Praetor",
+     "Tartaros Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 1
+     }
     ]
    },
    {
+    "key": "o14",
     "text": "If this model did not take an option from the Terminator Heavy Weapons list, then it may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": [
-     8,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Praetor",
+     "Indomitus Praetor",
+     "Tartaros Praetor"
+    ],
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 26
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 14
+     }
     ]
    },
    {
+    "key": "o15",
     "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
-    "cost": null
-   },
-   {
-    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
-    "cost": [
-     20,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Praetor",
+     "Indomitus Praetor",
+     "Tartaros Praetor"
+    ],
+    "choices": [
+     {
+      "label": "2× Lightning Claw",
+      "pts": -1
+     }
     ]
    },
    {
-    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
-    "cost": [
-     10,
-     false
+    "key": "o16",
+    "kind": "pick",
+    "text": "Artificer Armor: This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "choices": [
+     {
+      "label": "Artificer Armor",
+      "pts": 20
+     }
+    ],
+    "for": [
+     "Astartes Praetor"
     ]
    }
   ],
@@ -378,54 +887,297 @@ const UNITS = [
   },
   "weaponLists": {
    "Melee Weapons": [
-    "Elmininator Warhammer, Eviscerator Chainsword, Executioner Chainaxe"
+    "Elmininator Warhammer",
+    "Eviscerator Chainsword",
+    "Executioner Chainaxe"
    ],
    "Special Weapons": [
-    "Bolter Carbine, Boltgun, Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Bolter Carbine",
+    "Boltgun",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Sergeant Weapons": [
-    "Chainaxe, Chainmaul, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Thunder Hammer"
+    "Chainaxe",
+    "Chainmaul",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
    ],
    "Sergeants Pistols": [
-    "Grav-pistol, Hand Flamer, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
+    "Grav-pistol",
+    "Hand Flamer",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
    ]
   },
   "wargear": [
    {
+    "key": "o0",
     "text": "Any model in the unit may exchange their 1 Chainsword with 1 of the following: 1 Boltgun; 1 Chainaxe; 1 Chainmaul",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Boltgun",
+      "pts": 1
+     },
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainmaul",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "For every 5 models in the unit, 1 Assault Astartes may exchange their 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     5,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Elmininator Warhammer",
+      "pts": 6
+     },
+     {
+      "label": "Eviscerator Chainsword",
+      "pts": 6
+     },
+     {
+      "label": "Executioner Chainaxe",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "For every 5 models in the unit, 1 Assault Astartes may be upgraded in any combination to one of the following:",
-    "cost": null
+    "kind": "note"
    },
    {
+    "key": "o3",
     "text": "This model exchanges it's 1 Chainsword with 1 option from the Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     5,
+     1
+    ],
+    "group": "o2",
+    "choices": [
+     {
+      "label": "Bolter Carbine",
+      "pts": 1
+     },
+     {
+      "label": "Boltgun",
+      "pts": 1
+     },
+     {
+      "label": "Flamer",
+      "pts": 4
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 7
+     },
+     {
+      "label": "Meltagun",
+      "pts": 8
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 6
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 6
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 2
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 6
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o4",
     "text": "This model exchanges it's 1 Bolt Pistol and 1 Chainsword with 1 option from the Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     5,
+     1
+    ],
+    "group": "o2",
+    "choices": [
+     {
+      "label": "Elmininator Warhammer",
+      "pts": 6
+     },
+     {
+      "label": "Eviscerator Chainsword",
+      "pts": 6
+     },
+     {
+      "label": "Executioner Chainaxe",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o5",
     "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o6",
     "text": "The Sergeant may choose to exchange their 1 Chainsword with 1 option from the Sergeant Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainmaul",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 3
+     },
+     {
+      "label": "Power Axe",
+      "pts": 5
+     },
+     {
+      "label": "Power Fist",
+      "pts": 5
+     },
+     {
+      "label": "Power Maul",
+      "pts": 5
+     },
+     {
+      "label": "Power Sword",
+      "pts": 5
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o7",
     "text": "The Sergeant may choose to take 1 additional option from the Sergeant Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 2
+     },
+     {
+      "label": "Chainmaul",
+      "pts": 2
+     },
+     {
+      "label": "Chainsword",
+      "pts": 2
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 5
+     },
+     {
+      "label": "Power Axe",
+      "pts": 7
+     },
+     {
+      "label": "Power Fist",
+      "pts": 7
+     },
+     {
+      "label": "Power Maul",
+      "pts": 7
+     },
+     {
+      "label": "Power Sword",
+      "pts": 7
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 10
+     }
+    ]
    },
    {
-    "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from either the Sergeant Pistols list",
-    "cost": null
+    "key": "o8",
+    "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list",
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -517,66 +1269,357 @@ const UNITS = [
   },
   "weaponLists": {
    "Melee Weapons": [
-    "Elmininator Warhammer, Eviscerator Chainsword, Executioner Chainaxe"
+    "Elmininator Warhammer",
+    "Eviscerator Chainsword",
+    "Executioner Chainaxe"
    ],
    "Special Weapons": [
-    "Boltgun, Bolter Carbine, Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Boltgun",
+    "Bolter Carbine",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Heavy Weapons": [
-    "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multimelta, Plasma Cannon, Volkite Caliver"
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Missile Launcher",
+    "Multimelta",
+    "Plasma Cannon",
+    "Volkite Caliver"
+   ],
+   "Veteran Weapons": [
+    "Honored Chainaxe",
+    "Honored Chainmaul",
+    "Honored Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
+   ],
+   "Veteran Pistols": [
+    "Grav-pistol",
+    "Hand Flamer",
+    "Heavy Bolt Pistol",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
    ]
   },
   "wargear": [
    {
-    "text": "This unit may include up to 7 additional Veteran Astartes",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "The entire unit mat take Specialist Ammunition",
-    "cost": [
-     2,
-     true
+    "kind": "pick",
+    "each": true,
+    "choices": [
+     {
+      "label": "Specialist Ammunition",
+      "pts": 2
+     }
     ]
    },
    {
+    "key": "o1",
     "text": "Any model equipped with 1 Storm Bolter or 1 Boltgun may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "Any model may choose to exchange their 1 Bolt Pistol with 1 option from the Veteran Pistols list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Heavy Bolt Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "Any model may choose to exchange their 1 Honored Chainsword with 1 option from the Veteran Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Honored Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Honored Chainmaul",
+      "pts": 0
+     },
+     {
+      "label": "Honored Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 1
+     },
+     {
+      "label": "Power Axe",
+      "pts": 3
+     },
+     {
+      "label": "Power Fist",
+      "pts": 3
+     },
+     {
+      "label": "Power Maul",
+      "pts": 3
+     },
+     {
+      "label": "Power Sword",
+      "pts": 3
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 6
+     }
+    ]
    },
    {
-    "text": "Any model may choose to exchange either their 1 Bolt Pistol, 1 Honored Chainsword, or their 1 Boltgun for 1 of the following: 1 Siege Shield; 1 Storm Shield",
-    "cost": null
+    "key": "o4",
+    "text": "Any model may choose to exchange either their 1 Bolt Pistol, 1 Honored Chainsword, or their 1 Boltgun for 1 of the following: 1 Siege Shield;  1 Storm Shield",
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Siege Shield",
+      "pts": null
+     },
+     {
+      "label": "Storm Shield",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o5",
     "text": "Any model may choose to exchange their 1 Boltgun with 1 option from the Veteran Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Honored Chainaxe",
+      "pts": 1
+     },
+     {
+      "label": "Honored Chainmaul",
+      "pts": 1
+     },
+     {
+      "label": "Honored Chainsword",
+      "pts": 1
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 2
+     },
+     {
+      "label": "Power Axe",
+      "pts": 4
+     },
+     {
+      "label": "Power Fist",
+      "pts": 4
+     },
+     {
+      "label": "Power Maul",
+      "pts": 4
+     },
+     {
+      "label": "Power Sword",
+      "pts": 4
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 7
+     }
+    ]
    },
    {
+    "key": "o6",
     "text": "For every 2 models in the unit, up to 1 model may exchange either their 1 Chainsword or their 1 Boltgun with 1 option from the Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     2,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Boltgun",
+      "pts": 0
+     },
+     {
+      "label": "Bolter Carbine",
+      "pts": 0
+     },
+     {
+      "label": "Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 6
+     },
+     {
+      "label": "Meltagun",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 1
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o7",
     "text": "For every 2 models in the unit, up to 1 model may exchange their 1 Chainsword and 1 Boltgun with 1 option from the Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     2,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Autocannon",
+      "pts": 5
+     },
+     {
+      "label": "Grav-cannon",
+      "pts": 7
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 5
+     },
+     {
+      "label": "Lascannon",
+      "pts": 7
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 8
+     },
+     {
+      "label": "Multimelta",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 2
+     }
+    ]
    },
    {
+    "key": "o8",
     "text": "For every 2 models in the unit, up to 1 model may exchange their 1 Chainsword and 1 Boltgun with 1 option from the Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     2,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Elmininator Warhammer",
+      "pts": 5
+     },
+     {
+      "label": "Eviscerator Chainsword",
+      "pts": 5
+     },
+     {
+      "label": "Executioner Chainaxe",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o9",
     "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino",
-    "cost": null
+    "kind": "transport",
+    "choices": [
+     {
+      "label": "Drop Pod"
+     },
+     {
+      "label": "Razorback"
+     },
+     {
+      "label": "Rhino"
+     }
+    ]
    },
    {
+    "key": "o10",
     "text": "If this unit does not take any option from the Special Weapons or Heavy Weapons lists, the entire unit may choose to take Jump Packs",
-    "cost": null
+    "kind": "pick",
+    "each": true,
+    "choices": [
+     {
+      "label": "Jump Pack",
+      "pts": 6
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -656,23 +1699,98 @@ const UNITS = [
     "Twin-Linked Assault Cannon, Twin-Linked Autocannon, Twin-Linked Heavy Flamer, Twin-Linked Lascannon, Twin-Linked Missile Launcher, Twin-Linked Multimelta, Twin-Linked Plasma Cannon, Twin-Linked Volkite Caliver"
    ]
   },
-  "weaponLists": {},
+  "weaponLists": {
+   "Razorback Turrets": [
+    "Twin-Linked Assault Cannon",
+    "Twin-Linked Autocannon",
+    "Twin-Linked Heavy Flamer",
+    "Twin-Linked Lascannon",
+    "Twin-Linked Missile Launcher",
+    "Twin-Linked Multimelta",
+    "Twin-Linked Plasma Cannon",
+    "Twin-Linked Volkite Caliver"
+   ]
+  },
   "wargear": [
    {
+    "key": "o0",
     "text": "This model may choose to take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Storm Bolter",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 4
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 10
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may choose to take: 1 Hunter-Killer Missile",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Hunter-Killer Missile",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may choose to exchange it’s 1 Twin-Linked Heavy Bolter with 1 option from the Razorback Turrets list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Twin-Linked Assault Cannon",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Autocannon",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Heavy Flamer",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Lascannon",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Missile Launcher",
+      "pts": 4
+     },
+     {
+      "label": "Twin-Linked Multimelta",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Plasma Cannon",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Volkite Caliver",
+      "pts": -5
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "This model may choose to take Extra Armor",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Extra Armor",
+      "pts": 20
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -789,90 +1907,358 @@ const UNITS = [
   },
   "weaponLists": {
    "Melee Weapons": [
-    "Chainaxe, Chainfist, Chainmaul, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Thunder Hammer"
+    "Chainaxe",
+    "Chainfist",
+    "Chainmaul",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
+   ],
+   "Shields": [
+    "Relic Shield",
+    "Siege Shield",
+    "Storm Shield"
    ],
    "Special Weapons": [
-    "Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Heavy Weapons": [
-    "Assault Cannon, Grav-Cannon w/ Grav-Amp, Heavy Bolter, Heavy Flamer, Lascannon, Multimelta, Plasma Cannon, Reaper Autocannon"
+    "Assault Cannon",
+    "Grav-Cannon w/ Grav-Amp",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Reaper Autocannon"
    ]
   },
   "wargear": [
    {
-    "text": "This unit may include up to 3 additional Terminators",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange 1 Lightning Claw with either: 1 option from the Melee Weapons list, or 1 option from the Shields list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -3
+     },
+     {
+      "label": "Chainfist",
+      "pts": 2
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -3
+     },
+     {
+      "label": "Chainsword",
+      "pts": -3
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 2
+     },
+     {
+      "label": "Power Fist",
+      "pts": 2
+     },
+     {
+      "label": "Power Maul",
+      "pts": 2
+     },
+     {
+      "label": "Power Sword",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 5
+     },
+     {
+      "label": "Relic Shield",
+      "pts": 8
+     },
+     {
+      "label": "Siege Shield",
+      "pts": 7
+     },
+     {
+      "label": "Storm Shield",
+      "pts": 7
+     }
+    ],
+    "unless": "o2"
    },
    {
+    "key": "o1",
     "text": "Any model may exchange 1 Lightning Claw with 1 option from the Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -3
+     },
+     {
+      "label": "Chainfist",
+      "pts": 2
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -3
+     },
+     {
+      "label": "Chainsword",
+      "pts": -3
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 2
+     },
+     {
+      "label": "Power Fist",
+      "pts": 2
+     },
+     {
+      "label": "Power Maul",
+      "pts": 2
+     },
+     {
+      "label": "Power Sword",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 5
+     }
+    ],
+    "unless": "o2"
    },
    {
+    "key": "o2",
     "text": "The entire unit may exchange their 2 Lightning Claws with: 1 Power Fist, 1 Storm Bolter, to instead have the following options below:",
-    "cost": null
+    "kind": "pick",
+    "each": true,
+    "choices": [
+     {
+      "label": "Power Fist + Storm Bolter",
+      "pts": 1
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "Any model may exchange their 1 Power Fist with 1 option from the Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -5
+     },
+     {
+      "label": "Chainfist",
+      "pts": 0
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -5
+     },
+     {
+      "label": "Chainsword",
+      "pts": -5
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": -2
+     },
+     {
+      "label": "Power Axe",
+      "pts": 0
+     },
+     {
+      "label": "Power Fist",
+      "pts": 0
+     },
+     {
+      "label": "Power Maul",
+      "pts": 0
+     },
+     {
+      "label": "Power Sword",
+      "pts": 0
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 3
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o4",
     "text": "Any model may exchange their 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Flamer",
+      "pts": 2
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 5
+     },
+     {
+      "label": "Meltagun",
+      "pts": 6
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 4
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 4
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 4
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 2
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o5",
     "text": "Any model equipped with 1 Storm Bolter or 1 Combi-Bolter may choose to take: 1 Chainblades",
-    "cost": [
-     1,
-     false
-    ]
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 1
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o6",
     "text": "For every 3 models in the unit, 1 Terminator may exchange their 1 Storm Bolter with 1 option from the Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     3,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Assault Cannon",
+      "pts": 6
+     },
+     {
+      "label": "Grav-Cannon w/ Grav-Amp",
+      "pts": 12
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 6
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 6
+     },
+     {
+      "label": "Lascannon",
+      "pts": 8
+     },
+     {
+      "label": "Multimelta",
+      "pts": 8
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 6
+     },
+     {
+      "label": "Reaper Autocannon",
+      "pts": 8
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o7",
     "text": "For every 5 models in the unit, 1 Terminator that did not take an option from the Heavy Weapons list may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     5,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 18
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 6
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o8",
     "text": "If no models in the unit took an option from the Heavy Weapons list, then instead any model may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 18
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 6
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o9",
     "text": "Any model may choose to take: 1 Targeter",
-    "cost": [
-     6,
-     true
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Targeter",
+      "pts": 6
+     }
     ]
-   },
-   {
-    "text": "Relic Shield: This model improves it's T and W each by 1",
-    "cost": [
-     8,
-     true
-    ]
-   },
-   {
-    "text": "Siege Shield: This model reduces it's Adv by 1, improves it's AV by 1, and may re-roll it's Armor Save",
-    "cost": [
-     7,
-     true
-    ]
-   },
-   {
-    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
-    "cost": [
-     7,
-     true
-    ]
-   },
-   {
-    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
-    "cost": null
    }
   ],
   "abilitiesClean": [
@@ -1006,35 +2392,142 @@ const UNITS = [
   },
   "weaponLists": {
    "Sergeant Weapons": [
-    "Boltgun, Chainaxe, Chainmaul, Chainsword, Scout Sniper Rifle"
+    "Boltgun",
+    "Chainaxe",
+    "Chainmaul",
+    "Chainsword",
+    "Scout Sniper Rifle"
    ],
    "Sergeants Pistols": [
-    "Grav-pistol, Hand Flamer, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
+    "Grav-pistol",
+    "Hand Flamer",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
    ],
    "Neophyte Weapons": [
-    "Flamer, Plasma Gun, Melta Gun, Volkite Charger"
+    "Flamer",
+    "Plasma Gun",
+    "Melta Gun",
+    "Volkite Charger"
    ]
   },
   "wargear": [
    {
+    "key": "o0",
     "text": "Every Scout Neophyte in the unit may exchange their 1 Astartes Shotgun with 1 of the following: 1 Boltgun; 1 Scout Sniper Rifle",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Scout Neophyte"
+    ],
+    "choices": [
+     {
+      "label": "Boltgun",
+      "pts": 2
+     },
+     {
+      "label": "Scout Sniper Rifle",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "Any model equipped with 1 Boltgun may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "The Sergeant may exchange it’s 1 Astartes Shotgun with 1 option from the Sergeant Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Boltgun",
+      "pts": 2
+     },
+     {
+      "label": "Chainaxe",
+      "pts": 1
+     },
+     {
+      "label": "Chainmaul",
+      "pts": 1
+     },
+     {
+      "label": "Chainsword",
+      "pts": 1
+     },
+     {
+      "label": "Scout Sniper Rifle",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "The Sergeant may exchange it’s 1 Bolt Pistol with 1 option from the Sergeant Pistols list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o4",
     "text": "For every 5 models in the unit, 1 Scout Neophyte may exchange their 1 Astartes Shotgun, 1 Boltgun, or 1 Scout Sniper Rifle with 1 option from the Neophyte Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     5,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Flamer",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 7
+     },
+     {
+      "label": "Melta Gun",
+      "pts": 9
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 5
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -1152,90 +2645,358 @@ const UNITS = [
   },
   "weaponLists": {
    "Melee Weapons": [
-    "Chainaxe, Chainfist, Chainmaul, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Thunder Hammer"
+    "Chainaxe",
+    "Chainfist",
+    "Chainmaul",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
+   ],
+   "Shields": [
+    "Relic Shield",
+    "Siege Shield",
+    "Storm Shield"
    ],
    "Special Weapons": [
-    "Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Heavy Weapons": [
-    "Assault Cannon, Grav-Cannon w/ Grav-Amp, Heavy Bolter, Heavy Flamer, Lascannon, Multimelta, Plasma Cannon, Reaper Autocannon"
+    "Assault Cannon",
+    "Grav-Cannon w/ Grav-Amp",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Reaper Autocannon"
    ]
   },
   "wargear": [
    {
-    "text": "This unit may include up to 3 additional Terminators",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange 1 Lightning Claw with either: 1 option from the Melee Weapons list, or 1 option from the Shields list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -3
+     },
+     {
+      "label": "Chainfist",
+      "pts": 2
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -3
+     },
+     {
+      "label": "Chainsword",
+      "pts": -3
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 2
+     },
+     {
+      "label": "Power Fist",
+      "pts": 2
+     },
+     {
+      "label": "Power Maul",
+      "pts": 2
+     },
+     {
+      "label": "Power Sword",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 5
+     },
+     {
+      "label": "Relic Shield",
+      "pts": 7
+     },
+     {
+      "label": "Siege Shield",
+      "pts": 6
+     },
+     {
+      "label": "Storm Shield",
+      "pts": 6
+     }
+    ],
+    "unless": "o2"
    },
    {
+    "key": "o1",
     "text": "Any model may exchange 1 Lightning Claw with 1 option from the Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -3
+     },
+     {
+      "label": "Chainfist",
+      "pts": 2
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -3
+     },
+     {
+      "label": "Chainsword",
+      "pts": -3
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 2
+     },
+     {
+      "label": "Power Fist",
+      "pts": 2
+     },
+     {
+      "label": "Power Maul",
+      "pts": 2
+     },
+     {
+      "label": "Power Sword",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 5
+     }
+    ],
+    "unless": "o2"
    },
    {
+    "key": "o2",
     "text": "The entire unit may exchange their 2 Lightning Claws with: 1 Power Fist, 1 Storm Bolter, to instead have the following options below:",
-    "cost": null
+    "kind": "pick",
+    "each": true,
+    "choices": [
+     {
+      "label": "Power Fist + Storm Bolter",
+      "pts": 1
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "Any model may exchange their 1 Power Fist with 1 option from the Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -5
+     },
+     {
+      "label": "Chainfist",
+      "pts": 0
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -5
+     },
+     {
+      "label": "Chainsword",
+      "pts": -5
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": -2
+     },
+     {
+      "label": "Power Axe",
+      "pts": 0
+     },
+     {
+      "label": "Power Fist",
+      "pts": 0
+     },
+     {
+      "label": "Power Maul",
+      "pts": 0
+     },
+     {
+      "label": "Power Sword",
+      "pts": 0
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 3
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o4",
     "text": "Any model may exchange their 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Flamer",
+      "pts": 2
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 5
+     },
+     {
+      "label": "Meltagun",
+      "pts": 6
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 4
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 4
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 4
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 2
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o5",
     "text": "Any model equipped with 1 Storm Bolter or 1 Combi-Bolter may choose to take: 1 Chainblades",
-    "cost": [
-     1,
-     false
-    ]
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 1
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o6",
     "text": "For every 3 models in the unit, 1 Terminator may exchange their 1 Storm Bolter with 1 option from the Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     3,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Assault Cannon",
+      "pts": 6
+     },
+     {
+      "label": "Grav-Cannon w/ Grav-Amp",
+      "pts": 12
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 6
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 6
+     },
+     {
+      "label": "Lascannon",
+      "pts": 8
+     },
+     {
+      "label": "Multimelta",
+      "pts": 8
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 6
+     },
+     {
+      "label": "Reaper Autocannon",
+      "pts": 8
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o7",
     "text": "For every 5 models in the unit, 1 Terminator that did not take an option from the Heavy Weapons list may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": null
-   },
-   {
-    "text": "If no models in the unit took an option from the Heavy Weapons list, then instead any model may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": null
-   },
-   {
-    "text": "Any model may choose to take: 1 Targeter",
-    "cost": [
+    "kind": "pick",
+    "ratio": [
      5,
-     true
-    ]
+     1
+    ],
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 18
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 6
+     }
+    ],
+    "requires": "o2"
    },
    {
-    "text": "Relic Shield: This model improves it's T and W each by 1",
-    "cost": [
-     7,
-     true
-    ]
+    "key": "o8",
+    "text": "If no models in the unit took an option from the Heavy Weapons list, then instead any model may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 18
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 6
+     }
+    ],
+    "requires": "o2"
    },
    {
-    "text": "Siege Shield: This model reduces it's Adv by 1, improves it's AV by 1, and may re-roll it's Armor Save",
-    "cost": [
-     6,
-     true
+    "key": "o9",
+    "text": "Any model may choose to take: 1 Targeter",
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Targeter",
+      "pts": 5
+     }
     ]
-   },
-   {
-    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
-    "cost": [
-     6,
-     true
-    ]
-   },
-   {
-    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
-    "cost": null
    }
   ],
   "abilitiesClean": [
@@ -1313,23 +3074,109 @@ const UNITS = [
     "Assault Cannon, Heavy Bolter, Heavy Flamer, Multimelta, Plasma Cannon"
    ]
   },
-  "weaponLists": {},
+  "weaponLists": {
+   "Land Speeder Weapons": [
+    "Assault Cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Multimelta",
+    "Plasma Cannon"
+   ]
+  },
   "wargear": [
    {
-    "text": "This unit may include up to 2 additional Land Speeder Typhoons",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange it’s 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Land Speeder Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Assault Cannon",
+      "pts": 6
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 6
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 6
+     },
+     {
+      "label": "Multimelta",
+      "pts": 8
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "Any model may take 1 of the following: 1 Missile Launcher; 1 option from the Land Speeder Weapons list; 1 Twin-Linked option from the Land Speeder Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Missile Launcher",
+      "pts": 13
+     },
+     {
+      "label": "Assault Cannon",
+      "pts": 10
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 10
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 10
+     },
+     {
+      "label": "Multimelta",
+      "pts": 12
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 10
+     },
+     {
+      "label": "Twin-Linked Assault Cannon",
+      "pts": 15
+     },
+     {
+      "label": "Twin-Linked Heavy Bolter",
+      "pts": 15
+     },
+     {
+      "label": "Twin-Linked Heavy Flamer",
+      "pts": 15
+     },
+     {
+      "label": "Twin-Linked Multimelta",
+      "pts": 18
+     },
+     {
+      "label": "Twin-Linked Plasma Cannon",
+      "pts": 15
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "A single model in the unit may take: 1 Typhoon Missile Launcher",
-    "cost": null
+    "kind": "pick",
+    "cap": 1,
+    "choices": [
+     {
+      "label": "Typhoon Missile Launcher",
+      "pts": 20
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -1445,90 +3292,358 @@ const UNITS = [
   },
   "weaponLists": {
    "Melee Weapons": [
-    "Chainaxe, Chainfist, Chainmaul, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Thunder Hammer"
+    "Chainaxe",
+    "Chainfist",
+    "Chainmaul",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
+   ],
+   "Shields": [
+    "Relic Shield",
+    "Siege Shield",
+    "Storm Shield"
    ],
    "Special Weapons": [
-    "Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Heavy Weapons": [
-    "Assault Cannon, Grav-Cannon w/ Grav-Amp, Heavy Bolter, Heavy Flamer, Lascannon, Multimelta, Plasma Cannon, Reaper Autocannon"
+    "Assault Cannon",
+    "Grav-Cannon w/ Grav-Amp",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Reaper Autocannon"
    ]
   },
   "wargear": [
    {
-    "text": "This unit may include up to 3 additional Terminators",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange 1 Lightning Claw with either: 1 option from the Melee Weapons list, or 1 option from the Shields list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -3
+     },
+     {
+      "label": "Chainfist",
+      "pts": 2
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -3
+     },
+     {
+      "label": "Chainsword",
+      "pts": -3
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 2
+     },
+     {
+      "label": "Power Fist",
+      "pts": 2
+     },
+     {
+      "label": "Power Maul",
+      "pts": 2
+     },
+     {
+      "label": "Power Sword",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 5
+     },
+     {
+      "label": "Relic Shield",
+      "pts": 8
+     },
+     {
+      "label": "Siege Shield",
+      "pts": 7
+     },
+     {
+      "label": "Storm Shield",
+      "pts": 7
+     }
+    ],
+    "unless": "o2"
    },
    {
+    "key": "o1",
     "text": "Any model may exchange 1 Lightning Claw with 1 option from the Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -3
+     },
+     {
+      "label": "Chainfist",
+      "pts": 2
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -3
+     },
+     {
+      "label": "Chainsword",
+      "pts": -3
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 2
+     },
+     {
+      "label": "Power Fist",
+      "pts": 2
+     },
+     {
+      "label": "Power Maul",
+      "pts": 2
+     },
+     {
+      "label": "Power Sword",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 5
+     }
+    ],
+    "unless": "o2"
    },
    {
+    "key": "o2",
     "text": "The entire unit may exchange their 2 Lightning Claws with: 1 Power Fist, 1 Storm Bolter, to instead have the following options below:",
-    "cost": null
+    "kind": "pick",
+    "each": true,
+    "choices": [
+     {
+      "label": "Power Fist + Storm Bolter",
+      "pts": 1
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "Any model may exchange their 1 Power Fist with 1 option from the Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -5
+     },
+     {
+      "label": "Chainfist",
+      "pts": 0
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -5
+     },
+     {
+      "label": "Chainsword",
+      "pts": -5
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": -2
+     },
+     {
+      "label": "Power Axe",
+      "pts": 0
+     },
+     {
+      "label": "Power Fist",
+      "pts": 0
+     },
+     {
+      "label": "Power Maul",
+      "pts": 0
+     },
+     {
+      "label": "Power Sword",
+      "pts": 0
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 3
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o4",
     "text": "Any model may exchange their 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Flamer",
+      "pts": 2
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 5
+     },
+     {
+      "label": "Meltagun",
+      "pts": 6
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 4
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 4
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 4
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 2
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o5",
     "text": "Any model equipped with 1 Storm Bolter or 1 Combi-Bolter may choose to take: 1 Chainblades",
-    "cost": [
-     1,
-     false
-    ]
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 1
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o6",
     "text": "For every 3 models in the unit, 1 Terminator may exchange their 1 Storm Bolter with 1 option from the Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     3,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Assault Cannon",
+      "pts": 6
+     },
+     {
+      "label": "Grav-Cannon w/ Grav-Amp",
+      "pts": 12
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 6
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 6
+     },
+     {
+      "label": "Lascannon",
+      "pts": 8
+     },
+     {
+      "label": "Multimelta",
+      "pts": 8
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 6
+     },
+     {
+      "label": "Reaper Autocannon",
+      "pts": 8
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o7",
     "text": "For every 5 models in the unit, 1 Terminator that did not take an option from the Heavy Weapons list may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     5,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 18
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 6
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o8",
     "text": "If no models in the unit took an option from the Heavy Weapons list, then instead any model may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 18
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 6
+     }
+    ],
+    "requires": "o2"
    },
    {
+    "key": "o9",
     "text": "Any model may choose to take: 1 Targeter",
-    "cost": [
-     6,
-     true
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Targeter",
+      "pts": 6
+     }
     ]
-   },
-   {
-    "text": "Relic Shield: This model improves it's T and W each by 1",
-    "cost": [
-     8,
-     true
-    ]
-   },
-   {
-    "text": "Siege Shield: This model reduces it's Adv by 1, improves it's AV by 1, and may re-roll it's Armor Save",
-    "cost": [
-     7,
-     true
-    ]
-   },
-   {
-    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
-    "cost": [
-     7,
-     true
-    ]
-   },
-   {
-    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
-    "cost": null
    }
   ],
   "abilitiesClean": [
@@ -1625,35 +3740,161 @@ const UNITS = [
   },
   "weaponLists": {
    "Special Weapons": [
-    "Bolter Carbine, Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Bolter Carbine",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Sergeant Weapons": [
-    "Power Axe, Power Fist, Power Maul, Power Sword, Thunder Hammer"
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
    ],
    "Sergeants Pistols": [
-    "Grav-pistol, Hand Flamer, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
+    "Grav-pistol",
+    "Hand Flamer",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
    ]
   },
   "wargear": [
    {
-    "text": "This unit may include up to 3 additional Bikers",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange their 1 Bolt Pistol with one of the following: 1 Boltgun; 1 Chainaxe; 1 Chainmaul; 1 Chainsword",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Boltgun",
+      "pts": 1
+     },
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainmaul",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "For every 3 models in the unit, 1 Biker may exchange their 1 Bolt Pistol with 1 option from the Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     3,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Bolter Carbine",
+      "pts": 1
+     },
+     {
+      "label": "Flamer",
+      "pts": 4
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 7
+     },
+     {
+      "label": "Meltagun",
+      "pts": 8
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 6
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 6
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 2
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 6
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Power Axe",
+      "pts": 5
+     },
+     {
+      "label": "Power Fist",
+      "pts": 5
+     },
+     {
+      "label": "Power Maul",
+      "pts": 5
+     },
+     {
+      "label": "Power Sword",
+      "pts": 5
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -1728,15 +3969,97 @@ const UNITS = [
     "Assault Cannon, Heavy Bolter, Heavy Flamer, Multimelta, Plasma Cannon"
    ]
   },
-  "weaponLists": {},
+  "weaponLists": {
+   "Land Speeder Weapons": [
+    "Assault Cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Multimelta",
+    "Plasma Cannon"
+   ]
+  },
   "wargear": [
    {
+    "key": "o0",
     "text": "This model may exchange it’s 1 Storm Bolter with 1 of the following: 1 Combi-Bolter; 1 option from the Land Speeder Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Assault Cannon",
+      "pts": 6
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 6
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 6
+     },
+     {
+      "label": "Multimelta",
+      "pts": 8
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may take 1 of the following: 1 Missile Launcher; 1 option from the Land Speeder Weapons list; 1 Twin-Linked option from the Land Speeder Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Missile Launcher",
+      "pts": 13
+     },
+     {
+      "label": "Assault Cannon",
+      "pts": 10
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 10
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 10
+     },
+     {
+      "label": "Multimelta",
+      "pts": 12
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 10
+     },
+     {
+      "label": "Twin-Linked Assault Cannon",
+      "pts": 15
+     },
+     {
+      "label": "Twin-Linked Heavy Bolter",
+      "pts": 15
+     },
+     {
+      "label": "Twin-Linked Heavy Flamer",
+      "pts": 15
+     },
+     {
+      "label": "Twin-Linked Multimelta",
+      "pts": 18
+     },
+     {
+      "label": "Twin-Linked Plasma Cannon",
+      "pts": 15
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -1812,12 +4135,27 @@ const UNITS = [
   "weaponLists": {},
   "wargear": [
    {
-    "text": "This unit may include up to 3 additional Furibundus Dreadnoughts",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange their 1 Heavy Bolter for one of the following: 1 Assault Cannon; 1 Dreadnought Power Fist and 1 Combi-Bolter; 1 Lascannon; 1 Missile Launcher",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Assault Cannon",
+      "pts": 0
+     },
+     {
+      "label": "Dreadnought Power Fist + Combi-Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Lascannon",
+      "pts": 2
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 3
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -1909,12 +4247,15 @@ const UNITS = [
   "weaponLists": {},
   "wargear": [
    {
-    "text": "This unit may include up to 2 additional Drop Pods",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "This model may choose to reduce it’s Transport Capacity to 0 and exchange it’s 1 Storm Bolter with: 1 Deathwind Launcher",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Deathwind Launcher",
+      "pts": 10
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -1982,7 +4323,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 120,
-    "base": "50mm"
+    "base": "50mm",
+    "swapFor": "Castraferrum Dreadnought"
    }
   ],
   "composition": [
@@ -2021,62 +4363,178 @@ const UNITS = [
   },
   "weaponLists": {
    "Dreadnought Weapons": [
-    "1 Dreadnought Assault Cannon; 1 Dreadnought Multimelta; 1 Dreadnought Plasma Cannon; 1 Flamestorm Cannon; 1 Grav-cannon w/ Grav-Amp; 1 Hurricane Bolter; 1 Snub-Nose Battle Cannon; 1 Twin-Linked Autocannon; 1 Twin-Linked Heavy Bolter; 1 Twin-Linked Lascannon; 1 Twin-Linked Missile Launcher"
+    "Dreadnought Assault Cannon",
+    "Dreadnought Multimelta",
+    "Dreadnought Plasma Cannon",
+    "Flamestorm Cannon",
+    "Grav-cannon w/ Grav-Amp",
+    "Hurricane Bolter",
+    "Snub-Nose Battle Cannon",
+    "Twin-Linked Autocannon",
+    "Twin-Linked Heavy Bolter",
+    "Twin-Linked Lascannon",
+    "Twin-Linked Missile Launcher"
    ]
   },
   "wargear": [
    {
-    "text": "This unit may include up to 2 additional Castraferrum Dreadnoughts",
-    "cost": null
-   },
-   {
-    "text": "If this unit contains only 1 Castraferrum Dreadnought, it may be upgraded to: 1 Venerable Dreadnought",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Dreadnought Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "choices": [
+     {
+      "label": "Dreadnought Assault Cannon",
+      "pts": 2
+     },
+     {
+      "label": "Dreadnought Multimelta",
+      "pts": 3
+     },
+     {
+      "label": "Dreadnought Plasma Cannon",
+      "pts": 4
+     },
+     {
+      "label": "Flamestorm Cannon",
+      "pts": 5
+     },
+     {
+      "label": "Grav-cannon w/ Grav-Amp",
+      "pts": 6
+     },
+     {
+      "label": "Hurricane Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Snub-Nose Battle Cannon",
+      "pts": 15
+     },
+     {
+      "label": "Twin-Linked Autocannon",
+      "pts": 5
+     },
+     {
+      "label": "Twin-Linked Heavy Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Twin-Linked Lascannon",
+      "pts": 8
+     },
+     {
+      "label": "Twin-Linked Missile Launcher",
+      "pts": 9
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "Any model may exchange any of their 1 Dreadnought Power Fist with: 1 Dreadnought Lightning Claw",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "n": 2,
+    "choices": [
+     {
+      "label": "Dreadnought Lightning Claw",
+      "pts": 1
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "n": 2,
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 6
+     },
+     {
+      "label": "Meltagun",
+      "pts": 6
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 4
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 2
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
-    "cost": [
-     5,
-     true
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 23
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 15
+     }
     ]
    },
    {
+    "key": "o4",
     "text": "Any model may choose to take: 1 Targeter",
-    "cost": [
-     10,
-     true
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "choices": [
+     {
+      "label": "Targeter",
+      "pts": 10
+     }
     ]
    },
    {
+    "key": "o5",
     "text": "A Venerable Dreadnought may choose to take: 1 Standard of the Ancients",
-    "cost": [
-     24,
-     false
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "choices": [
+     {
+      "label": "Standard of the Ancients",
+      "pts": 24
+     }
     ]
    },
    {
+    "key": "o6",
     "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod",
-    "cost": null
-   },
-   {
-    "text": "Standard of the Ancients: Any friendly unit within 1” of this model, including itself, has Advantage when rolling for it’s Priority",
-    "cost": null
-   },
-   {
-    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
-    "cost": null
+    "kind": "transport",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "choices": [
+     {
+      "label": "Drop Pod"
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -2140,7 +4598,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 55,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Veteran Sergeant"
    },
    {
     "min": 0,
@@ -2159,7 +4618,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 46,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Veteran Sergeant"
    },
    {
     "min": 0,
@@ -2178,7 +4638,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 53,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Veteran Sergeant"
    }
   ],
   "composition": [
@@ -2257,123 +4718,672 @@ const UNITS = [
   },
   "weaponLists": {
    "Melee Weapons": [
-    "Elmininator Warhammer, Eviscerator Chainsword, Executioner Chainaxe"
+    "Elmininator Warhammer",
+    "Eviscerator Chainsword",
+    "Executioner Chainaxe"
    ],
    "Special Weapons": [
-    "Bolter Carbine, Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Bolter Carbine",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Heavy Weapons": [
-    "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Missile Launcher",
+    "Multi-Melta",
+    "Plasma Cannon",
+    "Volkite Caliver"
    ],
    "Veteran Sergeant Weapons": [
-    "Chainaxe, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer"
+    "Chainaxe",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Storm Bolter",
+    "Thunder Hammer"
+   ],
+   "Veteran Sergeant Pistols": [
+    "Grav-pistol",
+    "Hand Flamer",
+    "Heavy Bolt Pistol",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
+   ],
+   "Terminator Melee Weapons": [
+    "Chainaxe",
+    "Chainfist",
+    "Chainsword",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
+   ],
+   "Terminator Heavy Weapons": [
+    "Assault Cannon",
+    "Grav-Cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Reaper Autocannon",
+    "Volkite Caliver"
+   ],
+   "Terminator Special Weapons": [
+    "Combi-Bolter",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Vengeance Launcher",
+    "Volkite Charger"
+   ],
+   "Chapter Standards": [
+    "Battle Standard",
+    "Company Standard",
+    "Standard of War"
    ]
   },
   "wargear": [
    {
-    "text": "This model may be upgraded to 1 of the following: Cataphractii Veteran Sergeant, Indomitus Veteran Sergeant, Tartaros Veteran Sergeant",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may choose to exchange their 1 Chainsword with 1 option from the Veteran Sergeant Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 3
+     },
+     {
+      "label": "Power Axe",
+      "pts": 5
+     },
+     {
+      "label": "Power Fist",
+      "pts": 5
+     },
+     {
+      "label": "Power Maul",
+      "pts": 5
+     },
+     {
+      "label": "Power Sword",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Bolter Carbine",
+      "pts": 0
+     },
+     {
+      "label": "Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 6
+     },
+     {
+      "label": "Meltagun",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 1
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Veteran Sergeant Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Veteran Sergeant"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 1
+     },
+     {
+      "label": "Chainsword",
+      "pts": 1
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 7
+     },
+     {
+      "label": "Power Axe",
+      "pts": 11
+     },
+     {
+      "label": "Power Fist",
+      "pts": 11
+     },
+     {
+      "label": "Power Maul",
+      "pts": 11
+     },
+     {
+      "label": "Power Sword",
+      "pts": 11
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 17
+     }
+    ]
    },
    {
+    "key": "o4",
     "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "2× Lightning Claw",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o5",
     "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword with: 1option from the Chapter Standards list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Battle Standard",
+      "pts": 20
+     },
+     {
+      "label": "Company Standard",
+      "pts": 25
+     },
+     {
+      "label": "Standard of War",
+      "pts": 30
+     }
+    ]
    },
    {
+    "key": "o6",
     "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword for: 1 Storm Shield",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Storm Shield",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o7",
     "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from either the Melee Weapons or Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Elmininator Warhammer",
+      "pts": 5
+     },
+     {
+      "label": "Eviscerator Chainsword",
+      "pts": 5
+     },
+     {
+      "label": "Executioner Chainaxe",
+      "pts": 5
+     },
+     {
+      "label": "Autocannon",
+      "pts": 5
+     },
+     {
+      "label": "Grav-cannon",
+      "pts": 7
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 5
+     },
+     {
+      "label": "Lascannon",
+      "pts": 7
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 8
+     },
+     {
+      "label": "Multi-Melta",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 2
+     }
+    ]
    },
    {
+    "key": "o8",
     "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Veteran Sergeant Pistols list",
-    "cost": null
-   },
-   {
-    "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
-    "cost": [
-     15,
-     false
+    "kind": "pick",
+    "for": [
+     "Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Heavy Bolt Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
     ]
    },
    {
+    "key": "o9",
     "text": "If this model does not take any option from the Special Weapons or Heavy Weapons lists, it may choose to take a Jump Pack",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Jump Pack",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o10",
     "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Veteran Sergeant",
+     "Indomitus Veteran Sergeant",
+     "Tartaros Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -5
+     },
+     {
+      "label": "Chainfist",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": -5
+     },
+     {
+      "label": "Power Axe",
+      "pts": 0
+     },
+     {
+      "label": "Power Fist",
+      "pts": 0
+     },
+     {
+      "label": "Power Maul",
+      "pts": 0
+     },
+     {
+      "label": "Power Sword",
+      "pts": 0
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o11",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Cataphractii Veteran Sergeant",
+     "Indomitus Veteran Sergeant",
+     "Tartaros Veteran Sergeant"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Assault Cannon",
+      "pts": 16
+     },
+     {
+      "label": "Grav-Cannon",
+      "pts": 20
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 16
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 16
+     },
+     {
+      "label": "Lascannon",
+      "pts": 20
+     },
+     {
+      "label": "Multimelta",
+      "pts": 20
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 16
+     },
+     {
+      "label": "Reaper Autocannon",
+      "pts": 20
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 10
+     },
+     {
+      "label": "Combi-Bolter",
+      "pts": 4
+     },
+     {
+      "label": "Flamer",
+      "pts": 8
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 14
+     },
+     {
+      "label": "Meltagun",
+      "pts": 16
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 12
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 12
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 12
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o12",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Cataphractii Veteran Sergeant",
+     "Indomitus Veteran Sergeant",
+     "Tartaros Veteran Sergeant"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainfist",
+      "pts": 10
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 10
+     },
+     {
+      "label": "Power Fist",
+      "pts": 10
+     },
+     {
+      "label": "Power Maul",
+      "pts": 10
+     },
+     {
+      "label": "Power Sword",
+      "pts": 10
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 16
+     }
+    ]
    },
    {
+    "key": "o13",
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 option from the Chapter Standards list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Veteran Sergeant",
+     "Indomitus Veteran Sergeant",
+     "Tartaros Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Battle Standard",
+      "pts": 20
+     },
+     {
+      "label": "Company Standard",
+      "pts": 25
+     },
+     {
+      "label": "Standard of War",
+      "pts": 30
+     }
+    ]
    },
    {
+    "key": "o14",
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Veteran Sergeant",
+     "Indomitus Veteran Sergeant",
+     "Tartaros Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Storm Shield",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o15",
     "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
-    "cost": [
-     1,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Veteran Sergeant",
+     "Indomitus Veteran Sergeant",
+     "Tartaros Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 1
+     }
     ]
    },
    {
+    "key": "o16",
     "text": "If this model did not take an option from the Terminator Heavy Weapons list, then it may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": [
-     4,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Veteran Sergeant",
+     "Indomitus Veteran Sergeant",
+     "Tartaros Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 22
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 10
+     }
     ]
    },
    {
+    "key": "o17",
     "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
-    "cost": null
-   },
-   {
-    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
-    "cost": [
-     6,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Veteran Sergeant",
+     "Indomitus Veteran Sergeant",
+     "Tartaros Veteran Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "2× Lightning Claw",
+      "pts": -1
+     }
     ]
    },
    {
-    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
-    "cost": [
-     5,
-     false
+    "key": "o18",
+    "kind": "pick",
+    "text": "Artificer Armor: This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "choices": [
+     {
+      "label": "Artificer Armor",
+      "pts": 15
+     }
+    ],
+    "for": [
+     "Veteran Sergeant"
     ]
    }
   ],
@@ -2441,7 +5451,8 @@ const UNITS = [
     "cmd": "8",
     "int": "8",
     "pts": 105,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Warsmith"
    },
    {
     "min": 0,
@@ -2460,7 +5471,8 @@ const UNITS = [
     "cmd": "8",
     "int": "8",
     "pts": 90,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Warsmith"
    },
    {
     "min": 0,
@@ -2479,7 +5491,8 @@ const UNITS = [
     "cmd": "8",
     "int": "8",
     "pts": 101,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Warsmith"
    },
    {
     "min": 0,
@@ -2585,51 +5598,241 @@ const UNITS = [
   },
   "weaponLists": {
    "Heavy Weapons": [
-    "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Missile Launcher",
+    "Multi-Melta",
+    "Plasma Cannon",
+    "Volkite Caliver"
    ]
   },
   "wargear": [
    {
-    "text": "This model may be upgraded to 1 of the following: Cataphractii Warsmith, Indomitus Warsmith, Tartaros Warsmith",
-    "cost": null
-   },
-   {
-    "text": "This unit may include up to 5 additional Servitors",
-    "cost": null
-   },
-   {
-    "text": "This unit may include up to 3 Tarantula Sentry Turrets",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Up to 3 Servitors may exchange their 1 Servo Arm with 1 option each from the Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Servitor"
+    ],
+    "cap": 3,
+    "choices": [
+     {
+      "label": "Autocannon",
+      "pts": 5
+     },
+     {
+      "label": "Grav-cannon",
+      "pts": 7
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 5
+     },
+     {
+      "label": "Lascannon",
+      "pts": 7
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 8
+     },
+     {
+      "label": "Multi-Melta",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 2
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "Any Tarantula Sentry Turret may exchange their 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Tarantula Sentry Turrets"
+    ],
+    "choices": [
+     {
+      "label": "Twin-Linked Autocannon",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Grav-cannon",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Heavy Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Heavy Flamer",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Lascannon",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Missile Launcher",
+      "pts": 4
+     },
+     {
+      "label": "Twin-Linked Multi-Melta",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Plasma Cannon",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Volkite Caliver",
+      "pts": -5
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "The Astartes Warsmith may exchange it’s 1 Bolt Pistol with 1 option from the Warsmith Pistols list",
-    "cost": null
+    "kind": "note",
+    "for": [
+     "Astartes Warsmith"
+    ],
+    "missing": "Warsmith Pistols"
    },
    {
+    "key": "o3",
     "text": "The Astartes Warsmith may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
-    "cost": [
-     2,
-     false
+    "kind": "pick",
+    "for": [
+     "Astartes Warsmith"
+    ],
+    "choices": [
+     {
+      "label": "Conversion Beamer",
+      "pts": 27
+     },
+     {
+      "label": "Servo Harness",
+      "pts": 17
+     }
     ]
    },
    {
-    "text": "The Astartes Warsmith may upgrade to Artificer Armor and improve it’s ASv to 2+",
-    "cost": [
-     18,
-     false
-    ]
-   },
-   {
+    "key": "o4",
     "text": "This model may take up to 2 options from the Special Issue Equipment list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Warsmith"
+    ],
+    "n": 2,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Combat Shield",
+      "pts": 5
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
+   },
+   {
+    "key": "o5",
+    "text": "The Astartes Warsmith may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
+    "kind": "pick",
+    "for": [
+     "Cataphractii Warsmith",
+     "Indomitus Warsmith",
+     "Tartaros Warsmith"
+    ],
+    "choices": [
+     {
+      "label": "Conversion Beamer",
+      "pts": 30
+     },
+     {
+      "label": "Servo Harness",
+      "pts": 20
+     }
+    ]
+   },
+   {
+    "key": "o6",
+    "text": "This model may take up to 2 options from the Special Issue Equipment list",
+    "kind": "pick",
+    "for": [
+     "Cataphractii Warsmith",
+     "Indomitus Warsmith",
+     "Tartaros Warsmith"
+    ],
+    "n": 2,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
+   },
+   {
+    "key": "o7",
+    "kind": "pick",
+    "text": "Artificer Armor: The Astartes Warsmith may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "choices": [
+     {
+      "label": "Artificer Armor",
+      "pts": 18
+     }
+    ],
+    "for": [
+     "Astartes Warsmith"
+    ]
    }
   ],
   "abilitiesClean": [
@@ -2708,7 +5911,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 75,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Lieutenant"
    },
    {
     "min": 0,
@@ -2727,7 +5931,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 60,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Lieutenant"
    },
    {
     "min": 0,
@@ -2746,7 +5951,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 71,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Lieutenant"
    }
   ],
   "composition": [
@@ -2822,123 +6028,695 @@ const UNITS = [
   },
   "weaponLists": {
    "Melee Weapons": [
-    "Elmininator Warhammer, Eviscerator Chainsword, Executioner Chainaxe"
+    "Elmininator Warhammer",
+    "Eviscerator Chainsword",
+    "Executioner Chainaxe"
    ],
    "Special Weapons": [
-    "Bolter Carbine, Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Bolter Carbine",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Heavy Weapons": [
-    "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Missile Launcher",
+    "Multi-Melta",
+    "Plasma Cannon",
+    "Volkite Caliver"
    ],
    "Lieutenant Weapons": [
-    "Chainaxe, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer"
+    "Chainaxe",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Storm Bolter",
+    "Thunder Hammer"
+   ],
+   "Lieutenant Pistols": [
+    "Grav-pistol",
+    "Hand Flamer",
+    "Heavy Bolt Pistol",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
+   ],
+   "Terminator Melee Weapons": [
+    "Chainaxe",
+    "Chainfist",
+    "Chainsword",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
+   ],
+   "Terminator Heavy Weapons": [
+    "Assault Cannon",
+    "Grav-Cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Reaper Autocannon",
+    "Volkite Caliver"
+   ],
+   "Terminator Special Weapons": [
+    "Combi-Bolter",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ]
   },
   "wargear": [
    {
-    "text": "This unit may include up to 2 additional Astartes Lieutenants",
-    "cost": null
-   },
-   {
-    "text": "This model may be upgraded to 1 of the following: Cataphractii Lieutenant, Indomitus Lieutenant, Tartaros Lieutenant",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may choose to exchange their 1 Chainsword with 1 option from the Lieutenant Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 3
+     },
+     {
+      "label": "Power Axe",
+      "pts": 5
+     },
+     {
+      "label": "Power Fist",
+      "pts": 5
+     },
+     {
+      "label": "Power Maul",
+      "pts": 5
+     },
+     {
+      "label": "Power Sword",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Bolter Carbine",
+      "pts": 0
+     },
+     {
+      "label": "Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 6
+     },
+     {
+      "label": "Meltagun",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 1
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Lieutenant Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Astartes Lieutenant"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 1
+     },
+     {
+      "label": "Chainsword",
+      "pts": 1
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 7
+     },
+     {
+      "label": "Power Axe",
+      "pts": 11
+     },
+     {
+      "label": "Power Fist",
+      "pts": 11
+     },
+     {
+      "label": "Power Maul",
+      "pts": 11
+     },
+     {
+      "label": "Power Sword",
+      "pts": 11
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 17
+     }
+    ]
    },
    {
+    "key": "o4",
     "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "2× Lightning Claw",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o5",
     "text": "This model may choose to exchange their 1 Boltgun, 1 Bolt pistol, or their 1 Chainsword for 1 of the following: 1 Siege Shield; 1 Storm Shield",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Siege Shield",
+      "pts": null
+     },
+     {
+      "label": "Storm Shield",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o6",
     "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from either the Melee Weapons or Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Elmininator Warhammer",
+      "pts": 5
+     },
+     {
+      "label": "Eviscerator Chainsword",
+      "pts": 5
+     },
+     {
+      "label": "Executioner Chainaxe",
+      "pts": 5
+     },
+     {
+      "label": "Autocannon",
+      "pts": 5
+     },
+     {
+      "label": "Grav-cannon",
+      "pts": 7
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 5
+     },
+     {
+      "label": "Lascannon",
+      "pts": 7
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 8
+     },
+     {
+      "label": "Multi-Melta",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 2
+     }
+    ]
    },
    {
+    "key": "o7",
     "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Lieutenant Pistols list",
-    "cost": null
-   },
-   {
-    "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
-    "cost": [
-     15,
-     false
+    "kind": "pick",
+    "for": [
+     "Astartes Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Heavy Bolt Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
     ]
    },
    {
+    "key": "o8",
     "text": "If this model does not take any option from the Special Weapons or Heavy Weapons lists, it may choose to take a Jump Pack",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Jump Pack",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o9",
     "text": "This model may take up to 1 option from the Special Issue Equipment list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Lieutenant"
+    ],
+    "n": 1,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Combat Shield",
+      "pts": 5
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o10",
     "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Lieutenant",
+     "Indomitus Lieutenant",
+     "Tartaros Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -5
+     },
+     {
+      "label": "Chainfist",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": -5
+     },
+     {
+      "label": "Power Axe",
+      "pts": 0
+     },
+     {
+      "label": "Power Fist",
+      "pts": 0
+     },
+     {
+      "label": "Power Maul",
+      "pts": 0
+     },
+     {
+      "label": "Power Sword",
+      "pts": 0
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o11",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Cataphractii Lieutenant",
+     "Indomitus Lieutenant",
+     "Tartaros Lieutenant"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Assault Cannon",
+      "pts": 16
+     },
+     {
+      "label": "Grav-Cannon",
+      "pts": 20
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 16
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 16
+     },
+     {
+      "label": "Lascannon",
+      "pts": 20
+     },
+     {
+      "label": "Multimelta",
+      "pts": 20
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 16
+     },
+     {
+      "label": "Reaper Autocannon",
+      "pts": 20
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 10
+     },
+     {
+      "label": "Combi-Bolter",
+      "pts": 4
+     },
+     {
+      "label": "Flamer",
+      "pts": 8
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 14
+     },
+     {
+      "label": "Meltagun",
+      "pts": 16
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 12
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 12
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 12
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o12",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Cataphractii Lieutenant",
+     "Indomitus Lieutenant",
+     "Tartaros Lieutenant"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainfist",
+      "pts": 10
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 10
+     },
+     {
+      "label": "Power Fist",
+      "pts": 10
+     },
+     {
+      "label": "Power Maul",
+      "pts": 10
+     },
+     {
+      "label": "Power Sword",
+      "pts": 10
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 16
+     }
+    ]
    },
    {
+    "key": "o13",
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Lieutenant",
+     "Indomitus Lieutenant",
+     "Tartaros Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Storm Shield",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o14",
     "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
-    "cost": [
-     1,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Lieutenant",
+     "Indomitus Lieutenant",
+     "Tartaros Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 1
+     }
     ]
    },
    {
+    "key": "o15",
     "text": "If this model did not take an option from the Terminator Heavy Weapons list, then it may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": [
-     4,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Lieutenant",
+     "Indomitus Lieutenant",
+     "Tartaros Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 22
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 10
+     }
     ]
    },
    {
+    "key": "o16",
     "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
-    "cost": null
-   },
-   {
-    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
-    "cost": [
-     6,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Lieutenant",
+     "Indomitus Lieutenant",
+     "Tartaros Lieutenant"
+    ],
+    "choices": [
+     {
+      "label": "2× Lightning Claw",
+      "pts": -1
+     }
     ]
    },
    {
-    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
-    "cost": [
-     5,
-     false
+    "key": "o17",
+    "text": "This model may take up to 1 option from the Special Issue Equipment list",
+    "kind": "pick",
+    "for": [
+     "Cataphractii Lieutenant",
+     "Indomitus Lieutenant",
+     "Tartaros Lieutenant"
+    ],
+    "n": 1,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
+   },
+   {
+    "key": "o18",
+    "kind": "pick",
+    "text": "Artificer Armor: This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "choices": [
+     {
+      "label": "Artificer Armor",
+      "pts": 15
+     }
+    ],
+    "for": [
+     "Astartes Lieutenant"
     ]
    }
   ],
@@ -3009,7 +6787,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 80,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Librarian"
    },
    {
     "min": 0,
@@ -3028,7 +6807,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 65,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Librarian"
    },
    {
     "min": 0,
@@ -3047,7 +6827,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 76,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Librarian"
    }
   ],
   "composition": [
@@ -3103,68 +6884,293 @@ const UNITS = [
     "Grav-pistol, Hand Flamer, Heavy Bolt Pistol, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
    ]
   },
-  "weaponLists": {},
+  "weaponLists": {
+   "Librarian Weapons": [
+    "Force Axe",
+    "Force Stave",
+    "Force Sword"
+   ],
+   "Librarian Pistols": [
+    "Grav-pistol",
+    "Hand Flamer",
+    "Heavy Bolt Pistol",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
+   ],
+   "Librarian Powers": []
+  },
   "wargear": [
    {
-    "text": "This model may be upgraded to 1 of the following: Cataphractii Librarian, Indomitus Librarian, Tartaros Librarian",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Librarian"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may choose to exchange their 1 Force Sword with 1 option from the Librarian Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Librarian"
+    ],
+    "choices": [
+     {
+      "label": "Force Axe",
+      "pts": 0
+     },
+     {
+      "label": "Force Stave",
+      "pts": 0
+     },
+     {
+      "label": "Force Sword",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from either the Librarian Pistols or Librarian Weapons list",
-    "cost": null
-   },
-   {
-    "text": "This model may upgrade itself to Psyker Mastery Level 2",
-    "cost": [
-     17,
-     false
+    "kind": "pick",
+    "for": [
+     "Astartes Librarian"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Heavy Bolt Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     },
+     {
+      "label": "Force Axe",
+      "pts": 8
+     },
+     {
+      "label": "Force Stave",
+      "pts": 8
+     },
+     {
+      "label": "Force Sword",
+      "pts": 8
+     }
     ]
    },
    {
-    "text": "This model may instead upgrade itself to Psyker Mastery Level 3",
-    "cost": [
-     40,
-     false
-    ]
-   },
-   {
+    "key": "o3",
     "text": "This model may choose to take a Jump Pack",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Librarian"
+    ],
+    "choices": [
+     {
+      "label": "Jump Pack",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o4",
     "text": "This model may take up to 1 option from the Special Issue Equipment list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Librarian"
+    ],
+    "n": 1,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Combat Shield",
+      "pts": 5
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o5",
     "text": "This model may exchange their 1 Force Sword with 1 option from the Librarian Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Librarian",
+     "Indomitus Librarian",
+     "Tartaros Librarian"
+    ],
+    "choices": [
+     {
+      "label": "Force Axe",
+      "pts": 0
+     },
+     {
+      "label": "Force Stave",
+      "pts": 0
+     },
+     {
+      "label": "Force Sword",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o6",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from Librarian Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Cataphractii Librarian",
+     "Indomitus Librarian",
+     "Tartaros Librarian"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Force Axe",
+      "pts": 16
+     },
+     {
+      "label": "Force Stave",
+      "pts": 16
+     },
+     {
+      "label": "Force Sword",
+      "pts": 16
+     }
+    ]
    },
    {
+    "key": "o7",
     "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
-    "cost": [
-     1,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Librarian",
+     "Indomitus Librarian",
+     "Tartaros Librarian"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 1
+     }
     ]
    },
    {
-    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
-    "cost": [
-     8,
-     false
+    "key": "o8",
+    "text": "This model may take up to 1 option from the Special Issue Equipment list",
+    "kind": "pick",
+    "for": [
+     "Cataphractii Librarian",
+     "Indomitus Librarian",
+     "Tartaros Librarian"
+    ],
+    "n": 1,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
     ]
+   },
+   {
+    "key": "o9",
+    "kind": "pick",
+    "text": "Psyker Mastery (choose one level)",
+    "choices": [
+     {
+      "label": "Psyker Mastery Level 2",
+      "pts": 17
+     },
+     {
+      "label": "Psyker Mastery Level 3",
+      "pts": 40
+     }
+    ],
+    "for": [
+     "Astartes Librarian"
+    ],
+    "cap": 1
+   },
+   {
+    "key": "o10",
+    "kind": "pick",
+    "text": "Psyker Mastery (choose one level)",
+    "choices": [
+     {
+      "label": "Psyker Mastery Level 2",
+      "pts": 22
+     },
+     {
+      "label": "Psyker Mastery Level 3",
+      "pts": 50
+     }
+    ],
+    "for": [
+     "Cataphractii Librarian",
+     "Indomitus Librarian",
+     "Tartaros Librarian"
+    ],
+    "cap": 1
    }
   ],
   "abilitiesClean": [
@@ -3233,7 +7239,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 78,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Techmarine"
    },
    {
     "min": 0,
@@ -3252,7 +7259,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 63,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Techmarine"
    },
    {
     "min": 0,
@@ -3271,7 +7279,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 74,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Techmarine"
    },
    {
     "min": 0,
@@ -3373,48 +7382,241 @@ const UNITS = [
   },
   "weaponLists": {
    "Heavy Weapons": [
-    "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Missile Launcher",
+    "Multi-Melta",
+    "Plasma Cannon",
+    "Volkite Caliver"
    ]
   },
   "wargear": [
    {
-    "text": "This model may be upgraded to 1 of the following: Cataphractii Techmarine, Indomitus Techmarine, Tartaros Techmarine",
-    "cost": null
-   },
-   {
-    "text": "This unit may include up to 5 additional Servitors",
-    "cost": null
-   },
-   {
-    "text": "This unit may include up to 3 Tarantula Sentry Turrets",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Up to 3 Servitors may exchange their 1 Servo Arm with 1 option each from the Heavy Weapons list",
-    "cost": null
-   },
-   {
-    "text": "Any Tarantula Sentry Turret may exchange their 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
-    "cost": null
-   },
-   {
-    "text": "The Astartes Techmarine may exchange it’s 1 Bolt Pistol with 1 option from the Techmarine Pistols list",
-    "cost": null
-   },
-   {
-    "text": "The Astartes Techmarine may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
-    "cost": null
-   },
-   {
-    "text": "The Astartes Techmarine may upgrade to Artificer Armor and improve it’s ASv to 2+",
-    "cost": [
-     15,
-     false
+    "kind": "pick",
+    "for": [
+     "Servitor"
+    ],
+    "cap": 3,
+    "choices": [
+     {
+      "label": "Autocannon",
+      "pts": 5
+     },
+     {
+      "label": "Grav-cannon",
+      "pts": 7
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 5
+     },
+     {
+      "label": "Lascannon",
+      "pts": 7
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 8
+     },
+     {
+      "label": "Multi-Melta",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 2
+     }
     ]
    },
    {
+    "key": "o1",
+    "text": "Any Tarantula Sentry Turret may exchange their 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
+    "kind": "pick",
+    "for": [
+     "Tarantula Sentry Turrets"
+    ],
+    "choices": [
+     {
+      "label": "Twin-Linked Autocannon",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Grav-cannon",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Heavy Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Heavy Flamer",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Lascannon",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Missile Launcher",
+      "pts": 4
+     },
+     {
+      "label": "Twin-Linked Multi-Melta",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Plasma Cannon",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Volkite Caliver",
+      "pts": -5
+     }
+    ]
+   },
+   {
+    "key": "o2",
+    "text": "The Astartes Techmarine may exchange it’s 1 Bolt Pistol with 1 option from the Techmarine Pistols list",
+    "kind": "note",
+    "for": [
+     "Astartes Techmarine"
+    ],
+    "missing": "Techmarine Pistols"
+   },
+   {
+    "key": "o3",
+    "text": "The Astartes Techmarine may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
+    "kind": "pick",
+    "for": [
+     "Astartes Techmarine"
+    ],
+    "choices": [
+     {
+      "label": "Conversion Beamer",
+      "pts": 25
+     },
+     {
+      "label": "Servo Harness",
+      "pts": 15
+     }
+    ]
+   },
+   {
+    "key": "o4",
     "text": "This model may take up to 1 option from the Special Issue Equipment list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Techmarine"
+    ],
+    "n": 1,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Combat Shield",
+      "pts": 5
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
+   },
+   {
+    "key": "o5",
+    "text": "The Astartes Techmarine may exchange it’s 1 Servo Arm with 1 of the following: 1 Conversion Beamer, 1 Servo Harness",
+    "kind": "pick",
+    "for": [
+     "Cataphractii Techmarine",
+     "Indomitus Techmarine",
+     "Tartaros Techmarine"
+    ],
+    "choices": [
+     {
+      "label": "Conversion Beamer",
+      "pts": 25
+     },
+     {
+      "label": "Servo Harness",
+      "pts": 15
+     }
+    ]
+   },
+   {
+    "key": "o6",
+    "text": "This model may take up to 1 option from the Special Issue Equipment list",
+    "kind": "pick",
+    "for": [
+     "Cataphractii Techmarine",
+     "Indomitus Techmarine",
+     "Tartaros Techmarine"
+    ],
+    "n": 1,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
+   },
+   {
+    "key": "o7",
+    "kind": "pick",
+    "text": "Artificer Armor: The Astartes Techmarine may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "choices": [
+     {
+      "label": "Artificer Armor",
+      "pts": 15
+     }
+    ],
+    "for": [
+     "Astartes Techmarine"
+    ]
    }
   ],
   "abilitiesClean": [
@@ -3491,7 +7693,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 82,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Chaplain"
    },
    {
     "min": 0,
@@ -3509,8 +7712,9 @@ const UNITS = [
     "ld": "8",
     "cmd": "7",
     "int": "7",
-    "pts": 67,
-    "base": "30mm"
+    "pts": 68,
+    "base": "30mm",
+    "swapFor": "Astartes Chaplain"
    },
    {
     "min": 0,
@@ -3529,7 +7733,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 78,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Chaplain"
    }
   ],
   "composition": [
@@ -3577,35 +7782,275 @@ const UNITS = [
   },
   "weaponLists": {
    "Chaplain Weapons": [
-    "Boltgun, Chainaxe, Chainmaul, Chainsword, Grav-pistol, Hand Flamer, Heavy Bolt Pistol, Inferno Pistol, Plasma Pistol, Power Axe, Power Fist, Power Maul, Power Sword, Thunder Hammer, Volkite Serpenta"
+    "Boltgun",
+    "Chainaxe",
+    "Chainmaul",
+    "Chainsword",
+    "Grav-pistol",
+    "Hand Flamer",
+    "Heavy Bolt Pistol",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer",
+    "Volkite Serpenta"
+   ],
+   "Terminator Weapons": [
+    "Chainaxe",
+    "Chainmaul",
+    "Chainsword",
+    "Grav-pistol",
+    "Hand Flamer",
+    "Heavy Bolt Pistol",
+    "Inferno Pistol",
+    "Lightning Claw",
+    "Plasma Pistol",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Storm Bolter",
+    "Thunder Hammer",
+    "Volkite Serpenta"
+   ],
+   "War Prayers": [
+    "Litany of Hate",
+    "Litany of Fire",
+    "Litany of Resolution"
    ]
   },
   "wargear": [
    {
-    "text": "This model may be upgraded to 1 of the following: Cataphractii Chaplain, Indomitus Chaplain, Tartaros Chaplain",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Chaplain Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Chaplain"
+    ],
+    "choices": [
+     {
+      "label": "Boltgun",
+      "pts": 1
+     },
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainmaul",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Heavy Bolt Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Power Axe",
+      "pts": 5
+     },
+     {
+      "label": "Power Fist",
+      "pts": 5
+     },
+     {
+      "label": "Power Maul",
+      "pts": 5
+     },
+     {
+      "label": "Power Sword",
+      "pts": 5
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 8
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may choose to take a Jump Pack",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Chaplain"
+    ],
+    "choices": [
+     {
+      "label": "Jump Pack",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may take up to 1 option from the Special Issue Equipment list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Chaplain"
+    ],
+    "n": 1,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Combat Shield",
+      "pts": 5
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Chaplain",
+     "Indomitus Chaplain",
+     "Tartaros Chaplain"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -2
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -2
+     },
+     {
+      "label": "Chainsword",
+      "pts": -2
+     },
+     {
+      "label": "Grav-pistol",
+      "pts": 4
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 1
+     },
+     {
+      "label": "Heavy Bolt Pistol",
+      "pts": 1
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 1
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Power Axe",
+      "pts": 3
+     },
+     {
+      "label": "Power Fist",
+      "pts": 3
+     },
+     {
+      "label": "Power Maul",
+      "pts": 3
+     },
+     {
+      "label": "Power Sword",
+      "pts": 3
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 6
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 1
+     }
+    ]
    },
    {
-    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
-    "cost": [
-     8,
-     false
+    "key": "o4",
+    "text": "This model may take up to 1 option from the Special Issue Equipment list",
+    "kind": "pick",
+    "for": [
+     "Cataphractii Chaplain",
+     "Indomitus Chaplain",
+     "Tartaros Chaplain"
+    ],
+    "n": 1,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
     ]
    }
   ],
@@ -3675,7 +8120,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 80,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Champion"
    },
    {
     "min": 0,
@@ -3694,7 +8140,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 65,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Champion"
    },
    {
     "min": 0,
@@ -3713,7 +8160,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 76,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Champion"
    }
   ],
   "composition": [
@@ -3779,101 +8227,485 @@ const UNITS = [
   },
   "weaponLists": {
    "Melee Weapons": [
-    "Elmininator Warhammer, Eviscerator Chainsword, Executioner Chainaxe"
+    "Elmininator Warhammer",
+    "Eviscerator Chainsword",
+    "Executioner Chainaxe"
+   ],
+   "Champion Weapons": [
+    "Chainaxe",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Storm Bolter",
+    "Thunder Hammer"
+   ],
+   "Champion Pistols": [
+    "Grav-pistol",
+    "Hand Flamer",
+    "Heavy Bolt Pistol",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
+   ],
+   "Terminator Melee Weapons": [
+    "Chainaxe",
+    "Chainfist",
+    "Chainsword",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
    ]
   },
   "wargear": [
    {
-    "text": "This model may be upgraded to 1 of the following: Cataphractii Champion, Indomitus Champion, Tartaros Champion",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Champion"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may choose to exchange their 1 Chainsword with 1 option from the Champion Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Champion"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 3
+     },
+     {
+      "label": "Power Axe",
+      "pts": 5
+     },
+     {
+      "label": "Power Fist",
+      "pts": 5
+     },
+     {
+      "label": "Power Maul",
+      "pts": 5
+     },
+     {
+      "label": "Power Sword",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Champion Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Astartes Champion"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 1
+     },
+     {
+      "label": "Chainsword",
+      "pts": 1
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 7
+     },
+     {
+      "label": "Power Axe",
+      "pts": 11
+     },
+     {
+      "label": "Power Fist",
+      "pts": 11
+     },
+     {
+      "label": "Power Maul",
+      "pts": 11
+     },
+     {
+      "label": "Power Sword",
+      "pts": 11
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 17
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Champion"
+    ],
+    "choices": [
+     {
+      "label": "2× Lightning Claw",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o4",
     "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword for: 1 Storm Shield",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Champion"
+    ],
+    "choices": [
+     {
+      "label": "Storm Shield",
+      "pts": 7
+     }
+    ]
    },
    {
+    "key": "o5",
     "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from the Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Champion"
+    ],
+    "choices": [
+     {
+      "label": "Elmininator Warhammer",
+      "pts": 5
+     },
+     {
+      "label": "Eviscerator Chainsword",
+      "pts": 5
+     },
+     {
+      "label": "Executioner Chainaxe",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o6",
     "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Champion Pistols list",
-    "cost": null
-   },
-   {
-    "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
-    "cost": [
-     15,
-     false
+    "kind": "pick",
+    "for": [
+     "Astartes Champion"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Heavy Bolt Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
     ]
    },
    {
+    "key": "o7",
     "text": "This model may choose to take a Jump Pack",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Champion"
+    ],
+    "choices": [
+     {
+      "label": "Jump Pack",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o8",
     "text": "This model may take up to 1 option from the Special Issue Equipment list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Champion"
+    ],
+    "n": 1,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Combat Shield",
+      "pts": 5
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o9",
     "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Champion",
+     "Indomitus Champion",
+     "Tartaros Champion"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -5
+     },
+     {
+      "label": "Chainfist",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": -5
+     },
+     {
+      "label": "Power Axe",
+      "pts": 0
+     },
+     {
+      "label": "Power Fist",
+      "pts": 0
+     },
+     {
+      "label": "Power Maul",
+      "pts": 0
+     },
+     {
+      "label": "Power Sword",
+      "pts": 0
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o10",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Cataphractii Champion",
+     "Indomitus Champion",
+     "Tartaros Champion"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainfist",
+      "pts": 10
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 10
+     },
+     {
+      "label": "Power Fist",
+      "pts": 10
+     },
+     {
+      "label": "Power Maul",
+      "pts": 10
+     },
+     {
+      "label": "Power Sword",
+      "pts": 10
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 16
+     }
+    ]
    },
    {
+    "key": "o11",
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Champion",
+     "Indomitus Champion",
+     "Tartaros Champion"
+    ],
+    "choices": [
+     {
+      "label": "Storm Shield",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o12",
     "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
-    "cost": [
-     1,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Champion",
+     "Indomitus Champion",
+     "Tartaros Champion"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 1
+     }
     ]
    },
    {
+    "key": "o13",
     "text": "This model may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": [
-     5,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Champion",
+     "Indomitus Champion",
+     "Tartaros Champion"
+    ],
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 23
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 11
+     }
     ]
    },
    {
+    "key": "o14",
     "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
-    "cost": null
-   },
-   {
-    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
-    "cost": [
-     8,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Champion",
+     "Indomitus Champion",
+     "Tartaros Champion"
+    ],
+    "choices": [
+     {
+      "label": "2× Lightning Claw",
+      "pts": -1
+     }
     ]
    },
    {
-    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
-    "cost": [
-     7,
-     false
+    "key": "o15",
+    "text": "This model may take up to 1 option from the Special Issue Equipment list",
+    "kind": "pick",
+    "for": [
+     "Cataphractii Champion",
+     "Indomitus Champion",
+     "Tartaros Champion"
+    ],
+    "n": 1,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
+   },
+   {
+    "key": "o16",
+    "kind": "pick",
+    "text": "Artificer Armor: This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "choices": [
+     {
+      "label": "Artificer Armor",
+      "pts": 15
+     }
+    ],
+    "for": [
+     "Astartes Champion"
     ]
    }
   ],
@@ -3941,7 +8773,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 75,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Apothecary"
    },
    {
     "min": 0,
@@ -3960,7 +8793,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 60,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Apothecary"
    },
    {
     "min": 0,
@@ -3979,7 +8813,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 71,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Apothecary"
    },
    {
     "min": 0,
@@ -4041,31 +8876,175 @@ const UNITS = [
   },
   "weaponLists": {
    "Apothecary Weapons": [
-    "Boltgun, Chainaxe, Chainmaul, Chainsword, Grav-pistol, Hand Flamer, Heavy Bolt Pistol, Inferno Pistol, Lightning Claw, Plasma Pistol, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer, Volkite Serpenta"
+    "Boltgun",
+    "Chainaxe",
+    "Chainmaul",
+    "Chainsword",
+    "Grav-pistol",
+    "Hand Flamer",
+    "Heavy Bolt Pistol",
+    "Inferno Pistol",
+    "Lightning Claw",
+    "Plasma Pistol",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Storm Bolter",
+    "Thunder Hammer",
+    "Volkite Serpenta"
+   ],
+   "Terminator Weapons": [
+    "Chainaxe",
+    "Chainfist",
+    "Chainmaul",
+    "Chainsword",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
    ]
   },
   "wargear": [
    {
-    "text": "This model may be upgraded to 1 of the following: Cataphractii Apothecary, Indomitus Apothecary, Tartaros Apothecary",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Apothecary Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Apothecary"
+    ],
+    "choices": [
+     {
+      "label": "Boltgun",
+      "pts": 1
+     },
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainmaul",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Heavy Bolt Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 3
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Power Axe",
+      "pts": 5
+     },
+     {
+      "label": "Power Fist",
+      "pts": 5
+     },
+     {
+      "label": "Power Maul",
+      "pts": 5
+     },
+     {
+      "label": "Power Sword",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 8
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may choose to take a Jump Pack",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Apothecary"
+    ],
+    "choices": [
+     {
+      "label": "Jump Pack",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Weapons list",
-    "cost": null
-   },
-   {
-    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
-    "cost": [
-     6,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Apothecary",
+     "Indomitus Apothecary",
+     "Tartaros Apothecary"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -2
+     },
+     {
+      "label": "Chainfist",
+      "pts": 3
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -2
+     },
+     {
+      "label": "Chainsword",
+      "pts": -2
+     },
+     {
+      "label": "Power Axe",
+      "pts": 3
+     },
+     {
+      "label": "Power Fist",
+      "pts": 3
+     },
+     {
+      "label": "Power Maul",
+      "pts": 3
+     },
+     {
+      "label": "Power Sword",
+      "pts": 3
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 6
+     }
     ]
    }
   ],
@@ -4136,7 +9115,8 @@ const UNITS = [
     "cmd": "8",
     "int": "8",
     "pts": 100,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Captain"
    },
    {
     "min": 0,
@@ -4155,7 +9135,8 @@ const UNITS = [
     "cmd": "8",
     "int": "8",
     "pts": 85,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Captain"
    },
    {
     "min": 0,
@@ -4174,7 +9155,8 @@ const UNITS = [
     "cmd": "8",
     "int": "8",
     "pts": 96,
-    "base": "30mm"
+    "base": "30mm",
+    "swapFor": "Astartes Captain"
    }
   ],
   "composition": [
@@ -4251,119 +9233,691 @@ const UNITS = [
   },
   "weaponLists": {
    "Melee Weapons": [
-    "Elmininator Warhammer, Eviscerator Chainsword, Executioner Chainaxe"
+    "Elmininator Warhammer",
+    "Eviscerator Chainsword",
+    "Executioner Chainaxe"
    ],
    "Special Weapons": [
-    "Bolter Carbine, Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Bolter Carbine",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Heavy Weapons": [
-    "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Missile Launcher",
+    "Multi-Melta",
+    "Plasma Cannon",
+    "Volkite Caliver"
    ],
    "Captain Weapons": [
-    "Chainaxe, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer"
+    "Chainaxe",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Storm Bolter",
+    "Thunder Hammer"
+   ],
+   "Captain Pistols": [
+    "Grav-pistol",
+    "Hand Flamer",
+    "Heavy Bolt Pistol",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
+   ],
+   "Terminator Melee Weapons": [
+    "Chainaxe",
+    "Chainfist",
+    "Chainsword",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Thunder Hammer"
+   ],
+   "Terminator Heavy Weapons": [
+    "Assault Cannon",
+    "Grav-Cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Reaper Autocannon",
+    "Volkite Caliver"
+   ],
+   "Terminator Special Weapons": [
+    "Combi-Bolter",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ]
   },
   "wargear": [
    {
-    "text": "This model may be upgraded to 1 of the following: Cataphractii Captain, Indomitus Captain, Tartaros Captain",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Captain"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may choose to exchange their 1 Chainsword with 1 option from the Captain Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Captain"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 3
+     },
+     {
+      "label": "Power Axe",
+      "pts": 5
+     },
+     {
+      "label": "Power Fist",
+      "pts": 5
+     },
+     {
+      "label": "Power Maul",
+      "pts": 5
+     },
+     {
+      "label": "Power Sword",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 2
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Captain"
+    ],
+    "choices": [
+     {
+      "label": "Bolter Carbine",
+      "pts": 0
+     },
+     {
+      "label": "Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 6
+     },
+     {
+      "label": "Meltagun",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 1
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "This model may choose to exchange their 1 Boltgun with 1 option from the Captain Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Astartes Captain"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 1
+     },
+     {
+      "label": "Chainsword",
+      "pts": 1
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 7
+     },
+     {
+      "label": "Power Axe",
+      "pts": 11
+     },
+     {
+      "label": "Power Fist",
+      "pts": 11
+     },
+     {
+      "label": "Power Maul",
+      "pts": 11
+     },
+     {
+      "label": "Power Sword",
+      "pts": 11
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 17
+     }
+    ]
    },
    {
+    "key": "o4",
     "text": "This model may choose to exchange their 1 Boltgun and 1 Chainsword with: 2 Lightning Claws",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Captain"
+    ],
+    "choices": [
+     {
+      "label": "2× Lightning Claw",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o5",
     "text": "This model may choose to exchange their 1 Boltgun or their 1 Chainsword for: 1 Storm Shield",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Captain"
+    ],
+    "choices": [
+     {
+      "label": "Storm Shield",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o6",
     "text": "This model may exchange their 1 Boltgun and 1 Chainsword with 1 option from either the Melee Weapons or Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Captain"
+    ],
+    "choices": [
+     {
+      "label": "Elmininator Warhammer",
+      "pts": 5
+     },
+     {
+      "label": "Eviscerator Chainsword",
+      "pts": 5
+     },
+     {
+      "label": "Executioner Chainaxe",
+      "pts": 5
+     },
+     {
+      "label": "Autocannon",
+      "pts": 5
+     },
+     {
+      "label": "Grav-cannon",
+      "pts": 7
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 5
+     },
+     {
+      "label": "Lascannon",
+      "pts": 7
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 8
+     },
+     {
+      "label": "Multi-Melta",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 2
+     }
+    ]
    },
    {
+    "key": "o7",
     "text": "This model may choose to exchange their 1 Bolt Pistol with 1 option from the Captain Pistols list",
-    "cost": null
-   },
-   {
-    "text": "This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
-    "cost": [
-     18,
-     false
+    "kind": "pick",
+    "for": [
+     "Astartes Captain"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Heavy Bolt Pistol",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
     ]
    },
    {
+    "key": "o8",
     "text": "If this model does not take any option from the Special Weapons or Heavy Weapons lists, it may choose to take a Jump Pack",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Captain"
+    ],
+    "choices": [
+     {
+      "label": "Jump Pack",
+      "pts": 10
+     }
+    ]
    },
    {
+    "key": "o9",
     "text": "This model may take up to 2 options from the Special Issue Equipment list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Astartes Captain"
+    ],
+    "n": 2,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Combat Shield",
+      "pts": 5
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o10",
     "text": "This model may exchange their 1 Power Fist with 1 option from the Terminator Melee Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Captain",
+     "Indomitus Captain",
+     "Tartaros Captain"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -5
+     },
+     {
+      "label": "Chainfist",
+      "pts": 0
+     },
+     {
+      "label": "Chainsword",
+      "pts": -5
+     },
+     {
+      "label": "Power Axe",
+      "pts": 0
+     },
+     {
+      "label": "Power Fist",
+      "pts": 0
+     },
+     {
+      "label": "Power Maul",
+      "pts": 0
+     },
+     {
+      "label": "Power Sword",
+      "pts": 0
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o11",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from either the Terminator Heavy Weapons or Terminator Special Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Cataphractii Captain",
+     "Indomitus Captain",
+     "Tartaros Captain"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Assault Cannon",
+      "pts": 16
+     },
+     {
+      "label": "Grav-Cannon",
+      "pts": 20
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 16
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 16
+     },
+     {
+      "label": "Lascannon",
+      "pts": 20
+     },
+     {
+      "label": "Multimelta",
+      "pts": 20
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 16
+     },
+     {
+      "label": "Reaper Autocannon",
+      "pts": 20
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 10
+     },
+     {
+      "label": "Combi-Bolter",
+      "pts": 4
+     },
+     {
+      "label": "Flamer",
+      "pts": 8
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 14
+     },
+     {
+      "label": "Meltagun",
+      "pts": 16
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 12
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 12
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 12
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 8
+     }
+    ]
    },
    {
+    "key": "o12",
     "text": "This model may exchange their 1 Storm Bolter with 1 option from the Terminator Melee Weapons list",
-    "cost": null,
-    "costNote": "x2"
+    "kind": "pick",
+    "for": [
+     "Cataphractii Captain",
+     "Indomitus Captain",
+     "Tartaros Captain"
+    ],
+    "x2": true,
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 0
+     },
+     {
+      "label": "Chainfist",
+      "pts": 10
+     },
+     {
+      "label": "Chainsword",
+      "pts": 0
+     },
+     {
+      "label": "Power Axe",
+      "pts": 10
+     },
+     {
+      "label": "Power Fist",
+      "pts": 10
+     },
+     {
+      "label": "Power Maul",
+      "pts": 10
+     },
+     {
+      "label": "Power Sword",
+      "pts": 10
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 16
+     }
+    ]
    },
    {
+    "key": "o13",
     "text": "This model may exchange either their 1 Power Fist or their 1 Storm bolter with: 1 Storm Shield",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Cataphractii Captain",
+     "Indomitus Captain",
+     "Tartaros Captain"
+    ],
+    "choices": [
+     {
+      "label": "Storm Shield",
+      "pts": 10
+     }
+    ]
    },
    {
+    "key": "o14",
     "text": "If this model equipped with 1 Storm Bolter or 1 Combi-Bolter then it may choose to take: 1 Chainblades",
-    "cost": [
-     1,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Captain",
+     "Indomitus Captain",
+     "Tartaros Captain"
+    ],
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 1
+     }
     ]
    },
    {
+    "key": "o15",
     "text": "If this model did not take an option from the Terminator Heavy Weapons list, then it may choose to take 1 of the following: 1 Cyclone Missile Launcher; 1 Fragstorm Harness",
-    "cost": [
-     5,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Captain",
+     "Indomitus Captain",
+     "Tartaros Captain"
+    ],
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 23
+     },
+     {
+      "label": "Fragstorm Harness",
+      "pts": 11
+     }
     ]
    },
    {
+    "key": "o16",
     "text": "This model may instead exchange both its 1 Power Fist and 1 Storm Bolter with: 2 Lightning Claws",
-    "cost": null
-   },
-   {
-    "text": "Jump Pack: This unit gains Jump Pack and improves it’s Adv by 4”",
-    "cost": [
-     10,
-     false
+    "kind": "pick",
+    "for": [
+     "Cataphractii Captain",
+     "Indomitus Captain",
+     "Tartaros Captain"
+    ],
+    "choices": [
+     {
+      "label": "2× Lightning Claw",
+      "pts": -1
+     }
     ]
    },
    {
-    "text": "Storm Shield: All enemy attacks against this model reduce their AP and Strength by 2 each",
-    "cost": [
-     8,
-     false
+    "key": "o17",
+    "text": "This model may take up to 2 options from the Special Issue Equipment list",
+    "kind": "pick",
+    "for": [
+     "Cataphractii Captain",
+     "Indomitus Captain",
+     "Tartaros Captain"
+    ],
+    "n": 2,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Auspex",
+      "pts": 10
+     },
+     {
+      "label": "Digital Weapons",
+      "pts": 6
+     },
+     {
+      "label": "Iron Halo",
+      "pts": 10
+     },
+     {
+      "label": "Meltabomb",
+      "pts": 12
+     },
+     {
+      "label": "Specialist Ammunition",
+      "pts": 4
+     }
+    ]
+   },
+   {
+    "key": "o18",
+    "kind": "pick",
+    "text": "Artificer Armor: This model may upgrade to Artificer Armor and improve it’s ASv to 2+",
+    "choices": [
+     {
+      "label": "Artificer Armor",
+      "pts": 18
+     }
+    ],
+    "for": [
+     "Astartes Captain"
     ]
    }
   ],
@@ -4452,31 +10006,190 @@ const UNITS = [
    ]
   },
   "weaponLists": {
+   "Sicaran Turret": [
+    "Arcus Twin Launcher",
+    "Omega Twin Plasma Cannon",
+    "Punisher Rotary Cannon"
+   ],
    "Heavy Weapons": [
-    "Assault Cannon, Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Multi-Melta, Plasma Cannon, Volkite Caliver"
+    "Assault Cannon",
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Multi-Melta",
+    "Plasma Cannon",
+    "Volkite Caliver"
+   ],
+   "Light Vehicle Sponsons": [
+    "Assault Cannon",
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Hurricane Bolter",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Twin Flamer",
+    "TL Grav-gun",
+    "TL Meltagun",
+    "TL Plasma Gun",
+    "Volkite Caliver"
    ]
   },
   "wargear": [
    {
+    "key": "o0",
     "text": "This model may exchange it’s 1 Herakles Twin Autocannon with 1 option from the Sicaran Turret list",
-    "cost": null
-   },
-   {
-    "text": "This model may exchange it's 1 Heavy Bolter with: 1 option from the Heavy Weapons list",
-    "cost": null
-   },
-   {
-    "text": "This model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
-    "cost": [
-     2,
-     false
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Arcus Twin Launcher",
+      "pts": 5
+     },
+     {
+      "label": "Omega Twin Plasma Cannon",
+      "pts": 15
+     },
+     {
+      "label": "Punisher Rotary Cannon",
+      "pts": 3
+     }
     ]
    },
    {
+    "key": "o1",
+    "text": "This model may exchange it's 1 Heavy Bolter with: 1 option from the Heavy Weapons list",
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Assault Cannon",
+      "pts": 0
+     },
+     {
+      "label": "Autocannon",
+      "pts": 0
+     },
+     {
+      "label": "Grav-cannon",
+      "pts": 2
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 0
+     },
+     {
+      "label": "Lascannon",
+      "pts": 2
+     },
+     {
+      "label": "Multi-Melta",
+      "pts": 2
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 0
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": -3
+     }
+    ]
+   },
+   {
+    "key": "o2",
+    "text": "This model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 6
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 12
+     },
+     {
+      "label": "Hunter-Killer Missile",
+      "pts": 7
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 6
+     }
+    ]
+   },
+   {
+    "key": "o3",
     "text": "Any model may take 1 of the following: Extra Armor; 1 matched pair from the Light Vehicle Sponsons list",
-    "cost": [
-     15,
-     false
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Extra Armor",
+      "pts": 35
+     },
+     {
+      "label": "2× Assault Cannon",
+      "pts": 35
+     },
+     {
+      "label": "2× Autocannon",
+      "pts": 35
+     },
+     {
+      "label": "2× Grav-cannon",
+      "pts": 39
+     },
+     {
+      "label": "2× Heavy Bolter",
+      "pts": 35
+     },
+     {
+      "label": "2× Heavy Flamer",
+      "pts": 35
+     },
+     {
+      "label": "2× Hurricane Bolter",
+      "pts": 45
+     },
+     {
+      "label": "2× Lascannon",
+      "pts": 39
+     },
+     {
+      "label": "2× Multimelta",
+      "pts": 39
+     },
+     {
+      "label": "2× Plasma Cannon",
+      "pts": 35
+     },
+     {
+      "label": "2× Twin Flamer",
+      "pts": 39
+     },
+     {
+      "label": "2× TL Grav-gun",
+      "pts": 41
+     },
+     {
+      "label": "2× TL Meltagun",
+      "pts": 45
+     },
+     {
+      "label": "2× TL Plasma Gun",
+      "pts": 39
+     },
+     {
+      "label": "2× Volkite Caliver",
+      "pts": 29
+     }
     ]
    }
   ],
@@ -4543,7 +10256,8 @@ const UNITS = [
     "cmd": "7",
     "int": "7",
     "pts": 160,
-    "base": "50mm"
+    "base": "50mm",
+    "swapFor": "Contemptor Dreadnought"
    }
   ],
   "composition": [
@@ -4583,60 +10297,185 @@ const UNITS = [
     "1 Conversion Beamer; 1 Dreadnought Multimelta; 1 Dreadnought Plasma Cannon; 1 Flamestorm Cannon; 1 Grav-cannon w/ Grav-Amp; 1 Kheres Assault Cannon; 1 Snub-Nose Battle Cannon; 1 Twin-Linked Autocannon; 1 Twin-Linked Heavy Bolter; 1 Twin-Linked Lascannon; 1 Twin-Linked Missile Launcher; 1 Twin-Linked Volkite Culverin"
    ]
   },
-  "weaponLists": {},
+  "weaponLists": {
+   "Contemptor Weapons": [
+    "Conversion Beamer",
+    "Dreadnought Multimelta",
+    "Dreadnought Plasma Cannon",
+    "Flamestorm Cannon",
+    "Grav-cannon w/ Grav-Amp",
+    "Kheres Assault Cannon",
+    "Snub-Nose Battle Cannon",
+    "Twin-Linked Autocannon",
+    "Twin-Linked Heavy Bolter",
+    "Twin-Linked Lascannon",
+    "Twin-Linked Missile Launcher",
+    "Twin-Linked Volkite Culverin"
+   ]
+  },
   "wargear": [
    {
-    "text": "This unit may include up to 1 additional Contemptor Dreadnought",
-    "cost": null
-   },
-   {
-    "text": "If this unit contains only 1 Contemptor Dreadnought, it may be upgraded to: 1 Venerable Dreadnought",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Contemptor Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "choices": [
+     {
+      "label": "Conversion Beamer",
+      "pts": 20
+     },
+     {
+      "label": "Dreadnought Multimelta",
+      "pts": 3
+     },
+     {
+      "label": "Dreadnought Plasma Cannon",
+      "pts": 4
+     },
+     {
+      "label": "Flamestorm Cannon",
+      "pts": 5
+     },
+     {
+      "label": "Grav-cannon w/ Grav-Amp",
+      "pts": 6
+     },
+     {
+      "label": "Kheres Assault Cannon",
+      "pts": 10
+     },
+     {
+      "label": "Snub-Nose Battle Cannon",
+      "pts": 15
+     },
+     {
+      "label": "Twin-Linked Autocannon",
+      "pts": 5
+     },
+     {
+      "label": "Twin-Linked Heavy Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Twin-Linked Lascannon",
+      "pts": 8
+     },
+     {
+      "label": "Twin-Linked Missile Launcher",
+      "pts": 9
+     },
+     {
+      "label": "Twin-Linked Volkite Culverin",
+      "pts": 9
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "Any model may exchange any of their 1 Dreadnought Power Fist with: 1 Dreadnought Lightning Claw",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "n": 2,
+    "choices": [
+     {
+      "label": "Dreadnought Lightning Claw",
+      "pts": 1
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "n": 2,
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 6
+     },
+     {
+      "label": "Meltagun",
+      "pts": 6
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 4
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 2
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
-    "cost": [
-     10,
-     true
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 28
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 20
+     }
     ]
    },
    {
+    "key": "o4",
     "text": "A Venerable Dreadnought may choose to take: 1 Standard of the Ancients",
-    "cost": [
-     30,
-     false
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "choices": [
+     {
+      "label": "Standard of the Ancients",
+      "pts": 30
+     }
     ]
    },
    {
+    "key": "o5",
     "text": "Any model may choose to take: 1 Targeter",
-    "cost": [
-     20,
-     true
+    "kind": "pick",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "choices": [
+     {
+      "label": "Targeter",
+      "pts": 20
+     }
     ]
    },
    {
+    "key": "o6",
     "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod",
-    "cost": null
-   },
-   {
-    "text": "Standard of the Ancients: Any friendly unit within 1” of this model, including itself, has Advantage when rolling for their Priority",
-    "cost": null
-   },
-   {
-    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
-    "cost": null
+    "kind": "transport",
+    "for": [
+     "Venerable Dreadnought"
+    ],
+    "choices": [
+     {
+      "label": "Drop Pod"
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -4714,25 +10553,138 @@ const UNITS = [
     "Conversion Beamer, Magnamelta, Plasma Destructor"
    ]
   },
-  "weaponLists": {},
+  "weaponLists": {
+   "Annihilator Turrets": [
+    "Conversion Beamer",
+    "Magnamelta",
+    "Plasma Destructor"
+   ],
+   "Light Vehicle Sponsons": [
+    "Assault Cannon",
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Hurricane Bolter",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Twin Flamer",
+    "TL Grav-gun",
+    "TL Meltagun",
+    "TL Plasma Gun",
+    "Volkite Caliver"
+   ]
+  },
   "wargear": [
    {
-    "text": "This unit may include up to 1 additional Predator Annihilator",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may take up to 2 of the following in any combination (including duplicates): 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
-    "cost": null
+    "kind": "pick",
+    "n": 2,
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 4
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 10
+     },
+     {
+      "label": "Hunter-Killer Missile",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "Any model may exchange their 1 Predator Twin Lascannon with 1 option from the Annihilator Turrets list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Conversion Beamer",
+      "pts": 5
+     },
+     {
+      "label": "Magnamelta",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Destructor",
+      "pts": 1
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "Any model may take 1 of the following: Extra Armor; 1 matched pair from the Light Vehicle Sponsons list",
-    "cost": [
-     5,
-     true
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Extra Armor",
+      "pts": 25
+     },
+     {
+      "label": "2× Assault Cannon",
+      "pts": 25
+     },
+     {
+      "label": "2× Autocannon",
+      "pts": 25
+     },
+     {
+      "label": "2× Grav-cannon",
+      "pts": 29
+     },
+     {
+      "label": "2× Heavy Bolter",
+      "pts": 25
+     },
+     {
+      "label": "2× Heavy Flamer",
+      "pts": 25
+     },
+     {
+      "label": "2× Hurricane Bolter",
+      "pts": 35
+     },
+     {
+      "label": "2× Lascannon",
+      "pts": 29
+     },
+     {
+      "label": "2× Multimelta",
+      "pts": 29
+     },
+     {
+      "label": "2× Plasma Cannon",
+      "pts": 25
+     },
+     {
+      "label": "2× Twin Flamer",
+      "pts": 29
+     },
+     {
+      "label": "2× TL Grav-gun",
+      "pts": 31
+     },
+     {
+      "label": "2× TL Meltagun",
+      "pts": 35
+     },
+     {
+      "label": "2× TL Plasma Gun",
+      "pts": 29
+     },
+     {
+      "label": "2× Volkite Caliver",
+      "pts": 19
+     }
     ]
    }
   ],
@@ -4811,36 +10763,128 @@ const UNITS = [
     "Astartes, Imperium"
    ]
   },
-  "weaponLists": {},
+  "weaponLists": {
+   "Light Vehicle Sponsons": [
+    "Assault Cannon",
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Hurricane Bolter",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Twin Flamer",
+    "TL Grav-gun",
+    "TL Meltagun",
+    "TL Plasma Gun",
+    "Volkite Caliver"
+   ]
+  },
   "wargear": [
    {
-    "text": "This unit may include up to 1 additional Siege Vindicator",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange their 1 Demolisher Cannon with: 1 Thunderfire Cannon",
-    "cost": null
-   },
-   {
-    "text": "Any model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
-    "cost": null
-   },
-   {
-    "text": "Any model may take 1 of the following: Extra Armor; 1 Vindicator Shield; 1 matched pair from the Light Vehicle Sponsons list",
-    "cost": null
-   },
-   {
-    "text": "Extra Armor: This model gains Resilient",
-    "cost": [
-     25,
-     true
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Thunderfire Cannon",
+      "pts": 2
+     }
     ]
    },
    {
-    "text": "Vindicator Shield: This model may re-roll failed Armor save rolls against shooting attacks; has the Vindicator Shield combat weapon",
-    "cost": [
-     28,
-     true
+    "key": "o1",
+    "text": "Any model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 4
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 10
+     },
+     {
+      "label": "Hunter-Killer Missile",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 4
+     }
+    ]
+   },
+   {
+    "key": "o2",
+    "text": "Any model may take 1 of the following: Extra Armor; 1 Vindicator Shield; 1 matched pair from the Light Vehicle Sponsons list",
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Extra Armor",
+      "pts": 25
+     },
+     {
+      "label": "Vindicator Shield",
+      "pts": 28
+     },
+     {
+      "label": "2× Assault Cannon",
+      "pts": 20
+     },
+     {
+      "label": "2× Autocannon",
+      "pts": 20
+     },
+     {
+      "label": "2× Grav-cannon",
+      "pts": 24
+     },
+     {
+      "label": "2× Heavy Bolter",
+      "pts": 20
+     },
+     {
+      "label": "2× Heavy Flamer",
+      "pts": 20
+     },
+     {
+      "label": "2× Hurricane Bolter",
+      "pts": 30
+     },
+     {
+      "label": "2× Lascannon",
+      "pts": 24
+     },
+     {
+      "label": "2× Multimelta",
+      "pts": 24
+     },
+     {
+      "label": "2× Plasma Cannon",
+      "pts": 20
+     },
+     {
+      "label": "2× Twin Flamer",
+      "pts": 24
+     },
+     {
+      "label": "2× TL Grav-gun",
+      "pts": 26
+     },
+     {
+      "label": "2× TL Meltagun",
+      "pts": 30
+     },
+     {
+      "label": "2× TL Plasma Gun",
+      "pts": 24
+     },
+     {
+      "label": "2× Volkite Caliver",
+      "pts": 14
+     }
     ]
    }
   ],
@@ -4918,25 +10962,138 @@ const UNITS = [
     "Flamestorm Cannon, Twin Assault Cannon, Volkite Macro-Saker"
    ]
   },
-  "weaponLists": {},
+  "weaponLists": {
+   "Destructor Turrets": [
+    "Flamestorm Cannon",
+    "Twin Assault Cannon",
+    "Volkite Macro-Saker"
+   ],
+   "Light Vehicle Sponsons": [
+    "Assault Cannon",
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Hurricane Bolter",
+    "Lascannon",
+    "Multimelta",
+    "Plasma Cannon",
+    "Twin Flamer",
+    "TL Grav-gun",
+    "TL Meltagun",
+    "TL Plasma Gun",
+    "Volkite Caliver"
+   ]
+  },
   "wargear": [
    {
-    "text": "This unit may include up to 1 additional Predator Destructor",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may take up to 2 of the following in any combination (including duplicates): 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
-    "cost": null
+    "kind": "pick",
+    "n": 2,
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 4
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 10
+     },
+     {
+      "label": "Hunter-Killer Missile",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "Any model may exchange their 1 Predator Autocannon with 1 option from the Destructor Turrets list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Flamestorm Cannon",
+      "pts": -7
+     },
+     {
+      "label": "Twin Assault Cannon",
+      "pts": 2
+     },
+     {
+      "label": "Volkite Macro-Saker",
+      "pts": 3
+     }
+    ]
    },
    {
-    "text": "Any model may take 1 of the following: Extra Armor; 1 mayched pair from the Light Vehicle Sponsons list",
-    "cost": [
-     5,
-     true
+    "key": "o2",
+    "text": "Any model may take 1 of the following: Extra Armor; 1 matched pair from the Light Vehicle Sponsons list",
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Extra Armor",
+      "pts": 25
+     },
+     {
+      "label": "2× Assault Cannon",
+      "pts": 25
+     },
+     {
+      "label": "2× Autocannon",
+      "pts": 25
+     },
+     {
+      "label": "2× Grav-cannon",
+      "pts": 29
+     },
+     {
+      "label": "2× Heavy Bolter",
+      "pts": 25
+     },
+     {
+      "label": "2× Heavy Flamer",
+      "pts": 25
+     },
+     {
+      "label": "2× Hurricane Bolter",
+      "pts": 35
+     },
+     {
+      "label": "2× Lascannon",
+      "pts": 29
+     },
+     {
+      "label": "2× Multimelta",
+      "pts": 29
+     },
+     {
+      "label": "2× Plasma Cannon",
+      "pts": 25
+     },
+     {
+      "label": "2× Twin Flamer",
+      "pts": 29
+     },
+     {
+      "label": "2× TL Grav-gun",
+      "pts": 31
+     },
+     {
+      "label": "2× TL Meltagun",
+      "pts": 35
+     },
+     {
+      "label": "2× TL Plasma Gun",
+      "pts": 29
+     },
+     {
+      "label": "2× Volkite Caliver",
+      "pts": 19
+     }
     ]
    }
   ],
@@ -5018,25 +11175,175 @@ const UNITS = [
   },
   "weaponLists": {
    "Heavy Weapons": [
-    "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Missile Launcher",
+    "Multi-Melta",
+    "Plasma Cannon",
+    "Volkite Caliver"
+   ],
+   "Heavy Vehicle Sponsons": [
+    "TL Assault Cannon",
+    "TL Autocannon",
+    "TL Heavy Bolter",
+    "Twin Heavy Flamer",
+    "Grav-cannon w/ Grav-Amp",
+    "Hurricane Bolter",
+    "TL Lascannon",
+    "TL Multimelta",
+    "TL Plasma Cannon",
+    "Quad Flamer",
+    "Quad Grav-gun",
+    "Quad Meltagun",
+    "Quad Plasma Gun",
+    "Volkite Culverin"
    ]
   },
   "wargear": [
    {
+    "key": "o0",
     "text": "This model may choose to take any of the following: 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Multimelta; 1 Storm Bolter",
-    "cost": null
+    "kind": "pick",
+    "n": 4,
+    "distinct": true,
+    "choices": [
+     {
+      "label": "Havoc Launcher",
+      "pts": 10
+     },
+     {
+      "label": "Hunter-Killer Missile",
+      "pts": 5
+     },
+     {
+      "label": "Multimelta",
+      "pts": 12
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may exchange it’s 1 Twin-Linked Heavy Bolter with 1 Twin-Linked option from the Heavy Weapons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Twin-Linked Autocannon",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Grav-cannon",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Heavy Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Heavy Flamer",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Lascannon",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Missile Launcher",
+      "pts": 4
+     },
+     {
+      "label": "Twin-Linked Multi-Melta",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Plasma Cannon",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Volkite Caliver",
+      "pts": -5
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may exchange it’s 2 Twin-Linked Lascannon with 1 option from the Heavy Vehicle Sponsons list",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "2× TL Assault Cannon",
+      "pts": -6
+     },
+     {
+      "label": "2× TL Autocannon",
+      "pts": -6
+     },
+     {
+      "label": "2× TL Heavy Bolter",
+      "pts": -6
+     },
+     {
+      "label": "2× Twin Heavy Flamer",
+      "pts": 4
+     },
+     {
+      "label": "2× Grav-cannon w/ Grav-Amp",
+      "pts": -4
+     },
+     {
+      "label": "2× Hurricane Bolter",
+      "pts": -6
+     },
+     {
+      "label": "2× TL Lascannon",
+      "pts": 0
+     },
+     {
+      "label": "2× TL Multimelta",
+      "pts": 0
+     },
+     {
+      "label": "2× TL Plasma Cannon",
+      "pts": -6
+     },
+     {
+      "label": "2× Quad Flamer",
+      "pts": 0
+     },
+     {
+      "label": "2× Quad Grav-gun",
+      "pts": 16
+     },
+     {
+      "label": "2× Quad Meltagun",
+      "pts": 24
+     },
+     {
+      "label": "2× Quad Plasma Gun",
+      "pts": 12
+     },
+     {
+      "label": "2× Volkite Culverin",
+      "pts": -10
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "This model may choose to take Extra Armor",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Extra Armor",
+      "pts": 45
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -5119,16 +11426,38 @@ const UNITS = [
   "weaponLists": {},
   "wargear": [
    {
-    "text": "This unit may include up to 1 additional Whirlwind Artillery",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may take 1 of the following: 1 Combi-Bolter; 1 Havoc Launcher; 1 Hunter-Killer Missile; 1 Storm Bolter",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 4
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 10
+     },
+     {
+      "label": "Hunter-Killer Missile",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 4
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "Any model may take Extra Armor",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Extra Armor",
+      "pts": 25
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -5209,37 +11538,161 @@ const UNITS = [
     "1 Dreadnought Assault Cannon; 1 Dreadnought Multimelta; 1 Flamestorm Cannon; 1 Grav-cannon w/ Grav-Amp; 1 Hellfire Missile Launcher; 1 Hurricane Bolter; 1 Plasma Cannon; 1 Twin-Linked Autocannon; 1 Twin-Linked Heavy Bolter; 1 Twin-Linked Lascannon; 1 Twin-Linked Missile Launcher"
    ]
   },
-  "weaponLists": {},
+  "weaponLists": {
+   "Hellfire Weapons": [
+    "Dreadnought Assault Cannon",
+    "Dreadnought Multimelta",
+    "Flamestorm Cannon",
+    "Grav-cannon w/ Grav-Amp",
+    "Hellfire Missile Launcher",
+    "Hurricane Bolter",
+    "Plasma Cannon",
+    "Twin-Linked Autocannon",
+    "Twin-Linked Heavy Bolter",
+    "Twin-Linked Lascannon",
+    "Twin-Linked Missile Launcher"
+   ]
+  },
   "wargear": [
    {
-    "text": "This unit may include up to 1 additional Hellfire Dreadnought",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange any of their 1 Dreadnought Assault Cannon and/or 1 Hellfire Missile Launcher with 1 option each from the Hellfire Weapons list",
-    "cost": null
+    "kind": "pick",
+    "slot": "Dreadnought Assault Cannon",
+    "choices": [
+     {
+      "label": "Dreadnought Assault Cannon",
+      "pts": 0
+     },
+     {
+      "label": "Dreadnought Multimelta",
+      "pts": 1
+     },
+     {
+      "label": "Flamestorm Cannon",
+      "pts": 3
+     },
+     {
+      "label": "Grav-cannon w/ Grav-Amp",
+      "pts": 4
+     },
+     {
+      "label": "Hellfire Missile Launcher",
+      "pts": 3
+     },
+     {
+      "label": "Hurricane Bolter",
+      "pts": 3
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": -2
+     },
+     {
+      "label": "Twin-Linked Autocannon",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Heavy Bolter",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Lascannon",
+      "pts": 6
+     },
+     {
+      "label": "Twin-Linked Missile Launcher",
+      "pts": 7
+     }
+    ]
    },
    {
+    "key": "o1",
+    "text": "Any model may exchange any of their 1 Dreadnought Assault Cannon and/or 1 Hellfire Missile Launcher with 1 option each from the Hellfire Weapons list",
+    "kind": "pick",
+    "slot": "Hellfire Missile Launcher",
+    "choices": [
+     {
+      "label": "Dreadnought Assault Cannon",
+      "pts": -3
+     },
+     {
+      "label": "Dreadnought Multimelta",
+      "pts": -2
+     },
+     {
+      "label": "Flamestorm Cannon",
+      "pts": 0
+     },
+     {
+      "label": "Grav-cannon w/ Grav-Amp",
+      "pts": 1
+     },
+     {
+      "label": "Hellfire Missile Launcher",
+      "pts": 0
+     },
+     {
+      "label": "Hurricane Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": -5
+     },
+     {
+      "label": "Twin-Linked Autocannon",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Heavy Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Twin-Linked Lascannon",
+      "pts": 3
+     },
+     {
+      "label": "Twin-Linked Missile Launcher",
+      "pts": 4
+     }
+    ]
+   },
+   {
+    "key": "o2",
     "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
-    "cost": [
-     15,
-     true
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 33
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 25
+     }
     ]
    },
    {
+    "key": "o3",
     "text": "Any model may choose to take: 1 Targeter",
-    "cost": [
-     10,
-     true
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Targeter",
+      "pts": 10
+     }
     ]
    },
    {
+    "key": "o4",
     "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod",
-    "cost": null
-   },
-   {
-    "text": "Targeter: In the Shooting phase, this model may choose a single Heavy weapon it is equipped with; reduce the Hit penalty for moving and firing that weapon by 2",
-    "cost": null
+    "kind": "transport",
+    "choices": [
+     {
+      "label": "Drop Pod"
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -5316,34 +11769,102 @@ const UNITS = [
     "1 Dreadnought Chainfist and 1 Storm Bolter; 1 Flamestorm Cannon; 1 Hurricane Bolter; 1 Seismic Hammer and 1 Storm Bolter"
    ]
   },
-  "weaponLists": {},
+  "weaponLists": {
+   "Ironclad Weapons": [
+    "Dreadnought Chainfist & Storm Bolter",
+    "Flamestorm Cannon",
+    "Hurricane Bolter",
+    "Seismic Hammer & Storm Bolter"
+   ]
+  },
   "wargear": [
    {
-    "text": "This unit may include up to 1 additional Ironclad Dreadnought",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Any model may exchange 1 Dreadnought Power Fist and 1 Storm Bolter with: 1 option from the Ironclad Weapons list",
-    "cost": null
-   },
-   {
-    "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger",
-    "cost": null
-   },
-   {
-    "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
-    "cost": [
-     8,
-     true
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Dreadnought Chainfist + Storm Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Flamestorm Cannon",
+      "pts": 5
+     },
+     {
+      "label": "Hurricane Bolter",
+      "pts": 5
+     },
+     {
+      "label": "Seismic Hammer + Storm Bolter",
+      "pts": 9
+     }
     ]
    },
    {
-    "text": "Any model that did not take either 1 Cyclone Missile Launcher or 1 Havoc Launcher may instead choose to take: up to 2 Hunter-Killer Missiles",
-    "cost": null
+    "key": "o1",
+    "text": "Any model may exchange any of their 1 Storm Bolter each with 1 of the following: 1 Combi-Bolter; 1 Heavy Flamer; 1 Meltagun; 1 Plasma Blaster; 1 Volkite Charger",
+    "kind": "pick",
+    "n": 2,
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 6
+     },
+     {
+      "label": "Meltagun",
+      "pts": 6
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 4
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 2
+     }
+    ]
    },
    {
+    "key": "o2",
+    "text": "Any model may take 1 of the following: 1 Cyclone Missile Launcher; 1 Havoc Launcher",
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Cyclone Missile Launcher",
+      "pts": 26
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 18
+     }
+    ]
+   },
+   {
+    "key": "o3",
+    "text": "Any model that did not take either 1 Cyclone Missile Launcher or 1 Havoc Launcher may instead choose to take: up to 2 Hunter-Killer Missiles",
+    "kind": "pick",
+    "n": 2,
+    "choices": [
+     {
+      "label": "2× Hunter-Killer Missile",
+      "pts": 10
+     }
+    ]
+   },
+   {
+    "key": "o4",
     "text": "If this unit only includes 1 model, it may take the following as a Dedicated Transport: 1 Drop Pod",
-    "cost": null
+    "kind": "transport",
+    "choices": [
+     {
+      "label": "Drop Pod"
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -5440,43 +11961,199 @@ const UNITS = [
   },
   "weaponLists": {
    "Sergeant Weapons": [
-    "Boltgun, Bolter Carbine, Chainaxe, Chainmaul, Chainsword, Power Axe, Power Maul, Power Sword"
+    "Boltgun",
+    "Bolter Carbine",
+    "Chainaxe",
+    "Chainmaul",
+    "Chainsword",
+    "Power Axe",
+    "Power Maul",
+    "Power Sword"
    ],
    "Sergeants Pistols": [
-    "Grav-pistol, Hand Flamer, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
+    "Grav-pistol",
+    "Hand Flamer",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
    ],
    "Neophyte Weapons": [
-    "Flamer, Grenade Launcher, Heavy Bolter, Plasma Gun, Melta Gun, Missile Launcher, Scout Sniper Rifle, Volkite Charger"
+    "Flamer",
+    "Grenade Launcher",
+    "Heavy Bolter",
+    "Plasma Gun",
+    "Melta Gun",
+    "Missile Launcher",
+    "Scout Sniper Rifle",
+    "Volkite Charger"
    ]
   },
   "wargear": [
    {
-    "text": "This unit may include up to 5 additional Infantry Neophytes",
-    "cost": null
-   },
-   {
+    "key": "o0",
     "text": "Every Infantry Neophyte in the unit may exchange their 1 Astartes Shotgun with 1 of the following: 1 Boltgun; 1 Bolter Carbine; 1 Chainaxe; 1 Chainmaul; 1 Chainsword",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Infantry Neophyte"
+    ],
+    "choices": [
+     {
+      "label": "Boltgun",
+      "pts": 2
+     },
+     {
+      "label": "Bolter Carbine",
+      "pts": 2
+     },
+     {
+      "label": "Chainaxe",
+      "pts": 1
+     },
+     {
+      "label": "Chainmaul",
+      "pts": 1
+     },
+     {
+      "label": "Chainsword",
+      "pts": 1
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "Any model equipped with 1 Boltgun may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "The Sergeant may exchange it’s 1 Astartes Shotgun with 1 option from the Sergeant Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Boltgun",
+      "pts": 2
+     },
+     {
+      "label": "Bolter Carbine",
+      "pts": 2
+     },
+     {
+      "label": "Chainaxe",
+      "pts": 1
+     },
+     {
+      "label": "Chainmaul",
+      "pts": 1
+     },
+     {
+      "label": "Chainsword",
+      "pts": 1
+     },
+     {
+      "label": "Power Axe",
+      "pts": 6
+     },
+     {
+      "label": "Power Maul",
+      "pts": 6
+     },
+     {
+      "label": "Power Sword",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "The Sergeant may exchange it’s 1 Bolt Pistol with 1 option from the Sergeant Pistols list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o4",
     "text": "For every 5 models in the unit, 1 Infantry Neophyte may exchange their 1 Astartes Shotgun, 1 Boltgun, or 1 Bolt Carbine with 1 option from the Neophyte Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     5,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Flamer",
+      "pts": 5
+     },
+     {
+      "label": "Grenade Launcher",
+      "pts": 5
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 9
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 7
+     },
+     {
+      "label": "Melta Gun",
+      "pts": 9
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 12
+     },
+     {
+      "label": "Scout Sniper Rifle",
+      "pts": 4
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o5",
     "text": "This unit may take the following as a Dedicated Transport: 1 Land Speeder Storm",
-    "cost": null
+    "kind": "transport",
+    "choices": [
+     {
+      "label": "Land Speeder Storm"
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -5582,75 +12259,374 @@ const UNITS = [
   },
   "weaponLists": {
    "Heavy Weapons": [
-    "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Missile Launcher",
+    "Multi-Melta",
+    "Plasma Cannon",
+    "Volkite Caliver"
    ],
    "Special Weapons": [
-    "Disintegrator, Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Disintegrator",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Melee Weapons": [
-    "Elmininator Warhammer, Eviscerator Chainsword, Executioner Chainaxe"
+    "Elmininator Warhammer",
+    "Eviscerator Chainsword",
+    "Executioner Chainaxe"
    ],
    "Sergeant Weapons": [
-    "Chainaxe, Chainmaul, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer"
+    "Chainaxe",
+    "Chainmaul",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Storm Bolter",
+    "Thunder Hammer"
    ],
    "Sergeants Pistols": [
-    "Grav-pistol, Hand Flamer, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
+    "Grav-pistol",
+    "Hand Flamer",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
    ]
   },
   "wargear": [
    {
+    "key": "o0",
     "text": "Any model in the unit may exchange their 1 Boltgun with 1 of the following: 1 Chainaxe; 1 Chainmaul; 1 Chainsword",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -1
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -1
+     },
+     {
+      "label": "Chainsword",
+      "pts": -1
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "Any model in the unit may exchange their 1 Boltgun and 1 Bolt Pistol with: 1 Volkite Charger and 1 Volkite Serpenta",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Volkite Charger + Volkite Serpenta",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "Any model equipped with 1 Boltgun or 1 Storm Bolter may choose to exchange their 1 Combat Knife with: 1 Chainblades",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Chainblades",
+      "pts": 0
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "For every 5 models in the unit, up to 2 Tactical Astartes may be upgraded in any combination to one of the following:",
-    "cost": null
+    "kind": "note"
    },
    {
+    "key": "o4",
     "text": "This model exchanges it's 1 Boltgun with 1 option from the Heavy Weapons list",
-    "cost": null
-   },
-   {
-    "text": "This model exchanges it's 1 Boltgun with 1 option from the Special Weapons list",
-    "cost": null
-   },
-   {
-    "text": "This model exchanges it's 1 Boltgun and 1 Bolt Pistol with 1 option from the Melee Weapons list",
-    "cost": null
-   },
-   {
-    "text": "If this unit does not take any Heavy Weapons, then every model in the unit may choose to take: 1 Siege Shield",
-    "cost": null
-   },
-   {
-    "text": "The Sergeant may choose to exchange their 1 Boltgun with 1 option from the Sergeant Weapons list",
-    "cost": null
-   },
-   {
-    "text": "The Sergeant may choose to take 1 additional option from the Sergeant Weapons list",
-    "cost": null
-   },
-   {
-    "text": "The Sergeant may choose to exchange their 1 Bolt Pistol or 1 Volkite Serpenta with 1 option from the Sergeant Pistols list",
-    "cost": null
-   },
-   {
-    "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino",
-    "cost": null
-   },
-   {
-    "text": "Siege Shield: This model reduces it's Adv by 1, and may re-roll it's Armor Save",
-    "cost": [
+    "kind": "pick",
+    "ratio": [
      5,
-     true
+     2
+    ],
+    "group": "o3",
+    "choices": [
+     {
+      "label": "Autocannon",
+      "pts": 7
+     },
+     {
+      "label": "Grav-cannon",
+      "pts": 9
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 7
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 7
+     },
+     {
+      "label": "Lascannon",
+      "pts": 9
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 10
+     },
+     {
+      "label": "Multi-Melta",
+      "pts": 9
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 7
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 4
+     }
+    ]
+   },
+   {
+    "key": "o5",
+    "text": "This model exchanges it's 1 Boltgun with 1 option from the Special Weapons list",
+    "kind": "pick",
+    "ratio": [
+     5,
+     2
+    ],
+    "group": "o3",
+    "choices": [
+     {
+      "label": "Disintegrator",
+      "pts": 5
+     },
+     {
+      "label": "Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 6
+     },
+     {
+      "label": "Meltagun",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 1
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 3
+     }
+    ]
+   },
+   {
+    "key": "o6",
+    "text": "This model exchanges it's 1 Boltgun and 1 Bolt Pistol with 1 option from the Melee Weapons list",
+    "kind": "pick",
+    "ratio": [
+     5,
+     2
+    ],
+    "group": "o3",
+    "choices": [
+     {
+      "label": "Elmininator Warhammer",
+      "pts": 5
+     },
+     {
+      "label": "Eviscerator Chainsword",
+      "pts": 5
+     },
+     {
+      "label": "Executioner Chainaxe",
+      "pts": 5
+     }
+    ]
+   },
+   {
+    "key": "o7",
+    "text": "If this unit does not take any Heavy Weapons, then every model in the unit may choose to take: 1 Siege Shield",
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Siege Shield",
+      "pts": 5
+     }
+    ]
+   },
+   {
+    "key": "o8",
+    "text": "The Sergeant may choose to exchange their 1 Boltgun with 1 option from the Sergeant Weapons list",
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -1
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -1
+     },
+     {
+      "label": "Chainsword",
+      "pts": -1
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 2
+     },
+     {
+      "label": "Power Axe",
+      "pts": 4
+     },
+     {
+      "label": "Power Fist",
+      "pts": 4
+     },
+     {
+      "label": "Power Maul",
+      "pts": 4
+     },
+     {
+      "label": "Power Sword",
+      "pts": 4
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 1
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 7
+     }
+    ]
+   },
+   {
+    "key": "o9",
+    "text": "The Sergeant may choose to take 1 additional option from the Sergeant Weapons list",
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": 2
+     },
+     {
+      "label": "Chainmaul",
+      "pts": 2
+     },
+     {
+      "label": "Chainsword",
+      "pts": 2
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 5
+     },
+     {
+      "label": "Power Axe",
+      "pts": 7
+     },
+     {
+      "label": "Power Fist",
+      "pts": 7
+     },
+     {
+      "label": "Power Maul",
+      "pts": 7
+     },
+     {
+      "label": "Power Sword",
+      "pts": 7
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 4
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 10
+     }
+    ]
+   },
+   {
+    "key": "o10",
+    "text": "The Sergeant may choose to exchange their 1 Bolt Pistol or 1 Volkite Serpenta with 1 option from the Sergeant Pistols list",
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
+    ]
+   },
+   {
+    "key": "o11",
+    "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino",
+    "kind": "transport",
+    "choices": [
+     {
+      "label": "Drop Pod"
+     },
+     {
+      "label": "Razorback"
+     },
+     {
+      "label": "Rhino"
+     }
     ]
    }
   ],
@@ -5730,16 +12706,41 @@ const UNITS = [
   "weaponLists": {},
   "wargear": [
    {
+    "key": "o0",
     "text": "This model may exchange it's 1 Storm Bolter with 1 of the following: 1 Combi-Bolter, 1 Havoc Launcher",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Combi-Bolter",
+      "pts": 0
+     },
+     {
+      "label": "Havoc Launcher",
+      "pts": 6
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "This model may choose to take: 1 Hunter-Killer Missile",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Hunter-Killer Missile",
+      "pts": 5
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "This model may choose to take Extra Armor",
-    "cost": null
+    "kind": "pick",
+    "choices": [
+     {
+      "label": "Extra Armor",
+      "pts": 20
+     }
+    ]
    }
   ],
   "abilitiesClean": [
@@ -5836,34 +12837,226 @@ const UNITS = [
   },
   "weaponLists": {
    "Heavy Weapons": [
-    "Autocannon, Grav-cannon, Heavy Bolter, Heavy Flamer, Lascannon, Missile Launcher, Multi-Melta, Plasma Cannon, Volkite Caliver"
+    "Autocannon",
+    "Grav-cannon",
+    "Heavy Bolter",
+    "Heavy Flamer",
+    "Lascannon",
+    "Missile Launcher",
+    "Multi-Melta",
+    "Plasma Cannon",
+    "Volkite Caliver"
    ],
    "Special Weapons": [
-    "Disintegrator, Flamer, Grav-gun, Meltagun, Plasma Blaster, Plasma Gun, Storm Bolter, Vengeance Launcher, Volkite Charger"
+    "Disintegrator",
+    "Flamer",
+    "Grav-gun",
+    "Meltagun",
+    "Plasma Blaster",
+    "Plasma Gun",
+    "Storm Bolter",
+    "Vengeance Launcher",
+    "Volkite Charger"
    ],
    "Sergeant Weapons": [
-    "Chainaxe, Chainmaul, Chainsword, Lightning Claw, Power Axe, Power Fist, Power Maul, Power Sword, Storm Bolter, Thunder Hammer"
+    "Chainaxe",
+    "Chainmaul",
+    "Chainsword",
+    "Lightning Claw",
+    "Power Axe",
+    "Power Fist",
+    "Power Maul",
+    "Power Sword",
+    "Storm Bolter",
+    "Thunder Hammer"
    ],
    "Sergeants Pistols": [
-    "Grav-pistol, Hand Flamer, Inferno Pistol, Plasma Pistol, Volkite Serpenta"
+    "Grav-pistol",
+    "Hand Flamer",
+    "Inferno Pistol",
+    "Plasma Pistol",
+    "Volkite Serpenta"
    ]
   },
   "wargear": [
    {
+    "key": "o0",
     "text": "For every 5 models in the unit, up to 1 Mk VII Aquila Marine may exchange their 1 Boltgun with 1 option from either the Heavy Weapons or Special Weapons list",
-    "cost": null
+    "kind": "pick",
+    "ratio": [
+     5,
+     1
+    ],
+    "choices": [
+     {
+      "label": "Autocannon",
+      "pts": 7
+     },
+     {
+      "label": "Grav-cannon",
+      "pts": 9
+     },
+     {
+      "label": "Heavy Bolter",
+      "pts": 7
+     },
+     {
+      "label": "Heavy Flamer",
+      "pts": 7
+     },
+     {
+      "label": "Lascannon",
+      "pts": 9
+     },
+     {
+      "label": "Missile Launcher",
+      "pts": 10
+     },
+     {
+      "label": "Multi-Melta",
+      "pts": 9
+     },
+     {
+      "label": "Plasma Cannon",
+      "pts": 7
+     },
+     {
+      "label": "Volkite Caliver",
+      "pts": 4
+     },
+     {
+      "label": "Disintegrator",
+      "pts": 5
+     },
+     {
+      "label": "Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Grav-gun",
+      "pts": 6
+     },
+     {
+      "label": "Meltagun",
+      "pts": 7
+     },
+     {
+      "label": "Plasma Blaster",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Gun",
+      "pts": 5
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 1
+     },
+     {
+      "label": "Vengeance Launcher",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Charger",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o1",
     "text": "The Sergeant may choose to exchange their 1 Boltgun with 1 option from the Sergeant Weapons list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Chainaxe",
+      "pts": -1
+     },
+     {
+      "label": "Chainmaul",
+      "pts": -1
+     },
+     {
+      "label": "Chainsword",
+      "pts": -1
+     },
+     {
+      "label": "Lightning Claw",
+      "pts": 2
+     },
+     {
+      "label": "Power Axe",
+      "pts": 4
+     },
+     {
+      "label": "Power Fist",
+      "pts": 4
+     },
+     {
+      "label": "Power Maul",
+      "pts": 4
+     },
+     {
+      "label": "Power Sword",
+      "pts": 4
+     },
+     {
+      "label": "Storm Bolter",
+      "pts": 1
+     },
+     {
+      "label": "Thunder Hammer",
+      "pts": 7
+     }
+    ]
    },
    {
+    "key": "o2",
     "text": "The Sergeant may choose to exchange their 1 Bolt Pistol with 1 option from the Sergeant Pistols list",
-    "cost": null
+    "kind": "pick",
+    "for": [
+     "Sergeant"
+    ],
+    "choices": [
+     {
+      "label": "Grav-pistol",
+      "pts": 6
+     },
+     {
+      "label": "Hand Flamer",
+      "pts": 3
+     },
+     {
+      "label": "Inferno Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Plasma Pistol",
+      "pts": 5
+     },
+     {
+      "label": "Volkite Serpenta",
+      "pts": 3
+     }
+    ]
    },
    {
+    "key": "o3",
     "text": "This unit may take 1 Dedicated Transport from the following: 1 Drop Pod; 1 Razorback; 1 Rhino",
-    "cost": null
+    "kind": "transport",
+    "choices": [
+     {
+      "label": "Drop Pod"
+     },
+     {
+      "label": "Razorback"
+     },
+     {
+      "label": "Rhino"
+     }
+    ]
    }
   ],
   "abilitiesClean": [

@@ -60,14 +60,50 @@ function buildCodex() {
 const CAT_ORDER = ['HQ', 'CMD', 'BTL', 'SPC', 'ADV'];
 const CAT_LABELS = { HQ: 'HEADQUARTERS', CMD: 'COMMAND', BTL: 'BATTLELINE', SPC: 'SPECIAL', ADV: 'ADVANCED' };
 
-let roster = []; // {unit, counts:[], wg:{idx:count}, open:bool}
+let roster = []; // {unit, counts:[], picks:{optionKey:[choiceIndex]}, open:bool}
 
 function unitDefaultCounts(u) { return u.models.map(m => m.min); }
 function unitDefaultPoints(u) { return unitDefaultCounts(u).reduce((s, c, i) => s + c * u.models[i].pts, 0); }
 function entryModelCount(e) { return e.counts.reduce((s, c) => s + c, 0); }
+function profileCount(e, opt) {
+  return e.unit.models.reduce((s, m, i) => s + (!opt.for || opt.for.includes(m.name) ? e.counts[i] : 0), 0);
+}
+function picksOf(e, key) { return e.picks[key] || []; }
+// Is the option on the table at all for this loadout?
+function optAvailable(e, opt) {
+  if (opt.requires && !picksOf(e, opt.requires).length) return false;
+  if (opt.unless && picksOf(e, opt.unless).length) return false;
+  return profileCount(e, opt) > 0;
+}
+// How many times the unit may take it right now.
+function optMax(e, opt) {
+  if (opt.kind !== 'pick' || !optAvailable(e, opt)) return 0;
+  if (opt.each) return 1;
+  let max = profileCount(e, opt) * (opt.n || 1);
+  if (opt.ratio) {
+    let allowed = Math.floor(entryModelCount(e) / opt.ratio[0]) * opt.ratio[1];
+    if (opt.group) {
+      e.unit.wargear.forEach(o => { if (o.group === opt.group && o.key !== opt.key) allowed -= picksOf(e, o.key).length; });
+    }
+    max = Math.min(max, Math.max(0, allowed));
+  }
+  if (opt.cap !== undefined) max = Math.min(max, opt.cap);
+  return max;
+}
+// Drop picks the unit can no longer take (after model counts or armour change).
+function prunePicks(e) {
+  e.unit.wargear.forEach(o => {
+    if (!e.picks[o.key]) return;
+    const picks = e.picks[o.key].filter(i => o.choices && o.choices[i]).slice(0, optMax(e, o));
+    if (picks.length) e.picks[o.key] = picks; else delete e.picks[o.key];
+  });
+}
 function entryPoints(e) {
   let pts = e.counts.reduce((s, c, i) => s + c * e.unit.models[i].pts, 0);
-  (e.unit.wargear || []).forEach((w, j) => { if (w.cost && e.wg[j]) pts += e.wg[j] * w.cost[0]; });
+  e.unit.wargear.forEach(o => {
+    const times = o.each ? profileCount(e, o) : 1;
+    picksOf(e, o.key).forEach(i => { pts += ((o.choices[i] && o.choices[i].pts) || 0) * times; });
+  });
   return pts;
 }
 function armyPoints() { return roster.reduce((s, e) => s + entryPoints(e), 0); }
@@ -108,40 +144,112 @@ function addUnit(u) {
   if (roster.filter(e => e.unit === u).length >= cap) {
     flashValidation(`Duplicate cap: ${u.name} max ${cap}×`, true); return;
   }
-  roster.push({ unit: u, counts: unitDefaultCounts(u), wg: {}, wgItem: {}, open: true });
+  roster.push({ unit: u, counts: unitDefaultCounts(u), picks: {}, open: true });
   renderRoster();
   // scroll the new card into view
   const cards = $$('#roster-list .roster-card');
   if (cards.length) cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
-// Extract the concrete gear an option lets you choose: an inline "following: X; Y; Z"
-// list, or the weapon list the option references ("from the Heavy Weapons list").
-function wargearItems(u, w) {
-  const text = w.text || '';
-  const fol = text.match(/following:\s*(.+)$/i);
-  if (fol) {
-    const items = fol[1].split(/[;,]/).map(s => s.trim().replace(/^\d+\s+/, '').trim()).filter(Boolean);
-    if (items.length) return items;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+function priceLabel(pts, opt) {
+  if (pts === null || pts === undefined) return 'no price listed';
+  if (!pts) return 'free';
+  return (pts > 0 ? '+' : '\u2212') + Math.abs(pts) + ' pts' + (opt && opt.each ? '/model' : '');
+}
+
+// Indices of the armour variants that replace model r.
+function variantsOf(u, r) {
+  return u.models.map((m, i) => (m.swapFor === u.models[r].name ? i : -1)).filter(i => i >= 0);
+}
+
+function modelRows(e) {
+  const u = e.unit;
+  const stepper = (r, count, canDown, canUp) => `<span class="stepper">
+      <button class="px-btn" data-act="m-down" data-row="${r}" ${canDown ? '' : 'disabled'}>\u2212</button>
+      <span class="count">${count}</span>
+      <button class="px-btn" data-act="m-up" data-row="${r}" ${canUp ? '' : 'disabled'}>+</button>
+    </span>`;
+  return u.models.map((m, r) => {
+    const variants = variantsOf(u, r);
+    // a single character in a choice of armour: one dropdown
+    if (variants.length && m.max === 1) {
+      const chosen = [r, ...variants].find(i => e.counts[i] > 0);
+      return `<div class="model-row"><select class="wg-item armour" data-act="armour" data-row="${r}">
+        ${[r, ...variants].map(i => `<option value="${i}" ${i === chosen ? 'selected' : ''}>${u.models[i].name} \u2014 ${u.models[i].pts} pts</option>`).join('')}
+      </select></div>`;
+    }
+    if (m.swapFor) {
+      const base = u.models.findIndex(x => x.name === m.swapFor);
+      if (u.models[base].max === 1) return '';
+      return `<div class="model-row"><span class="m-name">${m.name}</span><span class="m-info">replaces 1 ${m.swapFor} \u00b7 ${m.pts} pts</span>
+        ${stepper(r, e.counts[r], e.counts[r] > 0, e.counts[base] > 0 && e.counts[r] < m.max)}</div>`;
+    }
+    const total = e.counts[r] + variants.reduce((s, i) => s + e.counts[i], 0);
+    const fixed = m.min === m.max && !variants.length;
+    const ctrl = fixed ? `<span class="count">\u00d7${e.counts[r]}</span>`
+      : stepper(r, e.counts[r], variants.length ? total > m.min && e.counts[r] > 0 : e.counts[r] > m.min, total < m.max);
+    const range = fixed ? '' : `<span class="m-info">${m.min === 0 ? 'optional \u00b7 ' : ''}${m.pts} pts/ea \u00b7 max ${m.max}</span>`;
+    return `<div class="model-row"><span class="m-name">${m.name}</span>${range}${ctrl}</div>`;
+  }).join('');
+}
+
+function changeModel(e, r, delta) {
+  const m = e.unit.models[r];
+  if (m.swapFor) { // upgrading converts a base model, downgrading gives it back
+    e.counts[e.unit.models.findIndex(x => x.name === m.swapFor)] -= delta;
   }
-  const wl = u.weaponLists || {};
-  const m = text.match(/from\s+(.+?)\s+list/i);
-  if (m) {
-    const names = m[1].split(/\s+or\s+/i).map(s => s.replace(/^(?:either\s+)?the\s+/i, '').trim());
-    const keys = Object.keys(wl);
-    // datasheets are inconsistent about plurals ("Sergeant Pistols" vs key "Sergeants Pistols")
-    const norm = s => s.toLowerCase().split(/\s+/).map(w => w.replace(/s+$/, '')).join(' ');
-    const items = [];
-    names.forEach(nm => {
-      let key = keys.find(k => k.toLowerCase() === nm.toLowerCase());
-      if (!key) key = keys.find(k => norm(k) === norm(nm));
-      if (key) (wl[key] || []).forEach(s => s.split(',').forEach(x => {
-        const t = x.trim(); if (t && !items.includes(t)) items.push(t);
-      }));
-    });
-    if (items.length) return items;
+  e.counts[r] += delta;
+}
+
+function optionRow(e, opt) {
+  const text = `<span class="wg-text">${opt.text}</span>${opt.x2 ? '<span class="wg-x2" title="The gear taken through this option costs double">x2</span>' : ''}`;
+  if (opt.kind === 'note') {
+    const missing = opt.missing ? ` <em>(the datasheet has no ${opt.missing} list)</em>` : '';
+    return profileCount(e, opt) ? `<div class="wg-row note"><span class="wg-text">${opt.text}${missing}</span></div>` : '';
   }
-  return [];
+  if (opt.kind === 'transport') {
+    const buttons = opt.choices.map(c => {
+      const t = UNITS.find(x => x.name === c.label || x.name === c.label + ' APC');
+      return t ? `<button class="px-btn small" data-act="transport" data-name="${esc(t.name)}">+ ${t.name} \u00b7 ${unitDefaultPoints(t)} pts</button>` : '';
+    }).join('');
+    return `<div class="wg-row free"><div class="wg-free-body">${text}<div class="wg-picks">${buttons}</div></div></div>`;
+  }
+  if (!optAvailable(e, opt)) return '';
+  const picks = picksOf(e, opt.key);
+  const max = optMax(e, opt);
+  const slot = opt.slot ? ` <em>(replacing ${opt.slot})</em>` : '';
+  const single = opt.choices.length === 1;
+  const price = opt.choices.every(c => c.pts === opt.choices[0].pts) ? `<span class="wg-cost">${priceLabel(opt.choices[0].pts, opt)}</span>` : '';
+  const select = (value, k, none) => `<select class="wg-item" data-act="wg-item" data-key="${opt.key}" data-k="${k}">
+      ${none ? '<option value="">\u2014 none \u2014</option>' : ''}
+      ${opt.choices.map((c, i) => {
+        const used = opt.distinct && i !== value && picks.filter(p => p === i).length >= profileCount(e, opt);
+        return `<option value="${i}" ${i === value ? 'selected' : ''} ${used ? 'disabled' : ''}>${esc(c.label)} \u00b7 ${priceLabel(c.pts, opt)}</option>`;
+      }).join('')}
+    </select>`;
+  let control = '', extra = '';
+  if (max <= 1 && single) {
+    const on = picks.length > 0;
+    control = `<button class="wg-toggle ${on ? 'on' : ''}" data-act="wg-toggle" data-key="${opt.key}" ${max ? '' : 'disabled'} title="${on ? 'Equipped \u2014 click to remove' : 'Click to equip this option'}">${on ? '\u2713' : ''}</button>`;
+  } else if (max === 1) {
+    extra = select(picks.length ? picks[0] : -1, 0, true);
+  } else {
+    control = `<span class="stepper">
+      <button class="px-btn" data-act="wg-down" data-key="${opt.key}" ${picks.length ? '' : 'disabled'}>\u2212</button>
+      <span class="count">${picks.length}/${max}</span>
+      <button class="px-btn" data-act="wg-up" data-key="${opt.key}" ${picks.length < max ? '' : 'disabled'}>+</button>
+    </span>`;
+    if (!single) extra = picks.map((p, k) => select(p, k, false)).join('');
+  }
+  const full = !max && !picks.length ? ' <em>(limit reached)</em>' : '';
+  return `<div class="wg-row free ${picks.length ? 'on' : ''}">
+    ${control}
+    <div class="wg-free-body">
+      <div class="wg-text-line">${text}${slot}${full}${price}</div>
+      ${extra ? `<div class="wg-picks">${extra}</div>` : ''}
+    </div>
+  </div>`;
 }
 
 function renderRoster() {
@@ -152,6 +260,7 @@ function renderRoster() {
 
   roster.forEach((e, idx) => {
     const u = e.unit;
+    prunePicks(e);
     const card = document.createElement('div');
     card.className = 'roster-card';
 
@@ -177,76 +286,38 @@ function renderRoster() {
     const body = document.createElement('div');
     body.className = 'roster-body';
 
-    // models
-    const modelsHtml = u.models.map((m, r) => {
-      const fixed = m.min === m.max;
-      const ctrl = fixed
-        ? `<span class="count">×${e.counts[r]}</span>`
-        : `<span class="stepper">
-             <button class="px-btn" data-act="m-down" data-row="${r}" ${e.counts[r] > m.min ? '' : 'disabled'}>−</button>
-             <span class="count">${e.counts[r]}</span>
-             <button class="px-btn" data-act="m-up" data-row="${r}" ${e.counts[r] < m.max ? '' : 'disabled'}>+</button>
-           </span>`;
-      const range = fixed ? '' : `<span class="m-info">${m.min === 0 ? 'optional · ' : ''}${m.pts} pts/ea · max ${m.max}</span>`;
-      return `<div class="model-row"><span class="m-name">${m.name}</span>${range}${ctrl}</div>`;
-    }).join('');
-    body.innerHTML += `<div class="section-label">Models</div>${modelsHtml}`;
-
-    // wargear
-    const paid = [], free = [];
-    (u.wargear || []).forEach((w, j) => { (w.cost ? paid : free).push({ w, j }); });
-    const totalModels = entryModelCount(e);
-
-    if (paid.length) {
-      const paidHtml = paid.map(({ w, j }) => {
-        const count = e.wg[j] || 0;
-        const cost = w.cost[0], perModel = w.cost[1];
-        return `<div class="wg-row paid">
-          <span class="wg-text">${w.text}</span>
-          <span class="wg-cost">${cost} pts${perModel ? '/ea' : ''}</span>
-          <span class="stepper">
-            <button class="px-btn" data-act="wg-down" data-wj="${j}" ${count > 0 ? '' : 'disabled'}>−</button>
-            <span class="count">${count}</span>
-            <button class="px-btn" data-act="wg-up" data-wj="${j}" ${count < totalModels ? '' : 'disabled'}>+</button>
-          </span>
-        </div>`;
-      }).join('');
-      body.innerHTML += `<div class="section-label">Upgrades</div>${paidHtml}`;
-    }
-    if (free.length) {
-      const freeHtml = free.map(({ w, j }) => {
-        const on = !!e.wg[j];
-        const items = wargearItems(u, w);
-        const sel = (e.wgItem && e.wgItem[j]) || '';
-        const itemHtml = items.length ? `
-          <select class="wg-item" data-act="wg-item" data-wj="${j}">
-            <option value="">— choose —</option>
-            ${items.map(it => `<option value="${it}" ${it === sel ? 'selected' : ''}>${it}</option>`).join('')}
-          </select>` : '';
-        return `<div class="wg-row free ${on ? 'on' : ''}">
-          <button class="wg-toggle ${on ? 'on' : ''}" data-act="wg-free" data-wj="${j}" title="${on ? 'Equipped — click to remove' : 'Click to equip this option'}">${on ? '✓' : ''}</button>
-          <div class="wg-free-body">
-            <div class="wg-text-line"><span class="wg-text">${w.text}</span>${w.costNote === 'x2' ? '<span class="wg-x2" title="The gear taken through this option costs double">x2</span>' : ''}</div>
-            ${itemHtml}
-          </div>
-        </div>`;
-      }).join('');
-      body.innerHTML += `<div class="section-label">Options</div>${freeHtml}`;
-    }
+    body.innerHTML = `<div class="section-label">Models</div>${modelRows(e)}`;
+    const rows = u.wargear.map(o => optionRow(e, o)).join('');
+    if (rows) body.innerHTML += `<div class="section-label">Wargear</div>${rows}`;
 
     // wire controls
     $$('button[data-act]', body).forEach(btn => btn.addEventListener('click', () => {
-      const act = btn.dataset.act;
-      if (act === 'm-down') { e.counts[+btn.dataset.row]--; }
-      else if (act === 'm-up') { e.counts[+btn.dataset.row]++; }
-      else if (act === 'wg-down') { e.wg[+btn.dataset.wj] = Math.max(0, (e.wg[+btn.dataset.wj] || 0) - 1); }
-      else if (act === 'wg-up') { e.wg[+btn.dataset.wj] = (e.wg[+btn.dataset.wj] || 0) + 1; }
-      else if (act === 'wg-free') { e.wg[+btn.dataset.wj] = e.wg[+btn.dataset.wj] ? 0 : 1; }
+      const { act, key } = btn.dataset;
+      if (act === 'transport') { addUnit(UNITS.find(x => x.name === btn.dataset.name)); return; }
+      if (act === 'm-down') changeModel(e, +btn.dataset.row, -1);
+      else if (act === 'm-up') changeModel(e, +btn.dataset.row, 1);
+      else if (act === 'wg-toggle') e.picks[key] = picksOf(e, key).length ? [] : [0];
+      else if (act === 'wg-down') e.picks[key] = picksOf(e, key).slice(0, -1);
+      else if (act === 'wg-up') {
+        const opt = u.wargear.find(o => o.key === key);
+        const picks = picksOf(e, key);
+        const next = opt.distinct
+          ? opt.choices.findIndex((c, i) => picks.filter(p => p === i).length < profileCount(e, opt))
+          : (picks.length ? picks[picks.length - 1] : 0);
+        e.picks[key] = [...picks, Math.max(0, next)];
+      }
       renderRoster();
     }));
-    $$('select[data-act="wg-item"]', body).forEach(selEl => selEl.addEventListener('change', () => {
-      e.wgItem[+selEl.dataset.wj] = selEl.value;
-      if (selEl.value) e.wg[+selEl.dataset.wj] = 1; // choosing gear equips the option
+    $$('select[data-act]', body).forEach(sel => sel.addEventListener('change', () => {
+      if (sel.dataset.act === 'armour') {
+        const r = +sel.dataset.row;
+        [r, ...variantsOf(u, r)].forEach(i => { e.counts[i] = i === +sel.value ? 1 : 0; });
+      } else {
+        const picks = [...picksOf(e, sel.dataset.key)];
+        if (sel.value === '') picks.splice(+sel.dataset.k, 1);
+        else picks[+sel.dataset.k] = +sel.value;
+        e.picks[sel.dataset.key] = picks;
+      }
       renderRoster();
     }));
 
@@ -259,6 +330,7 @@ function renderRoster() {
     el.textContent = n ? '×' + n : '';
   });
   renderTotals();
+  saveState();
 }
 
 let validationTimer = null;
@@ -323,11 +395,13 @@ function showUnit(u) {
   if (u.composition.length) html += '<h4>Composition</h4><ul>' + u.composition.map(c => `<li>${c}</li>`).join('') + '</ul>';
   if (u.equipment.length) html += '<h4>Equipment</h4><ul>' + u.equipment.map(c => `<li>${c}</li>`).join('') + '</ul>';
 
-  const paid = (u.wargear || []).filter(w => w.cost);
-  const free = (u.wargear || []).filter(w => !w.cost);
-  if (paid.length) html += '<h4>Upgrades</h4><ul>' + paid.map(w =>
-    `<li>${w.text} <em>(${w.cost[0]} pts${w.cost[1] ? '/ea' : ''})</em></li>`).join('') + '</ul>';
-  if (free.length) html += '<h4>Options</h4><ul>' + free.map(w => `<li>${w.text}${w.costNote === 'x2' ? ' <em>(gear taken through this option costs double)</em>' : ''}</li>`).join('') + '</ul>';
+  if (u.wargear.length) {
+    html += '<h4>Wargear options</h4><ul>' + u.wargear.map(o => {
+      const prices = o.kind === 'pick'
+        ? o.choices.map(c => `${o.choices.length > 1 ? c.label + ' ' : ''}${priceLabel(c.pts, o)}`).join(', ') : '';
+      return `<li>${o.text}${prices ? ` <em>(${prices})</em>` : ''}</li>`;
+    }).join('') + '</ul>';
+  }
 
   const abilities = (u.abilitiesClean && u.abilitiesClean.length) ? u.abilitiesClean : u.abilities;
   if (abilities && abilities.length) html += '<h4>Abilities</h4><ul>' + abilities.map(c => `<li>${c}</li>`).join('') + '</ul>';
@@ -437,31 +511,16 @@ function trackerGroup(label, value, i, field) {
   </span>`;
 }
 
-// Concise label for a wargear option (best-effort: "Name: …" -> Name, "… take: 1 X" -> X).
-function wargearShort(w) {
-  const t = (w.text || '').trim();
-  let m = t.match(/^([^:]{3,40}):\s/);
-  if (m) return m[1].trim();
-  m = t.match(/:\s*(.+)$/);
-  if (m) {
-    const items = m[1].split(/[;,]/).map(s => s.trim().replace(/^\d+\s+/, '').trim()).filter(Boolean);
-    if (items.length === 1) return items[0];
-    if (items.length <= 2 && items.every(x => x.length <= 30)) return items.join(' / ');
-  }
-  m = t.match(/upgrade to\s+(.+?)(?:\s+and\b|\s+to\b|[,.:]|\s*$)/);
-  if (m && m[1].trim().length <= 40) return m[1].trim();
-  return t.length > 45 ? t.slice(0, 45).trim() + '…' : t;
-}
-
-// The wargear a roster entry has equipped: paid upgrades (with counts) and free options
-// (with the chosen gear when the option offered a pick).
+// What a roster entry has taken, for the tracker: armour variant, then each chosen item.
 function equippedWargear(e) {
   const out = [];
-  (e.unit.wargear || []).forEach((w, j) => {
-    const count = e.wg[j] || 0;
-    if (!count) return;
-    if (w.cost) out.push({ label: wargearShort(w), count, full: w.text });
-    else out.push({ label: (e.wgItem && e.wgItem[j]) || wargearShort(w), count: 1, full: w.text });
+  e.unit.models.forEach((m, i) => {
+    if (m.swapFor && e.counts[i]) out.push({ label: m.name, count: e.counts[i], full: 'Replaces ' + m.swapFor });
+  });
+  e.unit.wargear.forEach(o => {
+    const counts = new Map();
+    picksOf(e, o.key).forEach(i => counts.set(i, (counts.get(i) || 0) + 1));
+    counts.forEach((count, i) => out.push({ label: o.choices[i].label, count, full: o.text }));
   });
   return out;
 }
@@ -502,6 +561,7 @@ function renderBattle() {
     undoBtn.disabled = true;
     undoBtn.textContent = 'UNDO';
   }
+  saveState();
 }
 
 function changeUnit(i, field, delta) {
@@ -531,7 +591,8 @@ function battleUnitDefaults(name) {
 function startFromArmy() {
   if (!roster.length) { flashValidation('Your War Host is empty — add units in the Army Forge first.', true); return; }
   battle.units = roster.map(e => {
-    const w = e.unit.models[0] && e.unit.models[0].w ? parseNum(e.unit.models[0].w) : 1;
+    const first = e.unit.models.find((m, i) => e.counts[i] > 0) || e.unit.models[0];
+    const w = first && first.w ? parseNum(first.w) : 1;
     return { name: e.unit.name, models: entryModelCount(e), wounds: w || 1, broken: 0, suppressed: 0, rattled: 0, wargear: equippedWargear(e) };
   });
   battle.undo = [];
@@ -547,7 +608,7 @@ function buildTracker() {
   renderBattle();
 }
 
-function updateTurn() { $('#turn-display').textContent = 'TURN ' + currentTurn; }
+function updateTurn() { $('#turn-display').textContent = 'TURN ' + currentTurn; saveState(); }
 
 function selectPhase(i) {
   currentPhase = i;
@@ -629,6 +690,7 @@ function updateResolver() {
   effS = Math.min(20, Math.max(1, effS));
   const tT = Math.min(20, Math.max(1, parseNum(tm.t)));
   const woundTarget = WOUND_CHART[effS - 1][tT - 1];
+  const noWound = cannotWound(effS, tT);
 
   const sv = parseNum(tm.sv) || parseNum(tm.av) || 0;
   const ap = parseSigned(w.ap);
@@ -642,12 +704,18 @@ function updateResolver() {
       <span class="step-roll" data-base="${effHit}">${effHit}+</span>
       <button class="px-btn small" data-roll="hit">ROLL</button>
     </div>
+    ${noWound ? `
+    <div class="resolver-step">
+      <span class="step-name">WOUND</span>
+      <span class="step-target">S${effS} vs T${tT}</span>
+      <span class="step-roll miss">cannot wound</span>
+    </div>` : `
     <div class="resolver-step">
       <span class="step-name">WOUND</span>
       <span class="step-target">S${effS} vs T${tT} → need</span>
       <span class="step-roll" data-base="${woundTarget}">${woundTarget}+</span>
       <button class="px-btn small" data-roll="wound">ROLL</button>
-    </div>
+    </div>`}
     ${saveTarget ? `
     <div class="resolver-step">
       <span class="step-name">SAVE</span>
@@ -667,7 +735,7 @@ function updateResolver() {
 
   $('#res-result').innerHTML =
     `<strong>${att.name}</strong> attacks <strong>${tgt.name}</strong> with <strong>${w.name}</strong>: ` +
-    `hit on ${effHit}+, wound on ${woundTarget}+${saveTarget ? `, target saves on ${saveTarget}+` : ''}.`;
+    `hit on ${effHit}+, ${noWound ? 'cannot wound' : `wound on ${woundTarget}+`}${saveTarget ? `, target saves on ${saveTarget}+` : ''}.`;
 }
 
 function rollDice(kind) {
@@ -683,20 +751,30 @@ function rollDice(kind) {
   }
 }
 
+// Per the rules an attack cannot wound when the defender's Toughness exceeds the
+// attacker's Strength by 7 or more — those cells are marked, not rolled.
+function cannotWound(s, t) { return (t - s) >= 7; }
+
 function buildWoundTable() {
   const table = $('#wound-table');
   let html = '<tr><th>S\\T</th>' + Array.from({ length: 20 }, (_, i) => `<th>${i + 1}</th>`).join('') + '</tr>';
   for (let s = 1; s <= 20; s++) {
-    html += `<tr><th>${s}</th>` + Array.from({ length: 20 }, (_, t) =>
-      `<td data-s="${s}" data-t="${t + 1}">${WOUND_CHART[s - 1][t]}</td>`).join('') + '</tr>';
+    html += `<tr><th>${s}</th>` + Array.from({ length: 20 }, (_, t) => {
+      const tt = t + 1, nw = cannotWound(s, tt);
+      return `<td data-s="${s}" data-t="${tt}"${nw ? ' class="nw" title="cannot wound"' : ''}>${nw ? '&mdash;' : WOUND_CHART[s - 1][t]}</td>`;
+    }).join('') + '</tr>';
   }
   table.innerHTML = html;
 }
 
 function updateWound() {
   const s = parseInt($('#wound-s').value), t = parseInt($('#wound-t').value);
-  const target = WOUND_CHART[s - 1][t - 1];
-  $('#wound-result').textContent = `S${s} vs T${t} → wound on ${target}+`;
+  if (cannotWound(s, t)) {
+    $('#wound-result').textContent = `S${s} vs T${t} → cannot wound`;
+  } else {
+    const target = WOUND_CHART[s - 1][t - 1];
+    $('#wound-result').textContent = `S${s} vs T${t} → wound on ${target}+`;
+  }
   $$('#wound-table td').forEach(td => {
     const ds = parseInt(td.dataset.s), dt = parseInt(td.dataset.t);
     td.classList.toggle('hl', ds === s && dt === t);
@@ -704,10 +782,40 @@ function updateWound() {
   });
 }
 
+// ---------- persistence ----------
+function saveState() {
+  try {
+    localStorage.setItem('tinyhammer-v2', JSON.stringify({
+      roster: roster.map(e => ({ name: e.unit.name, counts: e.counts, picks: e.picks, open: e.open })),
+      battle: { units: battle.units, turn: currentTurn },
+      budget: $('#budget') ? $('#budget').value : null,
+    }));
+  } catch (err) { /* storage unavailable */ }
+}
+function loadState() {
+  let data = null;
+  try { data = JSON.parse(localStorage.getItem('tinyhammer-v2')); } catch (err) { data = null; }
+  if (!data) return;
+  if (Array.isArray(data.roster)) {
+    roster = data.roster.map(s => {
+      const u = UNITS.find(x => x.name === s.name);
+      return u ? { unit: u, counts: s.counts || unitDefaultCounts(u), picks: s.picks || {}, open: s.open !== false } : null;
+    }).filter(Boolean);
+  }
+  if (data.battle) {
+    if (Array.isArray(data.battle.units)) battle.units = data.battle.units;
+    if (typeof data.battle.turn === 'number') currentTurn = data.battle.turn;
+  }
+  if (data.budget && $('#budget')) $('#budget').value = data.budget;
+}
+
 // ---------- init ----------
+loadState();
 buildCodex();
 buildCatalog();
 buildBattle();
 buildTracker();
 $('#budget').addEventListener('change', renderTotals);
 renderRoster();
+updateTurn();
+window.addEventListener('beforeunload', saveState);
